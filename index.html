@@ -35,8 +35,8 @@ a{color:inherit;text-decoration:none}
 .btn{display:block;text-align:center;margin-top:14px;padding:11px;border-radius:3px;background:var(--ink);color:#f6f8fa;font:700 12px/1.6 Vazir,sans-serif}
 .btn:hover{background:var(--c)}
 .det h1{font:700 clamp(24px,3.6vw,34px)/1.4 Vazir,sans-serif;margin:0 0 2px}
-.by{margin:0 0 12px;color:var(--mut);font-size:14px}
-.desc{margin:0 0 20px;font-size:14px;line-height:2;color:#3b444c;max-width:62ch}
+.by{margin:0 0 18px;color:var(--mut);font-size:14px}
+.desc{margin:14px 0 0;font-size:13.5px;line-height:1.95;color:#3b444c}
 .pills{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 26px}
 .pill{font:700 10px/1.6 ui-monospace,monospace;padding:5px 9px;border-radius:2px;background:var(--card);border:1px solid var(--line);color:var(--mut)}
 .pill.b{background:var(--c);border-color:var(--c);color:#fff}
@@ -86,12 +86,12 @@ function detail(b){
   return `<a class=back href="#">→ بازگشت به همهٔ کتاب‌ها</a>
   <div class=cols style="--c:${b.ac}">
     <div class=side style="--c:${b.ac}">${cover(b).replace("<img","<img class=bcover")}
+      <p class=desc>${esc(b.d)}</p>
       <a class=btn href="${CH}${b.chapters[0].m}" target=_blank rel=noopener>باز کردن اولین آلبوم ↗</a>
     </div>
     <div class=det>
       <h1>${esc(b.t)}</h1>
       <p class=by>${esc(b.a)} · ${fa(b.y)}</p>
-      <p class=desc>${esc(b.d)}</p>
       <div class=pills><span class="pill b">${fa(b.eps)} قسمت</span><span class=pill>${hrs(b)}</span><span class=pill>${fa(b.ch)} فصل</span><span class=pill>فارسی</span></div>
       ${rows}
       <p class=note>هر لینک به همان پستِ آلبوم در کانال تلگرام می‌رود. فایل‌های یک آلبوم لینک جداگانه ندارند؛ آلبوم یک‌جا باز می‌شود.</p>
