@@ -40,8 +40,14 @@ a{color:inherit;text-decoration:none}
 .pills{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 26px}
 .pill{font:700 10px/1.6 ui-monospace,monospace;padding:5px 9px;border-radius:2px;background:var(--card);border:1px solid var(--line);color:var(--mut)}
 .pill.b{background:var(--c);border-color:var(--c);color:#fff}
-.ch{display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:center;padding:12px 6px 12px 10px;border-bottom:1px solid var(--line)}
+.ch{padding:13px 6px 13px 10px;border-bottom:1px solid var(--line)}
 .ch:hover{background:var(--card)}
+.chhead{display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:center}
+.parts{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 0;padding-inline-start:48px}
+.part{display:inline-flex;align-items:center;gap:5px;font:700 9.5px/1 ui-monospace,monospace;color:#3b444c;background:var(--p);border:1px solid var(--line);border-radius:2px;padding:5px 7px}
+.part i{font-style:normal;color:var(--mut)}
+.part:hover{background:var(--c);border-color:var(--c);color:#fff}
+.part:hover i{color:#ffffffd0}
 .num{font:700 16px/1.4 Vazir,sans-serif;color:var(--c);text-align:center}
 .ct{font:700 14px/1.6 Vazir,sans-serif}
 .cf{font:700 10px/1.6 ui-monospace,monospace;color:var(--mut)}
@@ -57,6 +63,8 @@ const CH="https://t.me/c/4457257635/";
 const fa=s=>String(s).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]).replace(/\./g,"٫");
 const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
 const hrs=b=>b.h==null?"—":`${fa(b.h)} ساعت`;
+const mmss=s=>s==null?"—":fa(`${Math.floor(Math.round(s)/60)}:${String(Math.round(s)%60).padStart(2,"0")}`);
+const total=s=>{if(!s)return"—";const m=Math.round(s/60);return m>=60?`${fa(Math.floor(m/60))} ساعت و ${fa(m%60)} دقیقه`:`${fa(m)} دقیقه`};
 const cover=b=>`<img src="${b.c}" alt="${esc(b.t)}" onerror="this.remove()"><span class=fb>${esc(b.t)}</span>`;
 
 function grid(){
@@ -71,30 +79,35 @@ function grid(){
   const h=BOOKS.reduce((s,b)=>s+(b.h||0),0).toFixed(1);
   const al=BOOKS.reduce((s,b)=>s+b.ch,0);
   return `<div class=hd><h1>مرور صوتی کتاب</h1>
-    <p>کتاب‌ها به فارسی خوانده و ضبط شده‌اند، فصل به فصل. هر فصل یک آلبوم در تلگرام است. روی جلد بزنید تا فصل‌ها و فایل‌ها را ببینید.</p>
-    <p class=stat>${fa(BOOKS.length)} کتاب · ${fa(al)} آلبوم · ${fa(eps)} قسمت · ${fa(h)} ساعت</p></div>
+    <p>کتاب‌ها به فارسی خوانده و ضبط شده‌اند، فصل به فصل. هر فصل یک پست در تلگرام است. روی جلد بزنید تا فصل‌ها و فایل‌ها را ببینید.</p>
+    <p class=stat>${fa(BOOKS.length)} کتاب · ${fa(al)} فصل · ${fa(eps)} قسمت · ${fa(h)} ساعت</p></div>
   <div class=grid>${cards}</div>`;
 }
 
 function detail(b){
-  const rows=b.chapters.map((c,i)=>`
+  const rows=b.chapters.map((c,i)=>{
+    const parts=(c.p||[]).map(([id,d],k)=>`<a class=part href="${CH}${id}?single" target=_blank rel=noopener><i>${fa(k+1)}</i>${mmss(d)}</a>`).join("");
+    return `
     <div class=ch>
-      <div class=num>${c.n==null?"—":fa(c.n)}</div>
-      <div><div class=ct>${esc(c.t)}</div><div class=cf>${fa(c.f)} فایل</div></div>
-      <a class=go href="${CH}${c.m}" target=_blank rel=noopener>تلگرام ↗</a>
-    </div>`).join("");
+      <div class=chhead>
+        <div class=num>${c.n==null?"—":fa(c.n)}</div>
+        <div><div class=ct>${esc(c.t)}</div><div class=cf>${fa(c.f)} فایل · ${total(c.s)||"—"}</div></div>
+        <a class=go href="${CH}${c.m}" target=_blank rel=noopener>تلگرام ↗</a>
+      </div>
+      <div class=parts>${parts}</div>
+    </div>`;}).join("");
   return `<a class=back href="#">→ بازگشت به همهٔ کتاب‌ها</a>
   <div class=cols style="--c:${b.ac}">
     <div class=side style="--c:${b.ac}">${cover(b).replace("<img","<img class=bcover")}
       <p class=desc>${esc(b.d)}</p>
-      <a class=btn href="${CH}${b.chapters[0].m}" target=_blank rel=noopener>باز کردن اولین آلبوم ↗</a>
+      <a class=btn href="${CH}${b.chapters[0].m}" target=_blank rel=noopener>باز کردن اولین فصل ↗</a>
     </div>
     <div class=det>
       <h1>${esc(b.t)}</h1>
       <p class=by>${esc(b.a)} · ${fa(b.y)}</p>
       <div class=pills><span class="pill b">${fa(b.eps)} قسمت</span><span class=pill>${hrs(b)}</span><span class=pill>${fa(b.ch)} فصل</span><span class=pill>فارسی</span></div>
       ${rows}
-      <p class=note>هر لینک به همان پستِ آلبوم در کانال تلگرام می‌رود. فایل‌های یک آلبوم لینک جداگانه ندارند؛ آلبوم یک‌جا باز می‌شود.</p>
+      <p class=note>هر لینک به همان پستِ فصل در کانال تلگرام می‌رود. هر بخش هم لینک خودش را دارد.</p>
     </div>
   </div>`;
 }
