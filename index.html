@@ -4,10 +4,12 @@
 <meta name=viewport content="width=device-width,initial-scale=1">
 <title>مرور صوتی کتاب</title>
 <style>
+@font-face{font-family:VazirWeb;src:url(fonts/Vazir.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:VazirWeb;src:url(fonts/Vazir-Bold.woff) format("woff");font-weight:700;font-display:swap}
 :root{--p:#e8edf1;--ink:#14181c;--mut:#78838d;--card:#fbfcfd;--line:#d6dde3}
 *{box-sizing:border-box}
 html{background:var(--p)}
-body{margin:0;background:var(--p);color:var(--ink);font:16px/1.8 Vazir,"Noto Sans Arabic",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--p);color:var(--ink);font:16px/1.8 VazirWeb,Vazir,"Noto Sans Arabic",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 #app{max-width:1080px;margin:0 auto;padding:46px 24px 90px}
 .hd h1{font:700 clamp(28px,4.6vw,44px)/1.25 Vazir,system-ui;margin:0 0 10px}
