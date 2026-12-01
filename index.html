@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>مرور صوتی کتاب</title>
+<style>
+:root{--p:#e8edf1;--ink:#14181c;--mut:#78838d;--card:#fbfcfd;--line:#d6dde3}
+*{box-sizing:border-box}
+html{background:var(--p)}
+body{margin:0;background:var(--p);color:var(--ink);font:16px/1.8 Vazir,"Noto Sans Arabic",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+#app{max-width:1080px;margin:0 auto;padding:46px 24px 90px}
+.hd h1{font:700 clamp(28px,4.6vw,44px)/1.25 Vazir,system-ui;margin:0 0 10px}
+.hd p{margin:0 0 10px;color:var(--mut);max-width:52ch;font-size:15px}
+.hd .stat{margin:0 0 34px;font:700 10px/1.9 ui-monospace,monospace;letter-spacing:.14em;color:var(--mut);direction:rtl}
+.grid{display:grid;gap:28px 20px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.card{display:block}
+.shot{position:relative;border-radius:3px;overflow:hidden;background:var(--c);box-shadow:0 1px 2px #0b152040,0 8px 18px -14px #0b152080;transition:transform .16s ease,box-shadow .16s ease}
+.shot img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;position:relative;z-index:1}
+.fb{position:absolute;inset:0;display:flex;align-items:center;padding:16px;font:700 17px/1.5 Vazir,sans-serif;color:#fff;z-index:0}
+.card:hover .shot{transform:translateY(-3px);box-shadow:0 2px 4px #0b152045,0 16px 26px -16px #0b152095}
+.n{position:absolute;inset-inline-start:8px;bottom:8px;z-index:2;background:var(--card);padding:4px 8px 3px;border-radius:2px;box-shadow:0 1px 3px #0b152040;text-align:center}
+.n b{display:block;font:700 15px/1.2 Vazir,sans-serif}
+.n small{display:block;font:700 8px/1.4 ui-monospace,monospace;letter-spacing:.08em;color:var(--mut)}
+.card h2{font:700 15px/1.6 Vazir,sans-serif;margin:12px 0 0}
+.card p{margin:0;font-size:12px;color:var(--mut);line-height:1.6}
+.back{display:inline-block;font:700 10px/1 Vazir,sans-serif;letter-spacing:.06em;color:var(--mut);margin-bottom:26px}
+.back:hover{color:var(--ink)}
+.cols{display:grid;grid-template-columns:250px 1fr;gap:40px;align-items:start}
+.side{position:sticky;top:24px}
+.bcover{width:100%;display:block;border-radius:3px;box-shadow:0 2px 4px #0b152040,0 14px 26px -18px #0b152090}
+.side .fb{display:none}
+.btn{display:block;text-align:center;margin-top:14px;padding:11px;border-radius:3px;background:var(--ink);color:#f6f8fa;font:700 12px/1.6 Vazir,sans-serif}
+.btn:hover{background:var(--c)}
+.det h1{font:700 clamp(24px,3.6vw,34px)/1.4 Vazir,sans-serif;margin:0 0 2px}
+.by{margin:0 0 20px;color:var(--mut);font-size:14px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 26px}
+.pill{font:700 10px/1.6 ui-monospace,monospace;padding:5px 9px;border-radius:2px;background:var(--card);border:1px solid var(--line);color:var(--mut)}
+.pill.b{background:var(--c);border-color:var(--c);color:#fff}
+.ch{display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:center;padding:12px 6px 12px 10px;border-bottom:1px solid var(--line)}
+.ch:hover{background:var(--card)}
+.num{font:700 16px/1.4 Vazir,sans-serif;color:var(--c);text-align:center}
+.ct{font:700 14px/1.6 Vazir,sans-serif}
+.cf{font:700 10px/1.6 ui-monospace,monospace;color:var(--mut)}
+.go{font:700 10px/1.6 Vazir,sans-serif;color:var(--ink);white-space:nowrap;padding:7px 11px;border:1px solid var(--line);border-radius:2px}
+.go:hover{background:var(--c);border-color:var(--c);color:#fff}
+.note{margin:26px 0 0;font-size:12px;line-height:1.9;color:var(--mut);border-inline-start:3px solid #dda91f;padding-inline-start:12px}
+@media(max-width:720px){.cols{grid-template-columns:1fr;gap:26px}#app{padding:28px 18px 70px}.side{position:static}}
+</style>
+<div id=app></div>
+<script src="books.js"></script>
+<script>
+const CH="https://t.me/c/4457257635/";
+const fa=s=>String(s).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]).replace(/\./g,"٫");
+const esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+const hrs=b=>b.h==null?"—":`${fa(b.h)} ساعت`;
+const cover=b=>`<img src="${b.c}" alt="${esc(b.t)}" onerror="this.remove()"><span class=fb>${esc(b.t)}</span>`;
+
+function grid(){
+  const cards=BOOKS.map(b=>`
+  <a class=card href="#/${b.slug}" style="--c:${b.ac}">
+    <div class=shot style="--c:${b.ac}">${cover(b)}
+      <span class=n><b>${fa(b.eps)}</b><small>قسمت</small></span>
+    </div>
+    <h2>${esc(b.t)}</h2><p>${esc(b.a)}</p>
+  </a>`).join("");
+  const eps=BOOKS.reduce((s,b)=>s+b.eps,0);
+  const h=BOOKS.reduce((s,b)=>s+(b.h||0),0).toFixed(1);
+  const al=BOOKS.reduce((s,b)=>s+b.ch,0);
+  return `<div class=hd><h1>مرور صوتی کتاب</h1>
+    <p>کتاب‌ها به فارسی خوانده و ضبط شده‌اند، فصل به فصل. هر فصل یک آلبوم در تلگرام است. روی جلد بزنید تا فصل‌ها و فایل‌ها را ببینید.</p>
+    <p class=stat>${fa(BOOKS.length)} کتاب · ${fa(al)} آلبوم · ${fa(eps)} قسمت · ${fa(h)} ساعت</p></div>
+  <div class=grid>${cards}</div>`;
+}
+
+function detail(b){
+  const rows=b.chapters.map((c,i)=>`
+    <div class=ch>
+      <div class=num>${c.n==null?"—":fa(c.n)}</div>
+      <div><div class=ct>${esc(c.t)}</div><div class=cf>${fa(c.f)} فایل</div></div>
+      <a class=go href="${CH}${c.m}" target=_blank rel=noopener>تلگرام ↗</a>
+    </div>`).join("");
+  return `<a class=back href="#">→ بازگشت به همهٔ کتاب‌ها</a>
+  <div class=cols style="--c:${b.ac}">
+    <div class=side style="--c:${b.ac}">${cover(b).replace("<img","<img class=bcover")}
+      <a class=btn href="${CH}${b.chapters[0].m}" target=_blank rel=noopener>باز کردن اولین آلبوم ↗</a>
+    </div>
+    <div class=det>
+      <h1>${esc(b.t)}</h1>
+      <p class=by>${esc(b.a)} · ${fa(b.y)}</p>
+      <div class=pills><span class="pill b">${fa(b.eps)} قسمت</span><span class=pill>${hrs(b)}</span><span class=pill>${fa(b.ch)} فصل</span><span class=pill>فارسی</span></div>
+      ${rows}
+      <p class=note>هر لینک به همان پستِ آلبوم در کانال تلگرام می‌رود. فایل‌های یک آلبوم لینک جداگانه ندارند؛ آلبوم یک‌جا باز می‌شود.</p>
+    </div>
+  </div>`;
+}
+
+function route(){
+  const slug=location.hash.replace(/^#\/?/,"");
+  const b=BOOKS.find(x=>x.slug===slug);
+  document.getElementById("app").innerHTML=b?detail(b):grid();
+  document.title=b?`${b.t} — مرور صوتی کتاب`:"مرور صوتی کتاب";
+  scrollTo(0,0);
+}
+addEventListener("hashchange",route);
+addEventListener("keydown",e=>{if(e.key==="Escape")location.hash="";});
+route();
+</script>
+</html>
