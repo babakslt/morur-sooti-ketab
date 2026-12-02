@@ -59,6 +59,9 @@ a{color:inherit;text-decoration:none}
 .note{margin:26px 0 0;font-size:0.75rem;line-height:1.9;color:var(--mut);border-inline-start:3px solid #dda91f;padding-inline-start:12px}
 @media(max-width:720px){.cols{grid-template-columns:1fr;gap:26px}#app{padding:28px 18px 70px}.side{position:static}}
 
+.n.soon{font:700 .55rem/1 VazirWeb,Vazir,sans-serif;letter-spacing:.04em;padding:6px 9px}
+.btn.wait{background:#9aa5ad;cursor:default}
+.soonmsg{margin:8px 0 0;padding:22px;border:1px dashed var(--line);border-radius:3px;color:var(--mut);font-size:.85rem;line-height:2;text-align:center}
 .ver{display:block;margin:34px 0 0;font:700 .58rem/1 ui-monospace,monospace;letter-spacing:.12em;color:var(--mut);text-align:center}
 .fs{position:fixed;top:14px;left:14px;z-index:60;display:flex;gap:6px}
 .fs button{width:34px;height:34px;border-radius:3px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 1.05rem/1 VazirWeb,Vazir,sans-serif;cursor:pointer;box-shadow:0 1px 3px #0b152018}
@@ -66,7 +69,7 @@ a{color:inherit;text-decoration:none}
 </style>
 <div class=fs><button id=fsLess type=button aria-label="کوچک‌تر">−</button><button id=fsMore type=button aria-label="بزرگ‌تر">+</button></div>
 <div id=app></div>
-<script src="books.js?v=36a93a1f"></script>
+<script src="books.js?v=901d80c6"></script>
 <script>
 const CH="https://t.me/morurketab/";
 const fa=s=>String(s).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]).replace(/\./g,"٫");
@@ -80,7 +83,7 @@ function grid(){
   const cards=BOOKS.map(b=>`
   <a class=card href="#/${b.slug}" style="--c:${b.ac}">
     <div class=shot style="--c:${b.ac}">${cover(b)}
-      <span class=n><b>${fa(b.eps)}</b><small>قسمت</small></span>
+      ${b.soon?`<span class="n soon">به‌زودی…</span>`:`<span class=n><b>${fa(b.eps)}</b><small>قسمت</small></span>`}
     </div>
     <h2>${esc(b.t)}</h2><p>${esc(b.a)}</p>
   </a>`).join("");
@@ -109,13 +112,13 @@ function detail(b){
   <div class=cols style="--c:${b.ac}">
     <div class=side style="--c:${b.ac}">${cover(b).replace("<img","<img class=bcover")}
       <p class=desc>${esc(b.d)}</p>
-      <a class=btn href="${CH}${b.chapters[0].m}" target=_blank rel=noopener>باز کردن اولین فصل ↗</a>
+      ${b.chapters.length?`<a class=btn href="${CH}${b.chapters[0].m}" target=_blank rel=noopener>باز کردن اولین فصل ↗</a>`:`<span class="btn wait">به‌زودی…</span>`}
     </div>
     <div class=det>
       <h1>${esc(b.t)}</h1>
       <p class=by>${esc(b.a)} · ${fa(b.y)}</p>
-      <div class=pills><span class="pill b">${fa(b.eps)} قسمت</span><span class=pill>${hrs(b)}</span><span class=pill>${fa(b.ch)} فصل</span><span class=pill>فارسی</span></div>
-      ${rows}
+      <div class=pills>${b.soon?`<span class="pill b">به‌زودی…</span>`:`<span class="pill b">${fa(b.eps)} قسمت</span>`}<span class=pill>${hrs(b)}</span><span class=pill>${fa(b.ch)} فصل</span><span class=pill>فارسی</span></div>
+      ${b.chapters.length?rows:`<p class=soonmsg>این کتاب هنوز منتشر نشده است. فصل‌ها و فایل‌های صوتی به‌زودی همین‌جا اضافه می‌شوند.</p>`}
       <p class=note>هر لینک به همان پستِ فصل در کانال تلگرام می‌رود. هر بخش هم لینک خودش را دارد.</p>
     </div>
   </div>`;
@@ -129,7 +132,7 @@ document.getElementById("fsLess").onclick=()=>{fsz=Math.max(FS_MIN,fsz-1);localS
 function route(){
   const slug=location.hash.replace(/^#\/?/,"");
   const b=BOOKS.find(x=>x.slug===slug);
-  document.getElementById("app").innerHTML=(b?detail(b):grid())+"<p class=ver>نسخه ۳</p>";
+  document.getElementById("app").innerHTML=(b?detail(b):grid())+"<p class=ver>نسخه ۴</p>";
   document.title=b?`${b.t} — مرور صوتی کتاب`:"مرور صوتی کتاب";
   scrollTo(0,0);
 }
