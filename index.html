@@ -81,10 +81,10 @@ const cover=b=>`<img src="${b.c}" alt="${esc(b.t)}" onerror="this.remove()"><spa
 
 function grid(){
   const card=b=>b.soon?`
-  <div class=card style="--c:${b.ac}">
+  <a class=card href="#/${b.slug}" style="--c:${b.ac}">
     <div class=shot style="--c:${b.ac}">${cover(b)}<span class="n soon">به‌زودی…</span></div>
     <h2>${esc(b.t)}</h2><p>${esc(b.a)}</p>
-  </div>`:`
+  </a>`:`
   <a class=card href="#/${b.slug}" style="--c:${b.ac}">
     <div class=shot style="--c:${b.ac}">${cover(b)}<span class=n><b>${fa(b.eps)}</b><small>قسمت</small></span></div>
     <h2>${esc(b.t)}</h2><p>${esc(b.a)}</p>
@@ -124,9 +124,9 @@ function detail(b){
     <div class=det>
       <h1>${esc(b.t)}</h1>
       <p class=by>${esc(b.a)} · ${fa(b.y)}</p>
-      <div class=pills>${b.soon?`<span class="pill b">به‌زودی…</span>`:`<span class="pill b">${fa(b.eps)} قسمت</span>`}<span class=pill>${hrs(b)}</span><span class=pill>${fa(b.ch)} فصل</span><span class=pill>فارسی</span></div>
+      <div class=pills>${b.soon?`<span class="pill b">به‌زودی…</span><span class=pill>فارسی</span>`:`<span class="pill b">${fa(b.eps)} قسمت</span><span class=pill>${hrs(b)}</span><span class=pill>${fa(b.ch)} فصل</span><span class=pill>فارسی</span>`}</div>
       ${b.chapters.length?rows:`<p class=soonmsg>این کتاب هنوز منتشر نشده است. فصل‌ها و فایل‌های صوتی به‌زودی همین‌جا اضافه می‌شوند.</p>`}
-      <p class=note>هر لینک به همان پستِ فصل در کانال تلگرام می‌رود. هر بخش هم لینک خودش را دارد.</p>
+      ${b.chapters.length?`<p class=note>هر لینک به همان پستِ فصل در کانال تلگرام می‌رود. هر بخش هم لینک خودش را دارد.</p>`:""}
     </div>
   </div>`;
 }
@@ -138,8 +138,8 @@ document.getElementById("fsMore").onclick=()=>{fsz=Math.min(FS_MAX,fsz+1);localS
 document.getElementById("fsLess").onclick=()=>{fsz=Math.max(FS_MIN,fsz-1);localStorage.setItem(FS_KEY,fsz);applyFs()};
 function route(){
   const slug=location.hash.replace(/^#\/?/,"");
-  const b=BOOKS.find(x=>x.slug===slug);
-  document.getElementById("app").innerHTML=(b?detail(b):grid())+"<p class=ver>نسخه ۶</p>";
+  const b=BOOKS.find(x=>x.slug===slug)||(window.SOON||[]).find(x=>x.slug===slug);
+  document.getElementById("app").innerHTML=(b?detail(b):grid())+"<p class=ver>نسخه ۷</p>";
   document.title=b?`${b.t} — مرور صوتی کتاب`:"مرور صوتی کتاب";
   scrollTo(0,0);
 }
