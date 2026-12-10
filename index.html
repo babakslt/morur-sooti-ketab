@@ -69,7 +69,7 @@ a{color:inherit;text-decoration:none}
 </style>
 <div class=fs><button id=fsLess type=button aria-label="کوچک‌تر">−</button><button id=fsMore type=button aria-label="بزرگ‌تر">+</button></div>
 <div id=app></div>
-<script src="books.js?v=76249599"></script>
+<script src="books.js?v=84dde8f7"></script>
 <script>
 const CH="https://t.me/morurketab/";
 const fa=s=>String(s).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]).replace(/\./g,"٫");
@@ -139,7 +139,7 @@ document.getElementById("fsLess").onclick=()=>{fsz=Math.max(FS_MIN,fsz-1);localS
 function route(){
   const slug=location.hash.replace(/^#\/?/,"");
   const b=BOOKS.find(x=>x.slug===slug)||(window.SOON||[]).find(x=>x.slug===slug);
-  document.getElementById("app").innerHTML=(b?detail(b):grid())+"<p class=ver>نسخه ۱۳</p>";
+  document.getElementById("app").innerHTML=(b?detail(b):grid())+"<p class=ver>نسخه ۱۴</p>";
   document.title=b?`${b.t} — مرور صوتی کتاب`:"مرور صوتی کتاب";
   scrollTo(0,0);
 }
