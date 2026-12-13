@@ -9239,20 +9239,6 @@ window.SOON=[
   "chapters": []
  },
  {
-  "slug": "august-coup",
-  "t": "کودتای اوت",
-  "a": "رابرت سرویس",
-  "y": 1997,
-  "c": "covers/august-coup.jpg",
-  "ac": "#4a5a6a",
-  "soon": true,
-  "eps": 0,
-  "h": 0,
-  "ch": 0,
-  "d": "",
-  "chapters": []
- },
- {
   "slug": "sell-a-genocide",
   "t": "چگونه یک نسل‌کشی را بفروشیم",
   "a": "آدام اچ. جانسون",
