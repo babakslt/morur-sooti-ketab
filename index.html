@@ -9,83 +9,92 @@
 <style>
 @font-face{font-family:VazirWeb;src:url(fonts/Vazir.woff) format("woff");font-weight:400;font-display:block}
 @font-face{font-family:VazirWeb;src:url(fonts/Vazir-Bold.woff) format("woff");font-weight:700;font-display:block}
-:root{--p:#e8edf1;--ink:#14181c;--mut:#78838d;--card:#fbfcfd;--line:#d6dde3}
+:root{--p:#e9edf1;--ink:#151a1e;--mut:#6e7b87;--soft:#3a444d;--card:#fbfcfd;--line:#d6dde4;--line2:#e3e9ee;--r:3px}
 *{box-sizing:border-box}
 html{background:var(--p)}
 body{margin:0;background:var(--p);color:var(--ink);font:1rem/1.8 VazirWeb,Vazir,"Noto Sans Arabic",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-#app{max-width:1080px;margin:0 auto;padding:46px 24px 90px}
-.hd h1{font:700 clamp(1.75rem,4.6vw,2.75rem)/1.25 Vazir,system-ui;margin:0 0 10px}
-.hd p{margin:0 0 10px;color:var(--mut);max-width:52ch;font-size:0.9375rem}
-.hd .stat{margin:0 0 34px;font:700 0.625rem/1.9 ui-monospace,monospace;letter-spacing:.14em;color:var(--mut);direction:rtl}
-.grid{display:grid;gap:28px 20px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+button{font:inherit;color:inherit}
+::selection{background:#cdd7e0}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#app{max-width:1040px;margin:0 auto;padding:52px 24px 96px}
+.hd{max-width:62ch}
+.hd h1{font:700 clamp(1.55rem,3.6vw,2.25rem)/1.3 Vazir,sans-serif;margin:0 0 12px}
+.hd .lede{margin:0 0 28px;color:var(--soft);font-size:.9375rem;line-height:1.95}
+.hd .stat{margin:0 0 42px;font:700 .625rem/1.9 ui-monospace,monospace;letter-spacing:.12em;color:var(--mut)}
+.grid{display:grid;gap:34px 22px;grid-template-columns:repeat(auto-fill,minmax(184px,1fr))}
 .card{display:block}
-.shot{position:relative;border-radius:3px;overflow:hidden;background:var(--c);box-shadow:0 1px 2px #0b152040,0 8px 18px -14px #0b152080;transition:transform .16s ease,box-shadow .16s ease}
+.shot{position:relative;border-radius:var(--r);overflow:hidden;background:var(--c);border:1px solid var(--line);box-shadow:0 1px 2px #0b152010;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
 .shot img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;position:relative;z-index:1}
 .fb{position:absolute;inset:0;display:flex;align-items:center;padding:16px;font:700 1.062rem/1.5 Vazir,sans-serif;color:#fff;z-index:0}
-.card:hover .shot{transform:translateY(-3px);box-shadow:0 2px 4px #0b152045,0 16px 26px -16px #0b152095}
-.n{position:absolute;inset-inline-start:8px;bottom:8px;z-index:2;background:var(--card);padding:4px 8px 3px;border-radius:2px;box-shadow:0 1px 3px #0b152040;text-align:center}
-.n b{display:block;font:700 0.9375rem/1.2 Vazir,sans-serif}
-.n small{display:block;font:700 0.5rem/1.4 ui-monospace,monospace;letter-spacing:.08em;color:var(--mut)}
-.card h2{font:700 0.9375rem/1.6 Vazir,sans-serif;margin:12px 0 0}
-.card p{margin:0;font-size:0.75rem;color:var(--mut);line-height:1.6}
-.back{display:inline-block;font:700 0.625rem/1 Vazir,sans-serif;letter-spacing:.06em;color:var(--mut);margin-bottom:26px}
+.card:hover .shot{transform:translateY(-2px);box-shadow:0 10px 22px -16px #0b152090;border-color:var(--c)}
+.card h2{font:700 .9375rem/1.55 Vazir,sans-serif;margin:12px 0 1px}
+.cm{margin:0;font-size:.75rem;color:var(--mut);line-height:1.65}
+.cc{margin:2px 0 0;font:700 .5938rem/1.8 ui-monospace,monospace;letter-spacing:.02em;color:var(--mut)}
+.sec{display:flex;align-items:baseline;gap:12px;margin:68px 0 6px;font:700 1.125rem/1.6 Vazir,sans-serif}
+.sec small{font:700 .5938rem/1 ui-monospace,monospace;letter-spacing:.08em;color:var(--mut)}
+.sec+p{margin:0 0 26px;color:var(--mut);font-size:.875rem}
+.back{display:inline-block;font:700 .6875rem/1 Vazir,sans-serif;color:var(--mut);margin-bottom:28px}
 .back:hover{color:var(--ink)}
-.cols{display:grid;grid-template-columns:250px 1fr;gap:40px;align-items:start}
+.cols{display:grid;grid-template-columns:236px 1fr;gap:44px;align-items:start}
 .side{position:static}
-.bcover{width:100%;display:block;border-radius:3px;box-shadow:0 2px 4px #0b152040,0 14px 26px -18px #0b152090}
+.bcover{width:100%;display:block;border-radius:var(--r);box-shadow:0 2px 4px #0b152015,0 14px 26px -20px #0b152080}
 .side .fb{display:none}
-.btn{display:block;text-align:center;margin-top:14px;padding:11px;border-radius:3px;background:var(--ink);color:#f6f8fa;font:700 0.75rem/1.6 Vazir,sans-serif}
-.btn:hover{background:var(--c)}
-.det h1{font:700 clamp(1.5rem,3.6vw,2.125rem)/1.4 Vazir,sans-serif;margin:0 0 2px}
-.by{margin:0 0 18px;color:var(--mut);font-size:0.875rem}
-.desc{margin:14px 0 0;font-size:0.8438rem;line-height:1.95;color:#3b444c}
-.pills{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 26px}
-.pill{font:700 0.625rem/1.6 ui-monospace,monospace;padding:5px 9px;border-radius:2px;background:var(--card);border:1px solid var(--line);color:var(--mut)}
-.pill.b{background:var(--c);border-color:var(--c);color:#fff}
-.ch{padding:13px 6px 13px 10px;border-bottom:1px solid var(--line)}
+.desc{margin:16px 0 0;font-size:.8125rem;line-height:1.95;color:var(--soft)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;padding:11px 12px;border:1px solid var(--ink);border-radius:var(--r);background:var(--ink);color:#f6f8fa;font:700 .75rem/1.5 Vazir,sans-serif;cursor:pointer;text-align:center}
+.btn:hover{background:var(--c);border-color:var(--c)}
+.btn.link{background:transparent;color:var(--ink)}
+.btn.link:hover{background:var(--c);border-color:var(--c);color:#fff}
+.btn.wait{background:#9aa5ad;border-color:#9aa5ad;cursor:default}
+.det h1{font:700 clamp(1.5rem,3.3vw,2rem)/1.35 Vazir,sans-serif;margin:0}
+.by{margin:6px 0 0;color:var(--mut);font-size:.875rem}
+.meta{display:flex;flex-wrap:wrap;margin:14px 0 0;font:700 .625rem/1.8 ui-monospace,monospace;letter-spacing:.02em;color:var(--mut)}
+.meta span{padding:0 10px;border-inline-start:1px solid var(--line)}
+.meta span:first-child{padding-inline-start:0;border-inline-start:0}
+.meta b{color:var(--ink)}
+.rule{width:44px;height:2px;background:var(--c);border-radius:2px;margin:20px 0 22px}
+.ch{padding:13px 0;border-bottom:1px solid var(--line)}
 .ch:hover{background:var(--card)}
-.chhead{display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:center}
-.parts{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 0;padding-inline-start:48px}
-.part{display:inline-flex;align-items:center;gap:5px;font:700 0.5938rem/1 ui-monospace,monospace;color:#3b444c;background:var(--p);border:1px solid var(--line);border-radius:2px;padding:5px 7px}
+.chhead{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:center}
+.num{font:700 .9375rem/1.4 Vazir,sans-serif;color:var(--c);text-align:center}
+.ct{font:700 .875rem/1.6 Vazir,sans-serif}
+.cf{font:700 .5938rem/1.6 ui-monospace,monospace;color:var(--mut)}
+.acts{display:flex;align-items:center;gap:4px}
+.go{font:700 .625rem/1.6 Vazir,sans-serif;color:var(--mut);white-space:nowrap;padding:6px 6px}
+.go:hover{color:var(--c)}
+.chplay{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer;font-size:.6rem;line-height:1;padding:0}
+.chplay:hover{background:var(--c);border-color:var(--c);color:#fff}
+.parts{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 0;padding-inline-start:42px}
+.part{display:inline-flex;align-items:center;gap:6px;font:700 .5938rem/1 ui-monospace,monospace;color:var(--soft);background:transparent;border:1px solid var(--line2);border-radius:2px;padding:5px 8px;cursor:pointer}
 .part i{font-style:normal;color:var(--mut)}
 .part:hover{background:var(--c);border-color:var(--c);color:#fff}
 .part:hover i{color:#ffffffd0}
-.num{font:700 1rem/1.4 Vazir,sans-serif;color:var(--c);text-align:center}
-.ct{font:700 0.875rem/1.6 Vazir,sans-serif}
-.cf{font:700 0.625rem/1.6 ui-monospace,monospace;color:var(--mut)}
-.go{font:700 0.625rem/1.6 Vazir,sans-serif;color:var(--ink);white-space:nowrap;padding:7px 11px;border:1px solid var(--line);border-radius:2px}
-.go:hover{background:var(--c);border-color:var(--c);color:#fff}
-.note{margin:26px 0 0;font-size:0.75rem;line-height:1.9;color:var(--mut);border-inline-start:3px solid #dda91f;padding-inline-start:12px}
-@media(max-width:720px){.cols{grid-template-columns:1fr;gap:26px}#app{padding:28px 18px 70px}.side{position:static}}
-
-.n.soon{font:700 .55rem/1 VazirWeb,Vazir,sans-serif;letter-spacing:.04em;padding:6px 9px}
-.btn.wait{background:#9aa5ad;cursor:default}
-.soonmsg{margin:8px 0 0;padding:22px;border:1px dashed var(--line);border-radius:3px;color:var(--mut);font-size:.85rem;line-height:2;text-align:center}
-.ver{display:block;margin:34px 0 0;font:700 .58rem/1 ui-monospace,monospace;letter-spacing:.12em;color:var(--mut);text-align:center}
-.fs{position:fixed;top:14px;left:14px;z-index:60;display:flex;gap:6px}
-.fs button{width:34px;height:34px;border-radius:3px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 1.05rem/1 VazirWeb,Vazir,sans-serif;cursor:pointer;box-shadow:0 1px 3px #0b152018}
-.fs button:hover{border-color:var(--ink)}
-/* player */
-#bar{position:fixed;inset-inline:0;bottom:0;z-index:70;background:#fbfcfd;border-top:1px solid var(--line);box-shadow:0 -10px 26px -20px #0b152090;padding:10px 16px}
-.bar-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:16px}
-.bctl{display:flex;align-items:center;gap:10px;min-width:0;flex:0 1 260px}
-.binfo{min-width:0;flex:1}
-#bTitle{font:700 0.8125rem/1.45 Vazir,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#bSub{font-size:0.6875rem;color:var(--mut);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.btime{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
-.btime span{font:700 0.625rem/1 ui-monospace,monospace;color:var(--mut)}
-#bSeek{flex:1;min-width:60px;accent-color:var(--ink);cursor:pointer;height:18px}
-.bar-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:3px;padding:7px 9px;font:700 0.6875rem/1 Vazir,sans-serif;cursor:pointer;white-space:nowrap}
-.bar-btn:hover{border-color:var(--ink)}
-.bplay{width:38px;height:38px;padding:0;font-size:0.9rem;background:var(--ink);border-color:var(--ink);color:#f6f8fa}
-.bplay:hover{opacity:.88}
-#bClose{color:var(--mut)}
-.part.pbtn{cursor:pointer;font-family:inherit}
 .part.pbtn.on{background:var(--c);border-color:var(--c);color:#fff}
 .part.pbtn.on i{color:#ffffffd0}
+.note{margin:24px 0 0;font-size:.75rem;line-height:1.9;color:var(--mut);border-inline-start:2px solid var(--c);padding-inline-start:12px}
+.soonmsg{margin:8px 0 0;padding:22px;border:1px dashed var(--line);border-radius:var(--r);color:var(--mut);font-size:.85rem;line-height:2;text-align:center}
+.ver{display:block;margin:38px 0 0;font:700 .58rem/1 ui-monospace,monospace;letter-spacing:.12em;color:var(--mut);text-align:center}
+.fs{position:fixed;top:14px;left:14px;z-index:60;display:flex;gap:6px}
+.fs button{width:34px;height:34px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 1.05rem/1 VazirWeb,Vazir,sans-serif;cursor:pointer}
+.fs button:hover{border-color:var(--ink)}
+/* player */
+#bar{position:fixed;inset-inline:0;bottom:0;z-index:70;background:rgba(251,252,253,.97);border-top:1px solid var(--line);padding:11px 16px 12px;box-shadow:0 -12px 28px -22px #0b152090}
+#bar::before{content:"";position:absolute;top:-1px;inset-inline:0;height:2px;background:var(--c,var(--ink))}
+.bar-in{max-width:1040px;margin:0 auto;display:flex;align-items:center;gap:16px}
+.bctl{display:flex;align-items:center;gap:10px;min-width:0;flex:0 1 260px}
+.binfo{min-width:0;flex:1}
+#bTitle{font:700 .8125rem/1.45 Vazir,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bSub{font-size:.6875rem;color:var(--mut);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btime{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.btime span{font:700 .625rem/1 ui-monospace,monospace;color:var(--mut)}
+#bSeek{flex:1;min-width:60px;accent-color:var(--c,var(--ink));cursor:pointer;height:18px}
+.bar-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:var(--r);padding:7px 9px;font:700 .6875rem/1 Vazir,sans-serif;cursor:pointer;white-space:nowrap}
+.bar-btn:hover{border-color:var(--ink)}
+.bplay{width:38px;height:38px;padding:0;font-size:.9rem;background:var(--c,var(--ink));border-color:var(--c,var(--ink));color:#f6f8fa}
+.bplay:hover{opacity:.88}
+#bClose{color:var(--mut)}
 body.has-player #app{padding-bottom:150px}
-@media(max-width:760px){.bar-in{flex-direction:column;align-items:stretch;gap:6px}.bctl{flex:none}.btime{flex-wrap:wrap}}
+@media(max-width:760px){.cols{grid-template-columns:1fr;gap:26px}#app{padding:30px 18px 80px}.side{max-width:260px}.grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:24px 14px}.bar-in{flex-direction:column;align-items:stretch;gap:6px}.bctl{flex:none}.btime{flex-wrap:wrap}}
 </style>
 <div class=fs><button id=fsLess type=button aria-label="کوچک‌تر">−</button><button id=fsMore type=button aria-label="بزرگ‌تر">+</button></div>
 <div id=app></div>
@@ -118,14 +127,12 @@ const total=s=>{if(!s)return"—";const m=Math.round(s/60);return m>=60?`${fa(Ma
 const cover=b=>`<img src="${b.c}" alt="${esc(b.t)}" onerror="this.remove()"><span class=fb>${esc(b.t)}</span>`;
 
 function grid(){
-  const card=b=>b.soon?`
+  const card=b=>`
   <a class=card href="#/${b.slug}" style="--c:${b.ac}">
-    <div class=shot style="--c:${b.ac}">${cover(b)}<span class="n soon">به‌زودی…</span></div>
-    <h2>${esc(b.t)}</h2><p>${esc(b.a)}</p>
-  </a>`:`
-  <a class=card href="#/${b.slug}" style="--c:${b.ac}">
-    <div class=shot style="--c:${b.ac}">${cover(b)}<span class=n><b>${fa(b.eps)}</b><small>قسمت</small></span></div>
-    <h2>${esc(b.t)}</h2><p>${esc(b.a)}</p>
+    <div class=shot>${cover(b)}</div>
+    <h2>${esc(b.t)}</h2>
+    <p class=cm>${esc(b.a)}</p>
+    <p class=cc>${b.soon?"به‌زودی…":`${fa(b.eps)} قسمت${b.h!=null?" · "+fa(b.h)+" ساعت":""}`}</p>
   </a>`;
   const made=BOOKS.map(card).join("");
   const soon=(window.SOON||[]).map(card).join("");
@@ -133,38 +140,51 @@ function grid(){
   const h=BOOKS.reduce((s,b)=>s+(b.h||0),0).toFixed(1);
   const al=BOOKS.reduce((s,b)=>s+b.ch,0);
   return `<div class=hd><h1>مرور صوتی کتاب</h1>
-    <p>کتاب‌ها به فارسی خوانده و ضبط شده‌اند، فصل به فصل. هر فصل یک پست در تلگرام است. روی جلد بزنید تا فصل‌ها و فایل‌ها را ببینید.</p>
-    <p class=stat>${fa(BOOKS.length)} کتاب ساخته‌شده · ${fa(al)} فصل · ${fa(eps)} قسمت · ${fa(h)} ساعت</p></div>
+    <p class=lede>کتاب‌های صوتی فارسی، فصل به فصل. هر فصل در کانال تلگرام هم هست و هر جا صدا روی archive.org باشد، همین‌جا پخش می‌شود. روی جلد بزنید تا فصل‌ها را ببینید.</p>
+    <p class=stat>${fa(BOOKS.length)} کتاب · ${fa(al)} فصل · ${fa(eps)} قسمت · ${fa(h)} ساعت</p></div>
   <div class=grid>${made}</div>
-  ${soon?`<h2 style="font:700 1.125rem/1.6 Vazir,sans-serif;margin:64px 0 4px">به‌زودی…</h2>
-  <p style="margin:0 0 26px;color:var(--mut);font-size:0.875rem">${fa((window.SOON||[]).length)} کتاب در فهرست کار. جلدها برای شناسایی است؛ هنوز ضبط نشده‌اند.</p>
+  ${soon?`<h2 class=sec>به‌زودی…<small>${fa((window.SOON||[]).length)} کتاب</small></h2>
+  <p>جلدها برای شناسایی است؛ هنوز ضبط نشده‌اند.</p>
   <div class=grid>${soon}</div>`:""}`;
 }
 
 function detail(b){
   const rows=b.chapters.map((c,i)=>{
+    const canPlay=b.ia&&(c.p||[]).some(p=>p[2]);
     const parts=(c.p||[]).map(([id,ds,fname],k)=>b.ia&&fname
-      ? `<button type=button class="part pbtn" data-slug="${b.slug}" data-ci="${i}" data-pi="${k}" aria-label="پخش بخش ${fa(k+1)}"><i>${fa(k+1)}</i>${mmss(ds)}</button>`
+      ? `<button type=button class="part pbtn" data-play="${b.slug}" data-ci="${i}" data-pi="${k}" aria-label="پخش بخش ${fa(k+1)}"><i>${fa(k+1)}</i>${mmss(ds)}</button>`
       : `<a class=part href="${CH}${id}?single" target=_blank rel=noopener><i>${fa(k+1)}</i>${mmss(ds)}</a>`).join("");
     return `
     <div class=ch>
       <div class=chhead>
         <div class=num>${c.n==null?"—":fa(c.n)}</div>
         <div><div class=ct>${esc(c.t)}</div><div class=cf>${fa(c.f)} فایل · ${total(c.s)||"—"}</div></div>
-        <a class=go href="${CH}${c.m}" target=_blank rel=noopener>تلگرام ↗</a>
+        <div class=acts>
+          ${canPlay?`<button type=button class=chplay data-play="${b.slug}" data-ci="${i}" aria-label="پخش فصل">▶</button>`:""}
+          <a class=go href="${CH}${c.m}" target=_blank rel=noopener>تلگرام ↗</a>
+        </div>
       </div>
       <div class=parts>${parts}</div>
     </div>`;}).join("");
-  return `<a class=back href="#">→ بازگشت به همهٔ کتاب‌ها</a>
+  const cta=!b.chapters.length
+    ? `<span class="btn wait">به‌زودی…</span>`
+    : (b.ia
+        ? `<button type=button class="btn" data-play="${b.slug}">▶ پخش از ابتدا</button>`
+        : `<a class="btn link" href="${CH}${b.chapters[0].m}" target=_blank rel=noopener>رفتن به فصل اول در تلگرام ↗</a>`);
+  const meta=b.soon
+    ? `<span>به‌زودی…</span><span>فارسی</span>`
+    : `<span><b>${fa(b.eps)}</b> قسمت</span><span><b>${fa(b.ch)}</b> فصل</span><span>${hrs(b)}</span><span>فارسی</span>`;
+  return `<a class=back href="#">→ همهٔ کتاب‌ها</a>
   <div class=cols style="--c:${b.ac}">
-    <div class=side style="--c:${b.ac}">${cover(b).replace("<img","<img class=bcover")}
+    <div class=side>${cover(b).replace("<img","<img class=bcover")}
       <p class=desc>${esc(b.d)}</p>
-      ${b.chapters.length?`<a class=btn href="${CH}${b.chapters[0].m}" target=_blank rel=noopener>باز کردن اولین فصل ↗</a>`:`<span class="btn wait">به‌زودی…</span>`}
+      ${cta}
     </div>
     <div class=det>
       <h1>${esc(b.t)}</h1>
       <p class=by>${esc(b.a)} · ${fa(b.y)}</p>
-      <div class=pills>${b.soon?`<span class="pill b">به‌زودی…</span><span class=pill>فارسی</span>`:`<span class="pill b">${fa(b.eps)} قسمت</span><span class=pill>${hrs(b)}</span><span class=pill>${fa(b.ch)} فصل</span><span class=pill>فارسی</span>`}</div>
+      <div class=meta>${meta}</div>
+      <div class=rule></div>
       ${b.chapters.length?rows:`<p class=soonmsg>این کتاب هنوز منتشر نشده است. فصل‌ها و فایل‌های صوتی به‌زودی همین‌جا اضافه می‌شوند.</p>`}
       ${b.chapters.length?`<p class=note>${b.ia?"صدا از archive.org پخش می‌شود؛ لینک تلگرام هر فصل هم سر جایش است.":"هر لینک به همان پستِ فصل در کانال تلگرام می‌رود. هر بخش هم لینک خودش را دارد."}</p>`:""}
     </div>
@@ -179,7 +199,7 @@ document.getElementById("fsLess").onclick=()=>{fsz=Math.max(FS_MIN,fsz-1);localS
 function route(){
   const slug=location.hash.replace(/^#\/?/,"");
   const b=BOOKS.find(x=>x.slug===slug)||(window.SOON||[]).find(x=>x.slug===slug);
-  document.getElementById("app").innerHTML=(b?detail(b):grid())+"<p class=ver>نسخه ۲۰</p>";
+  document.getElementById("app").innerHTML=(b?detail(b):grid())+"<p class=ver>نسخه ۲۱</p>";
   document.title=b?`${b.t} — مرور صوتی کتاب`:"مرور صوتی کتاب";
   scrollTo(0,0);
   markActive();
@@ -225,6 +245,7 @@ function load(play){
   const a=el();
   a.src=aur(e.b,e.f);
   a.playbackRate=P.rate;
+  $("bar").style.setProperty("--c",e.b.ac);
   showBar();markActive();msMeta();
   if(play)a.play().catch(()=>setPlaying(false));
 }
@@ -309,8 +330,16 @@ function prevTrack(){
 function markActive(){
   const e=P.q[P.i];
   document.querySelectorAll(".pbtn").forEach(x=>{
-    x.classList.toggle("on",!!e&&x.dataset.slug===e.b.slug&&+x.dataset.ci===e.ci&&+x.dataset.pi===e.pi);
+    x.classList.toggle("on",!!e&&x.dataset.play===e.b.slug&&+x.dataset.ci===e.ci&&+x.dataset.pi===e.pi);
   });
+}
+function firstPlayable(b,ci){
+  for(let i=0;i<b.chapters.length;i++){
+    if(ci!=null&&i!==ci)continue;
+    const ps=b.chapters[i].p||[];
+    for(let k=0;k<ps.length;k++)if(ps[k][2])return{i,k};
+  }
+  return null;
 }
 function showResume(){
   let s=null;try{s=JSON.parse(localStorage.getItem(PL_POS)||"null")}catch(_){}
@@ -320,6 +349,7 @@ function showResume(){
   if(i<0)return;
   P.q=q;P.i=i;P.resume={s:s.s,ci:s.ci,pi:s.pi,t:s.t||0};
   const e=q[i];
+  $("bar").style.setProperty("--c",b.ac);
   $("bar").hidden=false;document.body.classList.add("has-player");
   $("bTitle").textContent=e.t;$("bSub").textContent=b.t;
   $("bCur").textContent=mmss(s.t||0);$("bDur").textContent=mmss(e.d);
@@ -364,8 +394,12 @@ $("bSeek").addEventListener("change",()=>{
   else if(P.resume){P.resume.t=t;$("bCur").textContent=mmss(t);}
 });
 document.addEventListener("click",e=>{
-  const b=e.target.closest&&e.target.closest(".pbtn");
-  if(b)playPart(b.dataset.slug,+b.dataset.ci,+b.dataset.pi);
+  const t=e.target.closest&&e.target.closest("[data-play]");
+  if(!t)return;
+  const b=bk(t.dataset.play);if(!b)return;
+  if(t.dataset.pi!=null&&t.dataset.pi!==""){playPart(b.slug,+t.dataset.ci,+t.dataset.pi);return;}
+  const f=firstPlayable(b,t.dataset.ci!=null&&t.dataset.ci!==""?+t.dataset.ci:null);
+  if(f)playPart(b.slug,f.i,f.k);
 });
 addEventListener("keydown",e=>{
   if(e.code!=="Space")return;
