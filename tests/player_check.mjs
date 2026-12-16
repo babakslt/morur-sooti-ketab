@@ -59,6 +59,27 @@ await page.waitForSelector('.card');
 ok((await page.locator('.card').count()) >= 33, 'grid renders book cards');
 ok((await txt('.hd h1')).includes('مرور'), 'grid heading present');
 
+// 1b) playable badge on covers: one per archive.org book, centred at the bottom, big
+const badge = await page.evaluate(() => {
+  const cards = [...document.querySelectorAll('.card')];
+  const n = cards.filter(c => c.querySelector('.pf')).length;
+  const playable = BOOKS.filter(b => b.ia).length;
+  const c = document.querySelector('.card .pf')?.closest('.shot');
+  let geo = null;
+  if (c) { const s = c.getBoundingClientRect(), p = c.querySelector('.pf').getBoundingClientRect();
+    geo = { dx: Math.abs((p.left + p.width / 2) - (s.left + s.width / 2)), gap: Math.round(s.bottom - p.bottom), size: Math.round(p.width) }; }
+  return { n, playable, geo };
+});
+ok(badge.n === badge.playable && badge.playable === 6, `one playable badge per archive.org book (${badge.n})`);
+ok(!!badge.geo && badge.geo.dx <= 2 && badge.geo.gap >= 6 && badge.geo.gap <= 22 && badge.geo.size >= 48, 'badge centred at bottom of cover and at least 48px');
+const cols = () => page.evaluate(() => getComputedStyle(document.querySelector('.grid')).gridTemplateColumns.split(' ').length);
+ok((await cols()) === 6, 'wide viewport: 6 grid columns');
+await page.setViewportSize({ width: 900, height: 900 });
+ok((await cols()) === 4, 'medium viewport: 4 grid columns');
+await page.setViewportSize({ width: 520, height: 900 });
+ok((await cols()) === 2, 'narrow viewport: 2 grid columns');
+await page.setViewportSize({ width: 1280, height: 900 });
+
 // 2) book page with audio
 await page.goto(URL + '#/vulture');
 await page.waitForSelector('.pbtn');
@@ -112,9 +133,28 @@ ok((await page.evaluate(() => window.__src)) === A + '02-introduction-2.m4a', 'r
 await page.waitForFunction(() => window.__lastAudio.currentTime === 123).catch(() => {});
 ok((await page.evaluate(() => window.__lastAudio.currentTime)) === 123, 'resume seeks to saved time');
 
+// 9b) chapter/episode list panel inside the player
+ok((await page.locator('#bSub').getAttribute('href')) === '#/vulture', 'book title in bar links to the book page');
+ok(await page.locator('#plpanel').isHidden(), 'episode panel starts hidden');
+await page.locator('#bList').click();
+ok(await page.locator('#plpanel').isVisible(), 'chapter list button opens the panel');
+const vch = await page.evaluate(() => BOOKS.find(b => b.slug === 'vulture').chapters);
+ok((await page.locator('.plp-ch').count()) === vch.length, 'panel lists every chapter');
+ok((await page.locator('.plp-ch.on').count()) === 1, 'playing chapter is highlighted');
+ok((await page.locator('.plp-p').count()) === vch[0].p.length, 'panel lists the episodes of the playing chapter');
+ok((await page.locator('.plp-p.on').count()) === 1, 'playing episode is highlighted');
+ok((await page.locator('.plp-book').getAttribute('href')) === '#/vulture', 'panel book link opens the dedicated page');
+await page.locator('.plp-ch').nth(1).click();
+ok((await page.locator('.plp-p').count()) === vch[1].p.length, 'choosing another chapter shows its episodes');
+await page.locator('.plp-p').first().click();
+await page.waitForFunction(f => (window.__src || '').endsWith(f), vch[1].p[0][2]).catch(() => {});
+ok((await page.evaluate(() => window.__src)).endsWith(vch[1].p[0][2]), 'episode button in the panel plays that episode');
+ok((await page.locator('.plp-p.on').count()) === 1, 'panel highlight follows the new episode');
+
 // 10) close
 await page.locator('#bClose').click();
 ok(await page.locator('#bar').isHidden(), 'close hides the bar');
+ok(await page.locator('#plpanel').isHidden(), 'close also hides the episode panel');
 ok((await page.evaluate(() => localStorage.getItem('morur-pos'))) === null, 'close clears saved position');
 
 // 11) book without archive audio keeps telegram links
