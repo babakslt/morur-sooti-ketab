@@ -21,3 +21,10 @@
 
 جلدها از کانال تلگرام / کتابخانهٔ Calibre / Open Library گرفته شده‌اند و حق
 نشرشان متعلق به ناشران است.
+
+## میزبانی
+
+- گیت‌هاب پیجز: شاخهٔ `main` همین مخزن.
+- کلادفلر پیجز (اختیاری): `wrangler login` سپس
+  `wrangler pages deploy . --project-name=morur-sooti-ketab` (فایل `_headers`
+  برای کش فقط روی کلادفلر اثر دارد).
