@@ -66,10 +66,48 @@ a{color:inherit;text-decoration:none}
 .fs{position:fixed;top:14px;left:14px;z-index:60;display:flex;gap:6px}
 .fs button{width:34px;height:34px;border-radius:3px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 1.05rem/1 VazirWeb,Vazir,sans-serif;cursor:pointer;box-shadow:0 1px 3px #0b152018}
 .fs button:hover{border-color:var(--ink)}
+/* player */
+#bar{position:fixed;inset-inline:0;bottom:0;z-index:70;background:#fbfcfd;border-top:1px solid var(--line);box-shadow:0 -10px 26px -20px #0b152090;padding:10px 16px}
+.bar-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:16px}
+.bctl{display:flex;align-items:center;gap:10px;min-width:0;flex:0 1 260px}
+.binfo{min-width:0;flex:1}
+#bTitle{font:700 0.8125rem/1.45 Vazir,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bSub{font-size:0.6875rem;color:var(--mut);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btime{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.btime span{font:700 0.625rem/1 ui-monospace,monospace;color:var(--mut)}
+#bSeek{flex:1;min-width:60px;accent-color:var(--ink);cursor:pointer;height:18px}
+.bar-btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:3px;padding:7px 9px;font:700 0.6875rem/1 Vazir,sans-serif;cursor:pointer;white-space:nowrap}
+.bar-btn:hover{border-color:var(--ink)}
+.bplay{width:38px;height:38px;padding:0;font-size:0.9rem;background:var(--ink);border-color:var(--ink);color:#f6f8fa}
+.bplay:hover{opacity:.88}
+#bClose{color:var(--mut)}
+.part.pbtn{cursor:pointer;font-family:inherit}
+.part.pbtn.on{background:var(--c);border-color:var(--c);color:#fff}
+.part.pbtn.on i{color:#ffffffd0}
+body.has-player #app{padding-bottom:150px}
+@media(max-width:760px){.bar-in{flex-direction:column;align-items:stretch;gap:6px}.bctl{flex:none}.btime{flex-wrap:wrap}}
 </style>
 <div class=fs><button id=fsLess type=button aria-label="کوچک‌تر">−</button><button id=fsMore type=button aria-label="بزرگ‌تر">+</button></div>
 <div id=app></div>
-<script src="books.js?v=a0adfee1"></script>
+<div id=bar hidden>
+ <div class=bar-in>
+  <div class=bctl>
+   <button id=bPlay class="bar-btn bplay" type=button aria-label="پخش">▶</button>
+   <div class=binfo><div id=bTitle></div><div id=bSub></div></div>
+   <button id=bClose class="bar-btn" type=button aria-label="بستن">×</button>
+  </div>
+  <div class=btime>
+   <span id=bCur>۰:۰۰</span>
+   <input id=bSeek type=range min=0 max=1000 value=0 aria-label="جلو و عقب">
+   <span id=bDur>۰:۰۰</span>
+   <button id=bBack class="bar-btn" type=button title="۱۵ ثانیه عقب">−۱۵</button>
+   <button id=bFwd class="bar-btn" type=button title="۳۰ ثانیه جلو">+۳۰</button>
+   <button id=bRate class="bar-btn" type=button title="سرعت">۱×</button>
+   <button id=bSleep class="bar-btn" type=button title="تایمر خواب">خواب</button>
+  </div>
+ </div>
+</div>
+<script src="books.js?v=e327f320"></script>
 <script>
 const CH="https://t.me/morurketab/";
 const fa=s=>String(s).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]).replace(/\./g,"٫");
@@ -105,7 +143,9 @@ function grid(){
 
 function detail(b){
   const rows=b.chapters.map((c,i)=>{
-    const parts=(c.p||[]).map(([id,d],k)=>`<a class=part href="${CH}${id}?single" target=_blank rel=noopener><i>${fa(k+1)}</i>${mmss(d)}</a>`).join("");
+    const parts=(c.p||[]).map(([id,ds,fname],k)=>b.ia&&fname
+      ? `<button type=button class="part pbtn" data-slug="${b.slug}" data-ci="${i}" data-pi="${k}" aria-label="پخش بخش ${fa(k+1)}"><i>${fa(k+1)}</i>${mmss(ds)}</button>`
+      : `<a class=part href="${CH}${id}?single" target=_blank rel=noopener><i>${fa(k+1)}</i>${mmss(ds)}</a>`).join("");
     return `
     <div class=ch>
       <div class=chhead>
@@ -126,7 +166,7 @@ function detail(b){
       <p class=by>${esc(b.a)} · ${fa(b.y)}</p>
       <div class=pills>${b.soon?`<span class="pill b">به‌زودی…</span><span class=pill>فارسی</span>`:`<span class="pill b">${fa(b.eps)} قسمت</span><span class=pill>${hrs(b)}</span><span class=pill>${fa(b.ch)} فصل</span><span class=pill>فارسی</span>`}</div>
       ${b.chapters.length?rows:`<p class=soonmsg>این کتاب هنوز منتشر نشده است. فصل‌ها و فایل‌های صوتی به‌زودی همین‌جا اضافه می‌شوند.</p>`}
-      ${b.chapters.length?`<p class=note>هر لینک به همان پستِ فصل در کانال تلگرام می‌رود. هر بخش هم لینک خودش را دارد.</p>`:""}
+      ${b.chapters.length?`<p class=note>${b.ia?"صدا از archive.org پخش می‌شود؛ لینک تلگرام هر فصل هم سر جایش است.":"هر لینک به همان پستِ فصل در کانال تلگرام می‌رود. هر بخش هم لینک خودش را دارد."}</p>`:""}
     </div>
   </div>`;
 }
@@ -139,12 +179,206 @@ document.getElementById("fsLess").onclick=()=>{fsz=Math.max(FS_MIN,fsz-1);localS
 function route(){
   const slug=location.hash.replace(/^#\/?/,"");
   const b=BOOKS.find(x=>x.slug===slug)||(window.SOON||[]).find(x=>x.slug===slug);
-  document.getElementById("app").innerHTML=(b?detail(b):grid())+"<p class=ver>نسخه ۱۹</p>";
+  document.getElementById("app").innerHTML=(b?detail(b):grid())+"<p class=ver>نسخه ۲۰</p>";
   document.title=b?`${b.t} — مرور صوتی کتاب`:"مرور صوتی کتاب";
   scrollTo(0,0);
+  markActive();
 }
 addEventListener("hashchange",route);
 addEventListener("keydown",e=>{if(e.key==="Escape")location.hash="";});
+/* ---------- player: one Audio element, bottom bar, archive.org sources ---------- */
+const PL_POS="morur-pos", PL_RATE="morur-rate";
+const $=id=>document.getElementById(id);
+const P={el:null,q:[],i:-1,rate:1,resume:null,pending:null,lastSave:0,dragging:false,sleepMin:0,sleepT:0};
+const bk=slug=>BOOKS.find(x=>x.slug===slug);
+const aur=(b,f)=>"https://archive.org/download/"+b.ia+"/"+f.split("/").map(encodeURIComponent).join("/");
+const RATES=[1,1.25,1.5,1.75,2], SLEEPS=[0,15,30,60];
+
+function queueOf(b){
+  const q=[];
+  b.chapters.forEach((c,ci)=>(c.p||[]).forEach((p,pi)=>{
+    if(p[2]) q.push({b,ci,pi,id:p[0],d:p[1],f:p[2],t:c.t,cn:c.n});
+  }));
+  return q;
+}
+function el(){
+  if(P.el) return P.el;
+  const a=P.el=new Audio();
+  a.preload="metadata";
+  a.playbackRate=P.rate;
+  a.addEventListener("timeupdate",onTime);
+  a.addEventListener("loadedmetadata",onMeta);
+  a.addEventListener("durationchange",onMeta);
+  a.addEventListener("ended",onEnded);
+  a.addEventListener("play",()=>{setPlaying(true);msPos()});
+  a.addEventListener("pause",()=>{setPlaying(false);save();msPos()});
+  a.addEventListener("seeked",msPos);
+  return a;
+}
+function setPlaying(on){const b=$("bPlay");if(!b)return;b.textContent=on?"❚❚":"▶";b.setAttribute("aria-label",on?"توقف":"پخش");}
+function onEnded(){
+  if(P.i+1<P.q.length){P.i++;P.pending=null;load(true);}
+  else{setPlaying(false);if(P.el)P.el.currentTime=0;save();}
+}
+function load(play){
+  const e=P.q[P.i];if(!e)return;
+  const a=el();
+  a.src=aur(e.b,e.f);
+  a.playbackRate=P.rate;
+  showBar();markActive();msMeta();
+  if(play)a.play().catch(()=>setPlaying(false));
+}
+function playPart(slug,ci,pi,t){
+  const b=bk(slug);if(!b||!b.ia)return;
+  P.q=queueOf(b);
+  P.i=P.q.findIndex(x=>x.ci===ci&&x.pi===pi);
+  if(P.i<0)return;
+  P.resume=null;P.pending=(t&&t>1)?t:null;
+  load(true);
+}
+function toggle(){
+  if(P.resume&&!P.el){const r=P.resume;P.resume=null;playPart(r.s,r.ci,r.pi,r.t);return;}
+  const a=P.el;if(!a||!P.q[P.i])return;
+  if(a.paused)a.play().catch(()=>{});else a.pause();
+}
+function showBar(){
+  const e=P.q[P.i];if(!e)return;
+  $("bar").hidden=false;document.body.classList.add("has-player");
+  $("bTitle").textContent=e.t;
+  $("bSub").textContent=e.b.t;
+  $("bDur").textContent=mmss(e.d);
+  $("bRate").textContent=fa(P.rate)+"×";
+  $("bSleep").textContent=P.sleepMin?fa(P.sleepMin)+"′":"خواب";
+}
+function onTime(){
+  const a=P.el,e=P.q[P.i];if(!a||!e)return;
+  const d=isFinite(a.duration)&&a.duration>0?a.duration:(e.d||0);
+  if(!P.dragging){
+    $("bSeek").value=d?Math.round(1000*Math.min(a.currentTime,d)/d):0;
+    $("bCur").textContent=mmss(a.currentTime);
+    $("bDur").textContent=mmss(d);
+  }
+  const now=Date.now();
+  if(now-P.lastSave>4000){P.lastSave=now;save();}
+}
+function onMeta(){
+  const a=P.el;if(!a)return;
+  if(P.pending!=null){try{a.currentTime=P.pending}catch(_){}P.pending=null;}
+  onTime();msPos();
+}
+function save(){
+  const e=P.q[P.i];if(!e||!P.el)return;
+  try{localStorage.setItem(PL_POS,JSON.stringify({s:e.b.slug,ci:e.ci,pi:e.pi,t:P.el.currentTime||0}))}catch(_){}
+}
+function msMeta(){
+  const e=P.q[P.i];if(!e||!("mediaSession" in navigator))return;
+  try{
+    navigator.mediaSession.metadata=new MediaMetadata({
+      title:e.t,artist:e.b.t,album:"مرور صوتی کتاب",
+      artwork:[{src:new URL(e.b.c,location.href).href,sizes:"400x600",type:"image/jpeg"}]
+    });
+  }catch(_){}
+}
+function msPos(){
+  const a=P.el;if(!a||!("mediaSession" in navigator)||!isFinite(a.duration)||a.duration<=0)return;
+  try{navigator.mediaSession.setPositionState({duration:a.duration,position:Math.min(a.currentTime,a.duration),playbackRate:a.playbackRate});}catch(_){}
+}
+function msInit(){
+  if(!("mediaSession" in navigator))return;
+  const ms=navigator.mediaSession;
+  const on=(a,h)=>{try{ms.setActionHandler(a,h)}catch(_){}};
+  on("play",()=>{if(P.el)P.el.play().catch(()=>{});else toggle();});
+  on("pause",()=>{if(P.el)P.el.pause();});
+  on("seekbackward",d=>skip(-(d.seekOffset||15)));
+  on("seekforward",d=>skip(d.seekOffset||30));
+  on("seekto",d=>{if(P.el&&d.seekTime!=null)P.el.currentTime=d.seekTime;});
+  on("previoustrack",prevTrack);
+  on("nexttrack",nextTrack);
+}
+function skip(sec){
+  const a=P.el;if(!a)return;
+  const e=P.q[P.i],d=isFinite(a.duration)&&a.duration>0?a.duration:(e?e.d||0:0);
+  a.currentTime=Math.max(0,Math.min(d||1e9,a.currentTime+sec));
+}
+function nextTrack(){if(P.i+1<P.q.length){P.i++;P.pending=null;load(true);}}
+function prevTrack(){
+  const a=P.el;if(!a)return;
+  if(a.currentTime>3)a.currentTime=0;
+  else if(P.i>0){P.i--;P.pending=null;load(true);}
+}
+function markActive(){
+  const e=P.q[P.i];
+  document.querySelectorAll(".pbtn").forEach(x=>{
+    x.classList.toggle("on",!!e&&x.dataset.slug===e.b.slug&&+x.dataset.ci===e.ci&&+x.dataset.pi===e.pi);
+  });
+}
+function showResume(){
+  let s=null;try{s=JSON.parse(localStorage.getItem(PL_POS)||"null")}catch(_){}
+  if(!s)return;
+  const b=bk(s.s);if(!b||!b.ia)return;
+  const q=queueOf(b),i=q.findIndex(x=>x.ci===s.ci&&x.pi===s.pi);
+  if(i<0)return;
+  P.q=q;P.i=i;P.resume={s:s.s,ci:s.ci,pi:s.pi,t:s.t||0};
+  const e=q[i];
+  $("bar").hidden=false;document.body.classList.add("has-player");
+  $("bTitle").textContent=e.t;$("bSub").textContent=b.t;
+  $("bCur").textContent=mmss(s.t||0);$("bDur").textContent=mmss(e.d);
+  $("bSeek").value=e.d?Math.round(1000*Math.min(s.t||0,e.d)/e.d):0;
+  setPlaying(false);markActive();
+}
+function closeBar(){
+  if(P.el){try{P.el.pause();P.el.removeAttribute("src");P.el.load()}catch(_){}}
+  P.q=[];P.i=-1;P.resume=null;P.pending=null;
+  $("bar").hidden=true;document.body.classList.remove("has-player");
+  try{localStorage.removeItem(PL_POS)}catch(_){}
+  markActive();
+}
+$("bPlay").onclick=toggle;
+$("bBack").onclick=()=>skip(-15);
+$("bFwd").onclick=()=>skip(30);
+$("bClose").onclick=closeBar;
+$("bRate").onclick=()=>{
+  P.rate=RATES[(RATES.indexOf(P.rate)+1)%RATES.length];
+  try{localStorage.setItem(PL_RATE,String(P.rate))}catch(_){}
+  $("bRate").textContent=fa(P.rate)+"×";
+  if(P.el)P.el.playbackRate=P.rate;
+};
+$("bSleep").onclick=()=>{
+  clearTimeout(P.sleepT);
+  P.sleepMin=SLEEPS[(SLEEPS.indexOf(P.sleepMin)+1)%SLEEPS.length];
+  $("bSleep").textContent=P.sleepMin?fa(P.sleepMin)+"′":"خواب";
+  if(P.sleepMin)P.sleepT=setTimeout(()=>{if(P.el)P.el.pause();P.sleepMin=0;$("bSleep").textContent="خواب";},P.sleepMin*60000);
+};
+$("bSeek").addEventListener("input",()=>{
+  P.dragging=true;
+  const a=P.el,e=P.q[P.i],d=a&&isFinite(a.duration)&&a.duration>0?a.duration:(e?e.d:0);
+  if(e&&d)$("bCur").textContent=mmss(d*$("bSeek").value/1000);
+});
+$("bSeek").addEventListener("change",()=>{
+  P.dragging=false;
+  const e=P.q[P.i];if(!e)return;
+  const a=P.el,d=a&&isFinite(a.duration)&&a.duration>0?a.duration:(e.d||0);
+  if(!d)return;
+  const t=d*$("bSeek").value/1000;
+  if(a)a.currentTime=t;
+  else if(P.resume){P.resume.t=t;$("bCur").textContent=mmss(t);}
+});
+document.addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest(".pbtn");
+  if(b)playPart(b.dataset.slug,+b.dataset.ci,+b.dataset.pi);
+});
+addEventListener("keydown",e=>{
+  if(e.code!=="Space")return;
+  const t=e.target;
+  if(t&&/^(INPUT|BUTTON|A|TEXTAREA|SELECT)$/.test(t.tagName))return;
+  if(!P.el&&!P.resume)return;
+  e.preventDefault();toggle();
+});
+addEventListener("pagehide",save);
+try{P.rate=parseFloat(localStorage.getItem(PL_RATE)||"1")||1}catch(_){}
+if(!RATES.includes(P.rate))P.rate=1;
+msInit();showResume();
+
 route();
 </script>
 </html>

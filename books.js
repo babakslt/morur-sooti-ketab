@@ -2527,7 +2527,8 @@ window.BOOKS=[
     "p": [
      [
       1611,
-      916
+      916,
+      "01-introduction.m4a"
      ]
     ]
    },
@@ -2540,7 +2541,8 @@ window.BOOKS=[
     "p": [
      [
       1612,
-      748
+      748,
+      "02-foreword.m4a"
      ]
     ]
    },
@@ -2553,7 +2555,8 @@ window.BOOKS=[
     "p": [
      [
       1613,
-      656
+      656,
+      "03-preface-to-the-first-edition.m4a"
      ]
     ]
    },
@@ -2566,7 +2569,8 @@ window.BOOKS=[
     "p": [
      [
       1614,
-      960
+      960,
+      "04-prologue.m4a"
      ]
     ]
    },
@@ -2579,15 +2583,18 @@ window.BOOKS=[
     "p": [
      [
       1615,
-      1005
+      1005,
+      "05-the-property-1.m4a"
      ],
      [
       1616,
-      1226
+      1226,
+      "06-the-property-2.m4a"
      ],
      [
       1617,
-      831
+      831,
+      "07-the-property-3.m4a"
      ]
     ]
    },
@@ -2600,23 +2607,28 @@ window.BOOKS=[
     "p": [
      [
       1618,
-      975
+      975,
+      "08-the-owners-1.m4a"
      ],
      [
       1619,
-      1176
+      1176,
+      "09-the-owners-2.m4a"
      ],
      [
       1620,
-      1028
+      1028,
+      "10-the-owners-3.m4a"
      ],
      [
       1621,
-      821
+      821,
+      "11-the-owners-4.m4a"
      ],
      [
       1622,
-      943
+      943,
+      "12-the-owners-5.m4a"
      ]
     ]
    },
@@ -2629,15 +2641,18 @@ window.BOOKS=[
     "p": [
      [
       1623,
-      903
+      903,
+      "13-parliament-and-property-1.m4a"
      ],
      [
       1624,
-      980
+      980,
+      "14-parliament-and-property-2.m4a"
      ],
      [
       1625,
-      801
+      801,
+      "15-parliament-and-property-3.m4a"
      ]
     ]
    },
@@ -2650,23 +2665,28 @@ window.BOOKS=[
     "p": [
      [
       1626,
-      1072
+      1072,
+      "16-the-san-domingo-masses-begin-1.m4a"
      ],
      [
       1627,
-      903
+      903,
+      "17-the-san-domingo-masses-begin-2.m4a"
      ],
      [
       1628,
-      888
+      888,
+      "18-the-san-domingo-masses-begin-3.m4a"
      ],
      [
       1629,
-      1008
+      1008,
+      "19-the-san-domingo-masses-begin-4.m4a"
      ],
      [
       1630,
-      982
+      982,
+      "20-the-san-domingo-masses-begin-5.m4a"
      ]
     ]
    },
@@ -2679,19 +2699,23 @@ window.BOOKS=[
     "p": [
      [
       1631,
-      793
+      793,
+      "21-and-the-paris-masses-complete-1.m4a"
      ],
      [
       1632,
-      989
+      989,
+      "22-and-the-paris-masses-complete-2.m4a"
      ],
      [
       1633,
-      970
+      970,
+      "23-and-the-paris-masses-complete-3.m4a"
      ],
      [
       1634,
-      821
+      821,
+      "24-and-the-paris-masses-complete-4.m4a"
      ]
     ]
    },
@@ -2704,15 +2728,18 @@ window.BOOKS=[
     "p": [
      [
       1635,
-      1013
+      1013,
+      "25-the-rise-of-toussaint-1.m4a"
      ],
      [
       1636,
-      1291
+      1291,
+      "26-the-rise-of-toussaint-2.m4a"
      ],
      [
       1637,
-      849
+      849,
+      "27-the-rise-of-toussaint-3.m4a"
      ]
     ]
    },
@@ -2725,11 +2752,13 @@ window.BOOKS=[
     "p": [
      [
       1638,
-      957
+      957,
+      "28-the-mulattoes-try-and-fail-1.m4a"
      ],
      [
       1639,
-      743
+      743,
+      "29-the-mulattoes-try-and-fail-2.m4a"
      ]
     ]
    },
@@ -2742,19 +2771,23 @@ window.BOOKS=[
     "p": [
      [
       1640,
-      1000
+      1000,
+      "30-the-white-slave-owners-again-1.m4a"
      ],
      [
       1641,
-      773
+      773,
+      "31-the-white-slave-owners-again-2.m4a"
      ],
      [
       1642,
-      763
+      763,
+      "32-the-white-slave-owners-again-3.m4a"
      ],
      [
       1643,
-      828
+      828,
+      "33-the-white-slave-owners-again-4.m4a"
      ]
     ]
    },
@@ -2767,19 +2800,23 @@ window.BOOKS=[
     "p": [
      [
       1644,
-      1137
+      1137,
+      "34-the-expulsion-of-the-british-1.m4a"
      ],
      [
       1645,
-      831
+      831,
+      "35-the-expulsion-of-the-british-2.m4a"
      ],
      [
       1646,
-      889
+      889,
+      "36-the-expulsion-of-the-british-3.m4a"
      ],
      [
       1647,
-      1032
+      1032,
+      "37-the-expulsion-of-the-british-4.m4a"
      ]
     ]
    },
@@ -2792,11 +2829,13 @@ window.BOOKS=[
     "p": [
      [
       1648,
-      1053
+      1053,
+      "38-toussaint-seizes-the-power-1.m4a"
      ],
      [
       1649,
-      1216
+      1216,
+      "39-toussaint-seizes-the-power-2.m4a"
      ]
     ]
    },
@@ -2809,19 +2848,23 @@ window.BOOKS=[
     "p": [
      [
       1650,
-      1192
+      1192,
+      "40-the-black-consul-1.m4a"
      ],
      [
       1651,
-      1104
+      1104,
+      "41-the-black-consul-2.m4a"
      ],
      [
       1652,
-      1146
+      1146,
+      "42-the-black-consul-3.m4a"
      ],
      [
       1653,
-      857
+      857,
+      "43-the-black-consul-4.m4a"
      ]
     ]
    },
@@ -2834,15 +2877,18 @@ window.BOOKS=[
     "p": [
      [
       1654,
-      934
+      934,
+      "44-the-bourgeoisie-prepares-to-restore-slavery-1.m4a"
      ],
      [
       1655,
-      832
+      832,
+      "45-the-bourgeoisie-prepares-to-restore-slavery-2.m4a"
      ],
      [
       1656,
-      1388
+      1388,
+      "46-the-bourgeoisie-prepares-to-restore-slavery-3.m4a"
      ]
     ]
    },
@@ -2855,43 +2901,53 @@ window.BOOKS=[
     "p": [
      [
       1657,
-      775
+      775,
+      "47-the-war-of-independence-1.m4a"
      ],
      [
       1658,
-      987
+      987,
+      "48-the-war-of-independence-2.m4a"
      ],
      [
       1659,
-      1252
+      1252,
+      "49-the-war-of-independence-3.m4a"
      ],
      [
       1660,
-      958
+      958,
+      "50-the-war-of-independence-4.m4a"
      ],
      [
       1661,
-      924
+      924,
+      "51-the-war-of-independence-5.m4a"
      ],
      [
       1662,
-      906
+      906,
+      "52-the-war-of-independence-6.m4a"
      ],
      [
       1663,
-      741
+      741,
+      "53-the-war-of-independence-7.m4a"
      ],
      [
       1664,
-      1150
+      1150,
+      "54-the-war-of-independence-8.m4a"
      ],
      [
       1665,
-      1229
+      1229,
+      "55-the-war-of-independence-9.m4a"
      ],
      [
       1666,
-      1009
+      1009,
+      "56-the-war-of-independence-10.m4a"
      ]
     ]
    },
@@ -2904,27 +2960,33 @@ window.BOOKS=[
     "p": [
      [
       1667,
-      954
+      954,
+      "57-from-toussaint-l-ouverture-to-fidel-castro-1.m4a"
      ],
      [
       1668,
-      848
+      848,
+      "58-from-toussaint-l-ouverture-to-fidel-castro-2.m4a"
      ],
      [
       1669,
-      637
+      637,
+      "59-from-toussaint-l-ouverture-to-fidel-castro-3.m4a"
      ],
      [
       1670,
-      1107
+      1107,
+      "60-from-toussaint-l-ouverture-to-fidel-castro-4.m4a"
      ],
      [
       1671,
-      957
+      957,
+      "61-from-toussaint-l-ouverture-to-fidel-castro-5.m4a"
      ]
     ]
    }
-  ]
+  ],
+  "ia": "farsi-audio-black-jacobins"
  },
  {
   "slug": "hydra",
@@ -3600,15 +3662,18 @@ window.BOOKS=[
     "p": [
      [
       1674,
-      506
+      506,
+      "01-introduction-1.m4a"
      ],
      [
       1675,
-      1036
+      1036,
+      "02-introduction-2.m4a"
      ],
      [
       1676,
-      776
+      776,
+      "03-introduction-3.m4a"
      ]
     ]
    },
@@ -3621,15 +3686,18 @@ window.BOOKS=[
     "p": [
      [
       1677,
-      1310
+      1310,
+      "04-how-to-get-away-with-murder-1.m4a"
      ],
      [
       1678,
-      1141
+      1141,
+      "05-how-to-get-away-with-murder-2.m4a"
      ],
      [
       1679,
-      744
+      744,
+      "06-how-to-get-away-with-murder-3.m4a"
      ]
     ]
    },
@@ -3642,15 +3710,18 @@ window.BOOKS=[
     "p": [
      [
       1680,
-      1080
+      1080,
+      "07-the-united-states-of-fordl-ndia-1.m4a"
      ],
      [
       1681,
-      1071
+      1071,
+      "08-the-united-states-of-fordl-ndia-2.m4a"
      ],
      [
       1682,
-      1291
+      1291,
+      "09-the-united-states-of-fordl-ndia-3.m4a"
      ]
     ]
    },
@@ -3663,27 +3734,33 @@ window.BOOKS=[
     "p": [
      [
       1683,
-      1528
+      1528,
+      "10-disaster-capitalism-1.m4a"
      ],
      [
       1684,
-      1103
+      1103,
+      "11-disaster-capitalism-2.m4a"
      ],
      [
       1685,
-      739
+      739,
+      "12-disaster-capitalism-3.m4a"
      ],
      [
       1686,
-      938
+      938,
+      "13-disaster-capitalism-4.m4a"
      ],
      [
       1687,
-      1389
+      1389,
+      "14-disaster-capitalism-5.m4a"
      ],
      [
       1688,
-      1186
+      1186,
+      "15-disaster-capitalism-6.m4a"
      ]
     ]
    },
@@ -3696,27 +3773,33 @@ window.BOOKS=[
     "p": [
      [
       1689,
-      1257
+      1257,
+      "16-american-made-sweatshops-how-big-business-plans-1.m4a"
      ],
      [
       1690,
-      807
+      807,
+      "17-american-made-sweatshops-how-big-business-plans-2.m4a"
      ],
      [
       1691,
-      1006
+      1006,
+      "18-american-made-sweatshops-how-big-business-plans-3.m4a"
      ],
      [
       1692,
-      1153
+      1153,
+      "19-american-made-sweatshops-how-big-business-plans-4.m4a"
      ],
      [
       1693,
-      1036
+      1036,
+      "20-american-made-sweatshops-how-big-business-plans-5.m4a"
      ],
      [
       1694,
-      1357
+      1357,
+      "21-american-made-sweatshops-how-big-business-plans-6.m4a"
      ]
     ]
    },
@@ -3729,27 +3812,33 @@ window.BOOKS=[
     "p": [
      [
       1695,
-      1284
+      1284,
+      "22-buying-time-how-big-banks-plan-1.m4a"
      ],
      [
       1696,
-      892
+      892,
+      "23-buying-time-how-big-banks-plan-2.m4a"
      ],
      [
       1697,
-      1066
+      1066,
+      "24-buying-time-how-big-banks-plan-3.m4a"
      ],
      [
       1698,
-      1028
+      1028,
+      "25-buying-time-how-big-banks-plan-4.m4a"
      ],
      [
       1699,
-      850
+      850,
+      "26-buying-time-how-big-banks-plan-5.m4a"
      ],
      [
       1700,
-      950
+      950,
+      "27-buying-time-how-big-banks-plan-6.m4a"
      ]
     ]
    },
@@ -3762,31 +3851,38 @@ window.BOOKS=[
     "p": [
      [
       1701,
-      932
+      932,
+      "28-capital-s-cronies-how-states-plan-1.m4a"
      ],
      [
       1702,
-      902
+      902,
+      "29-capital-s-cronies-how-states-plan-2.m4a"
      ],
      [
       1703,
-      780
+      780,
+      "30-capital-s-cronies-how-states-plan-3.m4a"
      ],
      [
       1704,
-      853
+      853,
+      "31-capital-s-cronies-how-states-plan-4.m4a"
      ],
      [
       1705,
-      856
+      856,
+      "32-capital-s-cronies-how-states-plan-5.m4a"
      ],
      [
       1706,
-      1153
+      1153,
+      "33-capital-s-cronies-how-states-plan-6.m4a"
      ],
      [
       1707,
-      759
+      759,
+      "34-capital-s-cronies-how-states-plan-7.m4a"
      ]
     ]
    },
@@ -3799,35 +3895,43 @@ window.BOOKS=[
     "p": [
      [
       1708,
-      1172
+      1172,
+      "35-money-at-six-percent-how-empires-plan-1.m4a"
      ],
      [
       1709,
-      1125
+      1125,
+      "36-money-at-six-percent-how-empires-plan-2.m4a"
      ],
      [
       1710,
-      1225
+      1225,
+      "37-money-at-six-percent-how-empires-plan-3.m4a"
      ],
      [
       1711,
-      869
+      869,
+      "38-money-at-six-percent-how-empires-plan-4.m4a"
      ],
      [
       1712,
-      890
+      890,
+      "39-money-at-six-percent-how-empires-plan-5.m4a"
      ],
      [
       1713,
-      927
+      927,
+      "40-money-at-six-percent-how-empires-plan-6.m4a"
      ],
      [
       1714,
-      965
+      965,
+      "41-money-at-six-percent-how-empires-plan-7.m4a"
      ],
      [
       1715,
-      892
+      892,
+      "42-money-at-six-percent-how-empires-plan-8.m4a"
      ]
     ]
    },
@@ -3840,23 +3944,28 @@ window.BOOKS=[
     "p": [
      [
       1716,
-      1196
+      1196,
+      "43-the-architect-and-the-bee-how-to-plan-democratic-1.m4a"
      ],
      [
       1717,
-      1096
+      1096,
+      "44-the-architect-and-the-bee-how-to-plan-democratic-2.m4a"
      ],
      [
       1718,
-      1121
+      1121,
+      "45-the-architect-and-the-bee-how-to-plan-democratic-3.m4a"
      ],
      [
       1719,
-      1323
+      1323,
+      "46-the-architect-and-the-bee-how-to-plan-democratic-4.m4a"
      ],
      [
       1720,
-      832
+      832,
+      "47-the-architect-and-the-bee-how-to-plan-democratic-5.m4a"
      ]
     ]
    },
@@ -3869,23 +3978,28 @@ window.BOOKS=[
     "p": [
      [
       1721,
-      965
+      965,
+      "48-taking-back-control-democratic-planning-at-scale-1.m4a"
      ],
      [
       1722,
-      1059
+      1059,
+      "49-taking-back-control-democratic-planning-at-scale-2.m4a"
      ],
      [
       1723,
-      921
+      921,
+      "50-taking-back-control-democratic-planning-at-scale-3.m4a"
      ],
      [
       1724,
-      1197
+      1197,
+      "51-taking-back-control-democratic-planning-at-scale-4.m4a"
      ],
      [
       1725,
-      1005
+      1005,
+      "52-taking-back-control-democratic-planning-at-scale-5.m4a"
      ]
     ]
    },
@@ -3898,11 +4012,13 @@ window.BOOKS=[
     "p": [
      [
       1726,
-      958
+      958,
+      "53-conclusion.m4a"
      ]
     ]
    }
-  ]
+  ],
+  "ia": "farsi-audio-vulture-capitalism"
  },
  {
   "slug": "making-a-killing",
@@ -4857,19 +4973,23 @@ window.BOOKS=[
     "p": [
      [
       1569,
-      1169
+      1169,
+      "01-what-lies-beneath-1.m4a"
      ],
      [
       1570,
-      961
+      961,
+      "02-what-lies-beneath-2.m4a"
      ],
      [
       1571,
-      1156
+      1156,
+      "03-what-lies-beneath-3.m4a"
      ],
      [
       1572,
-      996
+      996,
+      "04-what-lies-beneath-4.m4a"
      ]
     ]
    },
@@ -4882,23 +5002,28 @@ window.BOOKS=[
     "p": [
      [
       1573,
-      1091
+      1091,
+      "05-what-lies-ahead-1.m4a"
      ],
      [
       1574,
-      1240
+      1240,
+      "06-what-lies-ahead-2.m4a"
      ],
      [
       1575,
-      1063
+      1063,
+      "07-what-lies-ahead-3.m4a"
      ],
      [
       1576,
-      1176
+      1176,
+      "08-what-lies-ahead-4.m4a"
      ],
      [
       1577,
-      1063
+      1063,
+      "09-what-lies-ahead-5.m4a"
      ]
     ]
    },
@@ -4911,27 +5036,33 @@ window.BOOKS=[
     "p": [
      [
       1578,
-      1080
+      1080,
+      "10-agricultural-sprawl-1.m4a"
      ],
      [
       1579,
-      1034
+      1034,
+      "11-agricultural-sprawl-2.m4a"
      ],
      [
       1580,
-      1197
+      1197,
+      "12-agricultural-sprawl-3.m4a"
      ],
      [
       1581,
-      872
+      872,
+      "13-agricultural-sprawl-4.m4a"
      ],
      [
       1582,
-      1179
+      1179,
+      "14-agricultural-sprawl-5.m4a"
      ],
      [
       1583,
-      1246
+      1246,
+      "15-agricultural-sprawl-6.m4a"
      ]
     ]
    },
@@ -4944,27 +5075,33 @@ window.BOOKS=[
     "p": [
      [
       1584,
-      1389
+      1389,
+      "16-fruitful-1.m4a"
      ],
      [
       1585,
-      1299
+      1299,
+      "17-fruitful-2.m4a"
      ],
      [
       1586,
-      1039
+      1039,
+      "18-fruitful-3.m4a"
      ],
      [
       1587,
-      1011
+      1011,
+      "19-fruitful-4.m4a"
      ],
      [
       1588,
-      938
+      938,
+      "20-fruitful-5.m4a"
      ],
      [
       1589,
-      1101
+      1101,
+      "21-fruitful-6.m4a"
      ]
     ]
    },
@@ -4977,19 +5114,23 @@ window.BOOKS=[
     "p": [
      [
       1590,
-      1023
+      1023,
+      "22-the-number-of-the-feast-1.m4a"
      ],
      [
       1591,
-      944
+      944,
+      "23-the-number-of-the-feast-2.m4a"
      ],
      [
       1592,
-      854
+      854,
+      "24-the-number-of-the-feast-3.m4a"
      ],
      [
       1593,
-      951
+      951,
+      "25-the-number-of-the-feast-4.m4a"
      ]
     ]
    },
@@ -5002,27 +5143,33 @@ window.BOOKS=[
     "p": [
      [
       1594,
-      1271
+      1271,
+      "26-putting-down-roots-1.m4a"
      ],
      [
       1595,
-      1235
+      1235,
+      "27-putting-down-roots-2.m4a"
      ],
      [
       1596,
-      1381
+      1381,
+      "28-putting-down-roots-3.m4a"
      ],
      [
       1597,
-      913
+      913,
+      "29-putting-down-roots-4.m4a"
      ],
      [
       1598,
-      1116
+      1116,
+      "30-putting-down-roots-5.m4a"
      ],
      [
       1599,
-      863
+      863,
+      "31-putting-down-roots-6.m4a"
      ]
     ]
    },
@@ -5035,23 +5182,28 @@ window.BOOKS=[
     "p": [
      [
       1600,
-      1019
+      1019,
+      "32-farmfree-1.m4a"
      ],
      [
       1601,
-      1004
+      1004,
+      "33-farmfree-2.m4a"
      ],
      [
       1602,
-      971
+      971,
+      "34-farmfree-3.m4a"
      ],
      [
       1603,
-      922
+      922,
+      "35-farmfree-4.m4a"
      ],
      [
       1604,
-      1069
+      1069,
+      "36-farmfree-5.m4a"
      ]
     ]
    },
@@ -5064,15 +5216,18 @@ window.BOOKS=[
     "p": [
      [
       1605,
-      1208
+      1208,
+      "37-pastures-new-1.m4a"
      ],
      [
       1606,
-      1137
+      1137,
+      "38-pastures-new-2.m4a"
      ],
      [
       1607,
-      1642
+      1642,
+      "39-pastures-new-3.m4a"
      ]
     ]
    },
@@ -5085,11 +5240,13 @@ window.BOOKS=[
     "p": [
      [
       1608,
-      1268
+      1268,
+      "40-the-ice-saints.m4a"
      ]
     ]
    }
-  ]
+  ],
+  "ia": "farsi-audio-regenesis"
  },
  {
   "slug": "crude",
@@ -6179,15 +6336,18 @@ window.BOOKS=[
     "p": [
      [
       1501,
-      1166
+      1166,
+      "01-cracks-in-the-foundation-1.m4a"
      ],
      [
       1502,
-      550
+      550,
+      "02-cracks-in-the-foundation-2.m4a"
      ],
      [
       1503,
-      881
+      881,
+      "03-cracks-in-the-foundation-3.m4a"
      ]
     ]
    },
@@ -6200,19 +6360,23 @@ window.BOOKS=[
     "p": [
      [
       1504,
-      1084
+      1084,
+      "04-david-versus-goliath-1.m4a"
      ],
      [
       1505,
-      710
+      710,
+      "05-david-versus-goliath-2.m4a"
      ],
      [
       1506,
-      998
+      998,
+      "06-david-versus-goliath-3.m4a"
      ],
      [
       1507,
-      720
+      720,
+      "07-david-versus-goliath-4.m4a"
      ]
     ]
    },
@@ -6225,19 +6389,23 @@ window.BOOKS=[
     "p": [
      [
       1508,
-      907
+      907,
+      "08-wielding-public-pressure-1.m4a"
      ],
      [
       1509,
-      957
+      957,
+      "09-wielding-public-pressure-2.m4a"
      ],
      [
       1510,
-      717
+      717,
+      "10-wielding-public-pressure-3.m4a"
      ],
      [
       1511,
-      1074
+      1074,
+      "11-wielding-public-pressure-4.m4a"
      ]
     ]
    },
@@ -6250,19 +6418,23 @@ window.BOOKS=[
     "p": [
      [
       1512,
-      888
+      888,
+      "12-the-walkout-1.m4a"
      ],
      [
       1513,
-      1049
+      1049,
+      "13-the-walkout-2.m4a"
      ],
      [
       1514,
-      1280
+      1280,
+      "14-the-walkout-3.m4a"
      ],
      [
       1515,
-      667
+      667,
+      "15-the-walkout-4.m4a"
      ]
     ]
    },
@@ -6275,19 +6447,23 @@ window.BOOKS=[
     "p": [
      [
       1516,
-      808
+      808,
+      "16-winning-a-union-1.m4a"
      ],
      [
       1517,
-      926
+      926,
+      "17-winning-a-union-2.m4a"
      ],
      [
       1518,
-      772
+      772,
+      "18-winning-a-union-3.m4a"
      ],
      [
       1519,
-      683
+      683,
+      "19-winning-a-union-4.m4a"
      ]
     ]
    },
@@ -6300,15 +6476,18 @@ window.BOOKS=[
     "p": [
      [
       1520,
-      1375
+      1375,
+      "20-the-fight-for-recognition-1.m4a"
      ],
      [
       1521,
-      1009
+      1009,
+      "21-the-fight-for-recognition-2.m4a"
      ],
      [
       1522,
-      1183
+      1183,
+      "22-the-fight-for-recognition-3.m4a"
      ]
     ]
    },
@@ -6321,15 +6500,18 @@ window.BOOKS=[
     "p": [
      [
       1523,
-      1136
+      1136,
+      "23-billionaire-class-consciousness-1.m4a"
      ],
      [
       1524,
-      1104
+      1104,
+      "24-billionaire-class-consciousness-2.m4a"
      ],
      [
       1525,
-      723
+      723,
+      "25-billionaire-class-consciousness-3.m4a"
      ]
     ]
    },
@@ -6342,15 +6524,18 @@ window.BOOKS=[
     "p": [
      [
       1526,
-      1296
+      1296,
+      "26-the-takeover-1.m4a"
      ],
      [
       1527,
-      833
+      833,
+      "27-the-takeover-2.m4a"
      ],
      [
       1528,
-      756
+      756,
+      "28-the-takeover-3.m4a"
      ]
     ]
    },
@@ -6363,15 +6548,18 @@ window.BOOKS=[
     "p": [
      [
       1529,
-      724
+      724,
+      "29-the-perils-of-delayed-conflict-1.m4a"
      ],
      [
       1530,
-      686
+      686,
+      "30-the-perils-of-delayed-conflict-2.m4a"
      ],
      [
       1531,
-      694
+      694,
+      "31-the-perils-of-delayed-conflict-3.m4a"
      ]
     ]
    },
@@ -6384,15 +6572,18 @@ window.BOOKS=[
     "p": [
      [
       1532,
-      1498
+      1498,
+      "32-the-strike-1.m4a"
      ],
      [
       1533,
-      1144
+      1144,
+      "33-the-strike-2.m4a"
      ],
      [
       1534,
-      920
+      920,
+      "34-the-strike-3.m4a"
      ]
     ]
    },
@@ -6405,15 +6596,18 @@ window.BOOKS=[
     "p": [
      [
       1535,
-      735
+      735,
+      "35-a-reckoning-1.m4a"
      ],
      [
       1536,
-      761
+      761,
+      "36-a-reckoning-2.m4a"
      ]
     ]
    }
-  ]
+  ],
+  "ia": "farsi-audio-against-tech-oligarchy"
  },
  {
   "slug": "slow",
@@ -7567,7 +7761,8 @@ window.BOOKS=[
     "p": [
      [
       1539,
-      855
+      855,
+      "01-preface.m4a"
      ]
     ]
    },
@@ -7580,19 +7775,23 @@ window.BOOKS=[
     "p": [
      [
       1540,
-      1124
+      1124,
+      "02-out-of-time-1.m4a"
      ],
      [
       1541,
-      1383
+      1383,
+      "03-out-of-time-2.m4a"
      ],
      [
       1542,
-      982
+      982,
+      "04-out-of-time-3.m4a"
      ],
      [
       1543,
-      1092
+      1092,
+      "05-out-of-time-4.m4a"
      ]
     ]
    },
@@ -7605,19 +7804,23 @@ window.BOOKS=[
     "p": [
      [
       1544,
-      1112
+      1112,
+      "06-racial-fascism-1.m4a"
      ],
      [
       1545,
-      872
+      872,
+      "07-racial-fascism-2.m4a"
      ],
      [
       1546,
-      886
+      886,
+      "08-racial-fascism-3.m4a"
      ],
      [
       1547,
-      612
+      612,
+      "09-racial-fascism-4.m4a"
      ]
     ]
    },
@@ -7630,19 +7833,23 @@ window.BOOKS=[
     "p": [
      [
       1548,
-      1087
+      1087,
+      "10-fascist-freedom-1.m4a"
      ],
      [
       1549,
-      867
+      867,
+      "11-fascist-freedom-2.m4a"
      ],
      [
       1550,
-      999
+      999,
+      "12-fascist-freedom-3.m4a"
      ],
      [
       1551,
-      1066
+      1066,
+      "13-fascist-freedom-4.m4a"
      ]
     ]
    },
@@ -7655,15 +7862,18 @@ window.BOOKS=[
     "p": [
      [
       1552,
-      1085
+      1085,
+      "14-a-phantom-with-limbs-of-steel-1.m4a"
      ],
      [
       1553,
-      907
+      907,
+      "15-a-phantom-with-limbs-of-steel-2.m4a"
      ],
      [
       1554,
-      845
+      845,
+      "16-a-phantom-with-limbs-of-steel-3.m4a"
      ]
     ]
    },
@@ -7676,15 +7886,18 @@ window.BOOKS=[
     "p": [
      [
       1555,
-      1222
+      1222,
+      "17-rushing-forward-into-the-past-1.m4a"
      ],
      [
       1556,
-      937
+      937,
+      "18-rushing-forward-into-the-past-2.m4a"
      ],
      [
       1557,
-      1124
+      1124,
+      "19-rushing-forward-into-the-past-3.m4a"
      ]
     ]
    },
@@ -7697,15 +7910,18 @@ window.BOOKS=[
     "p": [
      [
       1558,
-      852
+      852,
+      "20-ideas-without-words-1.m4a"
      ],
      [
       1559,
-      874
+      874,
+      "21-ideas-without-words-2.m4a"
      ],
      [
       1560,
-      1072
+      1072,
+      "22-ideas-without-words-3.m4a"
      ]
     ]
    },
@@ -7718,19 +7934,23 @@ window.BOOKS=[
     "p": [
      [
       1561,
-      842
+      842,
+      "23-cathedrals-of-erotic-misery-1.m4a"
      ],
      [
       1562,
-      982
+      982,
+      "24-cathedrals-of-erotic-misery-2.m4a"
      ],
      [
       1563,
-      1046
+      1046,
+      "25-cathedrals-of-erotic-misery-3.m4a"
      ],
      [
       1564,
-      711
+      711,
+      "26-cathedrals-of-erotic-misery-4.m4a"
      ]
     ]
    },
@@ -7743,11 +7963,13 @@ window.BOOKS=[
     "p": [
      [
       1565,
-      736
+      736,
+      "27-conclusion.m4a"
      ]
     ]
    }
-  ]
+  ],
+  "ia": "farsi-audio-late-fascism"
  },
  {
   "slug": "is-science-enough",
@@ -8546,7 +8768,8 @@ window.BOOKS=[
     "p": [
      [
       1445,
-      1004
+      1004,
+      "01-preface.m4a"
      ]
     ]
    },
@@ -8559,15 +8782,18 @@ window.BOOKS=[
     "p": [
      [
       1446,
-      1153
+      1153,
+      "02-rational-fascism-1.m4a"
      ],
      [
       1447,
-      1066
+      1066,
+      "03-rational-fascism-2.m4a"
      ],
      [
       1448,
-      832
+      832,
+      "04-rational-fascism-3.m4a"
      ]
     ]
    },
@@ -8580,11 +8806,13 @@ window.BOOKS=[
     "p": [
      [
       1449,
-      901
+      901,
+      "05-let-us-now-praise-revolution-1.m4a"
      ],
      [
       1450,
-      896
+      896,
+      "06-let-us-now-praise-revolution-2.m4a"
      ]
     ]
    },
@@ -8597,15 +8825,18 @@ window.BOOKS=[
     "p": [
      [
       1451,
-      1081
+      1081,
+      "07-left-anticommunism-1.m4a"
      ],
      [
       1452,
-      667
+      667,
+      "08-left-anticommunism-2.m4a"
      ],
      [
       1453,
-      1020
+      1020,
+      "09-left-anticommunism-3.m4a"
      ]
     ]
    },
@@ -8618,11 +8849,13 @@ window.BOOKS=[
     "p": [
      [
       1454,
-      1096
+      1096,
+      "10-communism-in-wonderland-1.m4a"
      ],
      [
       1455,
-      1379
+      1379,
+      "11-communism-in-wonderland-2.m4a"
      ]
     ]
    },
@@ -8635,11 +8868,13 @@ window.BOOKS=[
     "p": [
      [
       1456,
-      1106
+      1106,
+      "12-stalin-s-fingers-1.m4a"
      ],
      [
       1457,
-      1148
+      1148,
+      "13-stalin-s-fingers-2.m4a"
      ]
     ]
    },
@@ -8652,11 +8887,13 @@ window.BOOKS=[
     "p": [
      [
       1458,
-      1100
+      1100,
+      "14-the-free-market-paradise-goes-east-i-1.m4a"
      ],
      [
       1459,
-      887
+      887,
+      "15-the-free-market-paradise-goes-east-i-2.m4a"
      ]
     ]
    },
@@ -8669,11 +8906,13 @@ window.BOOKS=[
     "p": [
      [
       1460,
-      1188
+      1188,
+      "16-the-free-market-paradise-goes-east-ii-1.m4a"
      ],
      [
       1461,
-      1823
+      1823,
+      "17-the-free-market-paradise-goes-east-ii-2.m4a"
      ]
     ]
    },
@@ -8686,15 +8925,18 @@ window.BOOKS=[
     "p": [
      [
       1462,
-      838
+      838,
+      "18-the-end-of-marxism-1.m4a"
      ],
      [
       1463,
-      1023
+      1023,
+      "19-the-end-of-marxism-2.m4a"
      ],
      [
       1464,
-      825
+      825,
+      "20-the-end-of-marxism-3.m4a"
      ]
     ]
    },
@@ -8707,19 +8949,23 @@ window.BOOKS=[
     "p": [
      [
       1465,
-      1171
+      1171,
+      "21-anything-but-class-avoiding-the-c-word-1.m4a"
      ],
      [
       1466,
-      983
+      983,
+      "22-anything-but-class-avoiding-the-c-word-2.m4a"
      ],
      [
       1467,
-      814
+      814,
+      "23-anything-but-class-avoiding-the-c-word-3.m4a"
      ]
     ]
    }
-  ]
+  ],
+  "ia": "farsi-audio-blackshirts-and-reds"
  },
  {
   "slug": "pipeline",
