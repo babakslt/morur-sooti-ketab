@@ -72,6 +72,11 @@ const badge = await page.evaluate(() => {
 });
 ok(badge.n === badge.playable && badge.playable === 6, `one playable badge per archive.org book (${badge.n})`);
 ok(!!badge.geo && badge.geo.dx <= 2 && badge.geo.gap >= 6 && badge.geo.gap <= 22 && badge.geo.size >= 48, 'badge centred at bottom of cover and at least 48px');
+const pf = page.locator('.card .pf').first();
+ok((await pf.evaluate(el => getComputedStyle(el).opacity)) === '0.75', 'play badge rests at 0.75 opacity');
+await page.locator('.card:has(.pf)').first().hover();
+await page.waitForTimeout(250);
+ok((await pf.evaluate(el => getComputedStyle(el).opacity)) === '1', 'play badge goes opaque on cover hover');
 const cols = () => page.evaluate(() => getComputedStyle(document.querySelector('.grid')).gridTemplateColumns.split(' ').length);
 ok((await cols()) === 6, 'wide viewport: 6 grid columns');
 await page.setViewportSize({ width: 900, height: 900 });
