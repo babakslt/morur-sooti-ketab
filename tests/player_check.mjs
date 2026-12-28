@@ -63,7 +63,7 @@ await page.goto(URL);
 await page.waitForSelector('.card');
 ok((await page.locator('.card').count()) >= 33, 'grid renders book cards');
 ok((await txt('.hd h1')).includes('مرور'), 'grid heading present');
-ok((await txt('.ver')).includes('نسخه ۳۰'), 'footer shows v30');
+ok((await txt('.ver')).includes('نسخه ۳۱'), 'footer shows v30');
 
 // 1b) playable badge on covers: one per archive.org book, centred at the bottom, big
 const badge = await page.evaluate(() => {

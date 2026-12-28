@@ -184,7 +184,7 @@ async function archiveUrlFor(page, slug, fname) {
     ok(h1.length > 0, `route ${label} renders an h1 (${h1.slice(0, 26)})`);
     if (h1Expect) ok(h1.includes(h1Expect), `route ${label} h1 matches «${h1Expect}»`);
     const vers = page.locator('.ver');
-    ok((await vers.count()) === 1 && (await vers.textContent()).includes('نسخه ۳۰'), `route ${label} shows single v30 footer`);
+    ok((await vers.count()) === 1 && (await vers.textContent()).includes('نسخه ۳۱'), `route ${label} shows single v30 footer`);
     ok((await page.title()).trim().length > 0, `route ${label} sets document.title`);
     ok(c.errors.length === eb, `route ${label} no console/page errors${c.errors.length > eb ? ': ' + c.errors.slice(eb).join(' | ') : ''}`);
   }
@@ -195,7 +195,7 @@ async function archiveUrlFor(page, slug, fname) {
 
   // storage shape + hygiene
   const keys = await page.evaluate(() => Object.keys(localStorage).sort());
-  ok(keys.every(k => k === 'morur-user' || k === 'fs-size'), 'localStorage only holds morur-user (+ optional fs-size): ' + keys.join(','));
+  ok(keys.every(k => k === 'morur-user' || k === 'fs-size' || k === 'morur-theme'), 'localStorage only holds morur-user (+ optional fs-size, morur-theme): ' + keys.join(','));
   ok(keys.includes('morur-user'), 'morur-user key exists after mutation');
   const u = await getU(page);
   ok(deepEq(Object.keys(u).sort(), ['done', 'lists', 'pos', 'rate', 'star', 'stats', 'v']), 'morur-user top-level shape: ' + Object.keys(u).join(','));
@@ -211,7 +211,7 @@ async function archiveUrlFor(page, slug, fname) {
   await page.locator('#fsMore').click();
   await page.waitForTimeout(30);
   const keys2 = await page.evaluate(() => Object.keys(localStorage).sort());
-  ok(deepEq(keys2, ['fs-size', 'morur-user']), 'font button writes only fs-size alongside morur-user: ' + keys2.join(','));
+  ok(keys2.every(k => k === 'morur-user' || k === 'fs-size' || k === 'morur-theme') && keys2.includes('fs-size') && keys2.includes('morur-user'), 'font button writes only fs-size (plus allowed keys) alongside morur-user: ' + keys2.join(','));
   ok((await page.evaluate(() => localStorage.getItem('fs-size'))) === '19', 'fs-size incremented from 18 to 19');
   const uAfterFs = await getU(page);
   ok(deepEq(uAfterFs, u), 'font-size change does not alter morur-user');
@@ -287,7 +287,7 @@ async function archiveUrlFor(page, slug, fname) {
   ok(h === '' || h === '#/', 'star click on home card does not navigate');
   let u = await getU(page);
   ok(u.star.vulture === 1, 'home card star writes U.star.vulture');
-  ok(await homeStar.evaluate(el => el.classList.contains('on') && el.getAttribute('aria-pressed') === 'true' && el.textContent === '★'), 'home star button shows on/★/aria-pressed');
+  ok(await homeStar.evaluate(el => el.classList.contains('on') && el.getAttribute('aria-pressed') === 'true' && !!el.querySelector('use[href="#i-star"]') && !/[★☆]/.test(el.textContent)), 'home star button shows on/i-star/aria-pressed');
   await page.reload();
   await page.waitForSelector('.card');
   ok(await page.locator('#gridBox [data-star="vulture"]').evaluate(el => el.classList.contains('on') && el.getAttribute('aria-pressed') === 'true'), 'home star persists after reload');
@@ -303,15 +303,15 @@ async function archiveUrlFor(page, slug, fname) {
   await page.goto(URL + '#/dawn');
   await page.waitForSelector('.ch');
   const sideStar = page.locator('.sideacts [data-star="dawn"]');
-  ok((await sideStar.textContent()).trim() === '★ ستاره', 'book page star label initially ★ ستاره');
+  ok((await sideStar.textContent()).trim() === 'ستاره' && await sideStar.evaluate(el => !!el.querySelector('use[href="#i-star"]') && el.getAttribute('aria-pressed') === 'false'), 'book page star label initially ستاره + i-star');
   await sideStar.click();
   await page.waitForTimeout(60);
   u = await getU(page);
   ok(u.star.dawn === 1, 'book page star writes U.star.dawn');
-  ok((await sideStar.textContent()).trim() === '★ ستاره‌دار' && await sideStar.evaluate(el => el.classList.contains('on')), 'book page star label switches to ★ ستاره‌دار');
+  ok((await sideStar.textContent()).trim() === 'ستاره‌دار' && await sideStar.evaluate(el => el.classList.contains('on') && el.getAttribute('aria-pressed') === 'true'), 'book page star label switches to ستاره‌دار + on');
   await page.reload();
   await page.waitForSelector('.ch');
-  ok((await page.locator('.sideacts [data-star="dawn"]').textContent()).trim() === '★ ستاره‌دار', 'book page star persists after reload');
+  ok((await page.locator('.sideacts [data-star="dawn"]').textContent()).trim() === 'ستاره‌دار', 'book page star persists after reload');
 
   await page.goto(URL + '#/starred');
   await page.waitForSelector('#app h1');
@@ -332,7 +332,7 @@ async function archiveUrlFor(page, slug, fname) {
   await page.waitForTimeout(60);
   u = await getU(page);
   ok(Object.keys(u.star).length === 0, 'unstar from book page empties star map');
-  ok((await page.locator('.sideacts [data-star="dawn"]').textContent()).trim() === '★ ستاره', 'book page star label back to ★ ستاره');
+  ok((await page.locator('.sideacts [data-star="dawn"]').textContent()).trim() === 'ستاره', 'book page star label back to ستاره');
   await page.goto(URL + '#/starred');
   await page.waitForSelector('.soonmsg');
   ok((await txt(page, '#app')).includes('هنوز کتابی را ستاره نکرده‌اید'), 'empty starred page message');
@@ -707,10 +707,10 @@ async function archiveUrlFor(page, slug, fname) {
   // play/pause inside fullscreen stays in sync
   await page.locator('#fsPlay').click();
   await page.waitForTimeout(50);
-  ok((await page.evaluate(() => window.__lastAudio.paused)) === true && (await txt(page, '#fsPlay')) === '▶', 'fullscreen play button pauses and shows ▶');
+  ok((await page.evaluate(() => window.__lastAudio.paused)) === true && await page.locator('#fsPlay').evaluate(el => !!el.querySelector('use[href="#i-play"]') && el.getAttribute('aria-label') === 'پخش'), 'fullscreen play button pauses and shows i-play/Pخش');
   await page.locator('#fsPlay').click();
   await page.waitForTimeout(50);
-  ok((await page.evaluate(() => window.__lastAudio.paused)) === false && (await txt(page, '#fsPlay')) === '❚❚', 'fullscreen play button resumes and shows ❚❚');
+  ok((await page.evaluate(() => window.__lastAudio.paused)) === false && await page.locator('#fsPlay').evaluate(el => !!el.querySelector('use[href="#i-pause"]') && el.getAttribute('aria-label') === 'توقف'), 'fullscreen play button resumes and shows i-pause/توقف');
 
   // close via X and reopen via title; playback continues
   await page.locator('#fsClose').click();
@@ -770,10 +770,10 @@ async function archiveUrlFor(page, slug, fname) {
   await page.waitForTimeout(80);
   const u2 = await getU(page);
   ok(u2.star.vulture === 1, 'fullscreen star toggles U.star for current book');
-  ok((await txt(page, '#fsStar')).trim() === '★ ستاره‌دار' && await page.locator('#fsStar').evaluate(el => el.classList.contains('on') && el.getAttribute('aria-pressed') === 'true'), 'fullscreen star label/state updates');
+  ok((await txt(page, '#fsStar')).trim() === 'ستاره‌دار' && await page.locator('#fsStar').evaluate(el => el.classList.contains('on') && el.getAttribute('aria-pressed') === 'true' && !!el.querySelector('use[href="#i-star"]')), 'fullscreen star label/state updates');
   await page.locator('#fsStar').click();
   await page.waitForTimeout(60);
-  ok(Object.keys((await getU(page)).star).length === 0 && (await txt(page, '#fsStar')).trim() === '★ ستاره', 'fullscreen star toggles off again');
+  ok(Object.keys((await getU(page)).star).length === 0 && (await txt(page, '#fsStar')).trim() === 'ستاره', 'fullscreen star toggles off again');
   await page.locator('#fsList').click();
   await page.waitForFunction(() => document.getElementById('listDlg').open);
   ok((await txt(page, '#listDlg .dlg-sub')).includes(info.t), 'fullscreen add-to-list opens dialog for current book');
