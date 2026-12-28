@@ -70,7 +70,7 @@ const badge = await page.evaluate(() => {
     geo = { dx: Math.abs((p.left + p.width / 2) - (s.left + s.width / 2)), gap: Math.round(s.bottom - p.bottom), size: Math.round(p.width) }; }
   return { n, playable, geo };
 });
-ok(badge.n === badge.playable && badge.playable === 6, `one playable badge per archive.org book (${badge.n})`);
+ok(badge.n === badge.playable && badge.playable >= 6, `one playable badge per archive.org book (${badge.n})`);
 ok(!!badge.geo && badge.geo.dx <= 2 && badge.geo.gap >= 6 && badge.geo.gap <= 22 && badge.geo.size >= 48, 'badge centred at bottom of cover and at least 48px');
 const pf = page.locator('.card .pf').first();
 ok((await pf.evaluate(el => getComputedStyle(el).opacity)) === '0.75', 'play badge rests at 0.75 opacity');

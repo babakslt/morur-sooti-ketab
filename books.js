@@ -4041,7 +4041,8 @@ window.BOOKS=[
     "p": [
      [
       1996,
-      325
+      325,
+      "01-world-revolution-1917-1936-preface.m4a"
      ]
     ]
    },
@@ -4054,11 +4055,13 @@ window.BOOKS=[
     "p": [
      [
       1997,
-      951
+      951,
+      "02-world-revolution-1917-1936-introductory-1.m4a"
      ],
      [
       1998,
-      920
+      920,
+      "02-world-revolution-1917-1936-introductory-2.m4a"
      ]
     ]
    },
@@ -4071,11 +4074,13 @@ window.BOOKS=[
     "p": [
      [
       1999,
-      1231
+      1231,
+      "03-world-revolution-1917-1936-chapter-1-marxism-1.m4a"
      ],
      [
       2000,
-      1092
+      1092,
+      "03-world-revolution-1917-1936-chapter-1-marxism-2.m4a"
      ]
     ]
    },
@@ -4088,19 +4093,23 @@ window.BOOKS=[
     "p": [
      [
       2001,
-      1340
+      1340,
+      "04-world-revolution-1917-1936-chapter-2-the-forerunners-of-the-third-international-1.m4a"
      ],
      [
       2002,
-      1343
+      1343,
+      "04-world-revolution-1917-1936-chapter-2-the-forerunners-of-the-third-international-2.m4a"
      ],
      [
       2003,
-      1496
+      1496,
+      "04-world-revolution-1917-1936-chapter-2-the-forerunners-of-the-third-international-3.m4a"
      ],
      [
       2004,
-      1308
+      1308,
+      "04-world-revolution-1917-1936-chapter-2-the-forerunners-of-the-third-international-4.m4a"
      ]
     ]
    },
@@ -4113,15 +4122,18 @@ window.BOOKS=[
     "p": [
      [
       2005,
-      1326
+      1326,
+      "05-world-revolution-1917-1936-chapter-3-the-war-and-the-russian-revolution-1.m4a"
      ],
      [
       2006,
-      1338
+      1338,
+      "05-world-revolution-1917-1936-chapter-3-the-war-and-the-russian-revolution-2.m4a"
      ],
      [
       2007,
-      1077
+      1077,
+      "05-world-revolution-1917-1936-chapter-3-the-war-and-the-russian-revolution-3.m4a"
      ]
     ]
    },
@@ -4134,15 +4146,18 @@ window.BOOKS=[
     "p": [
      [
       2008,
-      1055
+      1055,
+      "06-world-revolution-1917-1936-chapter-4-the-failure-of-the-world-revolution-and-the-foundation-of-the-international-1.m4a"
      ],
      [
       2009,
-      1178
+      1178,
+      "06-world-revolution-1917-1936-chapter-4-the-failure-of-the-world-revolution-and-the-foundation-of-the-international-2.m4a"
      ],
      [
       2010,
-      1296
+      1296,
+      "06-world-revolution-1917-1936-chapter-4-the-failure-of-the-world-revolution-and-the-foundation-of-the-international-3.m4a"
      ]
     ]
    },
@@ -4155,11 +4170,13 @@ window.BOOKS=[
     "p": [
      [
       2011,
-      1677
+      1677,
+      "07-world-revolution-1917-1936-chapter-5-lenin-and-socialism-1.m4a"
      ],
      [
       2012,
-      1652
+      1652,
+      "07-world-revolution-1917-1936-chapter-5-lenin-and-socialism-2.m4a"
      ]
     ]
    },
@@ -4172,15 +4189,18 @@ window.BOOKS=[
     "p": [
      [
       2013,
-      1179
+      1179,
+      "08-world-revolution-1917-1936-chapter-6-stalin-and-socialism-1.m4a"
      ],
      [
       2014,
-      1539
+      1539,
+      "08-world-revolution-1917-1936-chapter-6-stalin-and-socialism-2.m4a"
      ],
      [
       2015,
-      1502
+      1502,
+      "08-world-revolution-1917-1936-chapter-6-stalin-and-socialism-3.m4a"
      ]
     ]
    },
@@ -4193,19 +4213,23 @@ window.BOOKS=[
     "p": [
      [
       2016,
-      1477
+      1477,
+      "09-world-revolution-1917-1936-chapter-7-stalin-kills-the-1923-revolution-1.m4a"
      ],
      [
       2017,
-      1262
+      1262,
+      "09-world-revolution-1917-1936-chapter-7-stalin-kills-the-1923-revolution-2.m4a"
      ],
      [
       2018,
-      1243
+      1243,
+      "09-world-revolution-1917-1936-chapter-7-stalin-kills-the-1923-revolution-3.m4a"
      ],
      [
       2019,
-      1505
+      1505,
+      "09-world-revolution-1917-1936-chapter-7-stalin-kills-the-1923-revolution-4.m4a"
      ]
     ]
    },
@@ -4218,15 +4242,18 @@ window.BOOKS=[
     "p": [
      [
       2020,
-      1215
+      1215,
+      "10-world-revolution-1917-1936-chapter-8-the-kulak-and-the-british-general-council-1.m4a"
      ],
      [
       2021,
-      1239
+      1239,
+      "10-world-revolution-1917-1936-chapter-8-the-kulak-and-the-british-general-council-2.m4a"
      ],
      [
       2022,
-      1346
+      1346,
+      "10-world-revolution-1917-1936-chapter-8-the-kulak-and-the-british-general-council-3.m4a"
      ]
     ]
    },
@@ -4239,19 +4266,23 @@ window.BOOKS=[
     "p": [
      [
       2023,
-      1441
+      1441,
+      "11-world-revolution-1917-1936-chapter-9-stalin-ruins-the-chinese-revolution-1.m4a"
      ],
      [
       2024,
-      1618
+      1618,
+      "11-world-revolution-1917-1936-chapter-9-stalin-ruins-the-chinese-revolution-2.m4a"
      ],
      [
       2025,
-      1402
+      1402,
+      "11-world-revolution-1917-1936-chapter-9-stalin-ruins-the-chinese-revolution-3.m4a"
      ],
      [
       2026,
-      1438
+      1438,
+      "11-world-revolution-1917-1936-chapter-9-stalin-ruins-the-chinese-revolution-4.m4a"
      ]
     ]
    },
@@ -4264,11 +4295,13 @@ window.BOOKS=[
     "p": [
      [
       2027,
-      1552
+      1552,
+      "12-world-revolution-1917-1936-chapter-10-the-platform-and-the-five-year-plan-1.m4a"
      ],
      [
       2028,
-      1607
+      1607,
+      "12-world-revolution-1917-1936-chapter-10-the-platform-and-the-five-year-plan-2.m4a"
      ]
     ]
    },
@@ -4281,11 +4314,13 @@ window.BOOKS=[
     "p": [
      [
       2029,
-      1212
+      1212,
+      "13-world-revolution-1917-1936-chapter-11-industry-and-the-plan-1.m4a"
      ],
      [
       2030,
-      951
+      951,
+      "13-world-revolution-1917-1936-chapter-11-industry-and-the-plan-2.m4a"
      ]
     ]
    },
@@ -4298,23 +4333,28 @@ window.BOOKS=[
     "p": [
      [
       2031,
-      1373
+      1373,
+      "14-world-revolution-1917-1936-chapter-12-after-hitler-our-turn-1.m4a"
      ],
      [
       2032,
-      1629
+      1629,
+      "14-world-revolution-1917-1936-chapter-12-after-hitler-our-turn-2.m4a"
      ],
      [
       2033,
-      1542
+      1542,
+      "14-world-revolution-1917-1936-chapter-12-after-hitler-our-turn-3.m4a"
      ],
      [
       2034,
-      1614
+      1614,
+      "14-world-revolution-1917-1936-chapter-12-after-hitler-our-turn-4.m4a"
      ],
      [
       2035,
-      1658
+      1658,
+      "14-world-revolution-1917-1936-chapter-12-after-hitler-our-turn-5.m4a"
      ]
     ]
    },
@@ -4327,11 +4367,13 @@ window.BOOKS=[
     "p": [
      [
       2036,
-      1082
+      1082,
+      "15-world-revolution-1917-1936-chapter-13-the-great-retreat-1.m4a"
      ],
      [
       2037,
-      1087
+      1087,
+      "15-world-revolution-1917-1936-chapter-13-the-great-retreat-2.m4a"
      ]
     ]
    },
@@ -4344,19 +4386,23 @@ window.BOOKS=[
     "p": [
      [
       2038,
-      1212
+      1212,
+      "16-world-revolution-1917-1936-chapter-14-the-revolution-abandoned-1.m4a"
      ],
      [
       2039,
-      1196
+      1196,
+      "16-world-revolution-1917-1936-chapter-14-the-revolution-abandoned-2.m4a"
      ],
      [
       2040,
-      1436
+      1436,
+      "16-world-revolution-1917-1936-chapter-14-the-revolution-abandoned-3.m4a"
      ],
      [
       2041,
-      1083
+      1083,
+      "16-world-revolution-1917-1936-chapter-14-the-revolution-abandoned-4.m4a"
      ]
     ]
    },
@@ -4369,11 +4415,13 @@ window.BOOKS=[
     "p": [
      [
       2042,
-      1391
+      1391,
+      "17-world-revolution-1917-1936-chapter-15-a-fourth-international-the-only-hope-1.m4a"
      ],
      [
       2043,
-      1206
+      1206,
+      "17-world-revolution-1917-1936-chapter-15-a-fourth-international-the-only-hope-2.m4a"
      ]
     ]
    },
@@ -4386,11 +4434,13 @@ window.BOOKS=[
     "p": [
      [
       2044,
-      1308
+      1308,
+      "18-world-revolution-1917-1936-appendix-on-sidney-and-beatrice-webb-s-soviet-communism.m4a"
      ]
     ]
    }
-  ]
+  ],
+  "ia": "farsi-audio-world-revolution-1917-1936-readout"
  },
  {
   "slug": "plutonium",
@@ -4413,7 +4463,8 @@ window.BOOKS=[
     "p": [
      [
       1883,
-      1989
+      1989,
+      "01-plutonium-files-prologue.m4a"
      ]
     ]
    },
@@ -4426,7 +4477,8 @@ window.BOOKS=[
     "p": [
      [
       1884,
-      1077
+      1077,
+      "02-plutonium-files-the-acid-taste-of-plutonium.m4a"
      ]
     ]
    },
@@ -4439,7 +4491,8 @@ window.BOOKS=[
     "p": [
      [
       1885,
-      2143
+      2143,
+      "03-plutonium-files-the-rad-lab.m4a"
      ]
     ]
    },
@@ -4452,7 +4505,8 @@ window.BOOKS=[
     "p": [
      [
       1886,
-      1975
+      1975,
+      "04-plutonium-files-1942-the-met-lab.m4a"
      ]
     ]
    },
@@ -4465,7 +4519,8 @@ window.BOOKS=[
     "p": [
      [
       1887,
-      2481
+      2481,
+      "05-plutonium-files-a-tolerable-dose.m4a"
      ]
     ]
    },
@@ -4478,7 +4533,8 @@ window.BOOKS=[
     "p": [
      [
       1888,
-      1839
+      1839,
+      "06-plutonium-files-the-manhattan-project-is-launched.m4a"
      ]
     ]
    },
@@ -4491,7 +4547,8 @@ window.BOOKS=[
     "p": [
      [
       1889,
-      1636
+      1636,
+      "07-plutonium-files-plutonium-rising.m4a"
      ]
     ]
    },
@@ -4504,7 +4561,8 @@ window.BOOKS=[
     "p": [
      [
       1890,
-      1091
+      1091,
+      "08-plutonium-files-planning-the-experiment.m4a"
      ]
     ]
    },
@@ -4517,7 +4575,8 @@ window.BOOKS=[
     "p": [
      [
       1891,
-      953
+      953,
+      "09-plutonium-files-ebb-cade.m4a"
      ]
     ]
    },
@@ -4530,7 +4589,8 @@ window.BOOKS=[
     "p": [
      [
       1892,
-      1729
+      1729,
+      "10-plutonium-files-next-in-line-arthur-and-albert.m4a"
      ]
     ]
    },
@@ -4543,7 +4603,8 @@ window.BOOKS=[
     "p": [
      [
       1893,
-      1357
+      1357,
+      "11-plutonium-files-trinity-site.m4a"
      ]
     ]
    },
@@ -4556,7 +4617,8 @@ window.BOOKS=[
     "p": [
      [
       1894,
-      3037
+      3037,
+      "12-plutonium-files-a-small-piece-of-the-sun.m4a"
      ]
     ]
    },
@@ -4569,7 +4631,8 @@ window.BOOKS=[
     "p": [
      [
       1895,
-      706
+      706,
+      "13-plutonium-files-the-quest-continues.m4a"
      ]
     ]
    },
@@ -4582,7 +4645,8 @@ window.BOOKS=[
     "p": [
      [
       1896,
-      2211
+      2211,
+      "14-plutonium-files-the-rochester-production-line.m4a"
      ]
     ]
    },
@@ -4595,7 +4659,8 @@ window.BOOKS=[
     "p": [
      [
       1897,
-      1730
+      1730,
+      "15-plutonium-files-a-misdiagnosed-housewife.m4a"
      ]
     ]
    },
@@ -4608,7 +4673,8 @@ window.BOOKS=[
     "p": [
      [
       1898,
-      511
+      511,
+      "16-plutonium-files-chicago-upping-the-dose.m4a"
      ]
     ]
    },
@@ -4621,7 +4687,8 @@ window.BOOKS=[
     "p": [
      [
       1899,
-      2497
+      2497,
+      "17-plutonium-files-postwar-berkeley-the-final-injections.m4a"
      ]
     ]
    },
@@ -4634,7 +4701,8 @@ window.BOOKS=[
     "p": [
      [
       1900,
-      2462
+      2462,
+      "18-plutonium-files-at-a-crossroads.m4a"
      ]
     ]
    },
@@ -4647,7 +4715,8 @@ window.BOOKS=[
     "p": [
      [
       1901,
-      1930
+      1930,
+      "19-plutonium-files-comings-and-goings.m4a"
      ]
     ]
    },
@@ -4660,7 +4729,8 @@ window.BOOKS=[
     "p": [
      [
       1902,
-      1392
+      1392,
+      "20-plutonium-files-the-aec-and-the-politics-of-secrecy.m4a"
      ]
     ]
    },
@@ -4673,7 +4743,8 @@ window.BOOKS=[
     "p": [
      [
       1903,
-      1899
+      1899,
+      "21-plutonium-files-shields-warren-patriotic-enough-to-lie.m4a"
      ]
     ]
    },
@@ -4686,7 +4757,8 @@ window.BOOKS=[
     "p": [
      [
       1904,
-      2098
+      2098,
+      "22-plutonium-files-wrapped-in-the-flag.m4a"
      ]
     ]
    },
@@ -4699,7 +4771,8 @@ window.BOOKS=[
     "p": [
      [
       1905,
-      1827
+      1827,
+      "23-plutonium-files-the-vanderbilt-women.m4a"
      ]
     ]
    },
@@ -4712,7 +4785,8 @@ window.BOOKS=[
     "p": [
      [
       1906,
-      1349
+      1349,
+      "24-plutonium-files-the-fernald-boys.m4a"
      ]
     ]
    },
@@ -4725,7 +4799,8 @@ window.BOOKS=[
     "p": [
      [
       1907,
-      1733
+      1733,
+      "25-plutonium-files-stalin-s-labor-day-surprise.m4a"
      ]
     ]
    },
@@ -4738,7 +4813,8 @@ window.BOOKS=[
     "p": [
      [
       1908,
-      946
+      946,
+      "26-plutonium-files-the-first-gi-guinea-pigs.m4a"
      ]
     ]
    },
@@ -4751,7 +4827,8 @@ window.BOOKS=[
     "p": [
      [
       1909,
-      1023
+      1023,
+      "27-plutonium-files-hot-particles.m4a"
      ]
     ]
    },
@@ -4764,7 +4841,8 @@ window.BOOKS=[
     "p": [
      [
       1910,
-      1717
+      1717,
+      "28-plutonium-files-scorched-earth-maneuvers.m4a"
      ]
     ]
    },
@@ -4777,7 +4855,8 @@ window.BOOKS=[
     "p": [
      [
       1911,
-      234
+      234,
+      "29-plutonium-files-citizen-volunteers.m4a"
      ]
     ]
    },
@@ -4790,7 +4869,8 @@ window.BOOKS=[
     "p": [
      [
       1912,
-      2270
+      2270,
+      "30-plutonium-files-the-cloud-samplers.m4a"
      ]
     ]
    },
@@ -4803,7 +4883,8 @@ window.BOOKS=[
     "p": [
      [
       1913,
-      704
+      704,
+      "31-plutonium-files-dispatch-from-ground-zero.m4a"
      ]
     ]
    },
@@ -4816,7 +4897,8 @@ window.BOOKS=[
     "p": [
      [
       1914,
-      1559
+      1559,
+      "32-plutonium-files-the-inverted-mushroom.m4a"
      ]
     ]
    },
@@ -4829,7 +4911,8 @@ window.BOOKS=[
     "p": [
      [
       1915,
-      2453
+      2453,
+      "33-plutonium-files-body-snatching-patriots.m4a"
      ]
     ]
    },
@@ -4842,7 +4925,8 @@ window.BOOKS=[
     "p": [
      [
       1916,
-      2123
+      2123,
+      "34-plutonium-files-mice-or-men.m4a"
      ]
     ]
    },
@@ -4855,7 +4939,8 @@ window.BOOKS=[
     "p": [
      [
       1917,
-      1352
+      1352,
+      "35-plutonium-files-houston-s-paperclip-doctor.m4a"
      ]
     ]
    },
@@ -4868,7 +4953,8 @@ window.BOOKS=[
     "p": [
      [
       1918,
-      2535
+      2535,
+      "36-plutonium-files-cincinnati-s-battlefield.m4a"
      ]
     ]
    },
@@ -4881,7 +4967,8 @@ window.BOOKS=[
     "p": [
      [
       1919,
-      1654
+      1654,
+      "37-plutonium-files-the-chambers-of-oak-ridge.m4a"
      ]
     ]
    },
@@ -4894,7 +4981,8 @@ window.BOOKS=[
     "p": [
      [
       1920,
-      3741
+      3741,
+      "38-plutonium-files-captive-volunteers-prisoners-in-oregon-and-washington.m4a"
      ]
     ]
    },
@@ -4907,7 +4995,8 @@ window.BOOKS=[
     "p": [
      [
       1921,
-      3773
+      3773,
+      "39-plutonium-files-the-plutonium-experiment-phase-two.m4a"
      ]
     ]
    },
@@ -4920,7 +5009,8 @@ window.BOOKS=[
     "p": [
      [
       1922,
-      2473
+      2473,
+      "40-plutonium-files-tragic-deaths-full-of-pity-and-sorrow.m4a"
      ]
     ]
    },
@@ -4933,7 +5023,8 @@ window.BOOKS=[
     "p": [
      [
       1923,
-      2661
+      2661,
+      "41-plutonium-files-we-re-coming-clean.m4a"
      ]
     ]
    },
@@ -4946,7 +5037,8 @@ window.BOOKS=[
     "p": [
      [
       1924,
-      2233
+      2233,
+      "42-plutonium-files-revelations-and-tribulations.m4a"
      ]
     ]
    },
@@ -4959,7 +5051,8 @@ window.BOOKS=[
     "p": [
      [
       1925,
-      707
+      707,
+      "43-plutonium-files-january-1994-the-advisory-committee-on-human-radiation-experiments.m4a"
      ]
     ]
    },
@@ -4972,7 +5065,8 @@ window.BOOKS=[
     "p": [
      [
       1926,
-      1490
+      1490,
+      "44-plutonium-files-harvest-of-sorrow.m4a"
      ]
     ]
    },
@@ -4985,7 +5079,8 @@ window.BOOKS=[
     "p": [
      [
       1927,
-      1875
+      1875,
+      "45-plutonium-files-closing-the-book.m4a"
      ]
     ]
    },
@@ -4998,7 +5093,8 @@ window.BOOKS=[
     "p": [
      [
       1928,
-      302
+      302,
+      "46-plutonium-files-a-presidential-apology.m4a"
      ]
     ]
    },
@@ -5011,7 +5107,8 @@ window.BOOKS=[
     "p": [
      [
       1929,
-      617
+      617,
+      "47-plutonium-files-never-again.m4a"
      ]
     ]
    },
@@ -5024,7 +5121,8 @@ window.BOOKS=[
     "p": [
      [
       1930,
-      1008
+      1008,
+      "48-plutonium-files-whitewashes-red-herrings-and-cold-cash.m4a"
      ]
     ]
    },
@@ -5037,11 +5135,13 @@ window.BOOKS=[
     "p": [
      [
       1931,
-      1640
+      1640,
+      "49-plutonium-files-epilogue.m4a"
      ]
     ]
    }
-  ]
+  ],
+  "ia": "farsi-audio-plutonium-files-readout"
  },
  {
   "slug": "making-a-killing",
@@ -9267,15 +9367,18 @@ window.BOOKS=[
     "p": [
      [
       1963,
-      1667
+      1667,
+      "01-the-wretched-of-the-earth-framing-fanon-1.m4a"
      ],
      [
       1964,
-      1471
+      1471,
+      "01-the-wretched-of-the-earth-framing-fanon-2.m4a"
      ],
      [
       1965,
-      1517
+      1517,
+      "01-the-wretched-of-the-earth-framing-fanon-3.m4a"
      ]
     ]
    },
@@ -9288,11 +9391,13 @@ window.BOOKS=[
     "p": [
      [
       1966,
-      1537
+      1537,
+      "02-the-wretched-of-the-earth-preface-by-jean-paul-sartre-1.m4a"
      ],
      [
       1967,
-      1733
+      1733,
+      "02-the-wretched-of-the-earth-preface-by-jean-paul-sartre-2.m4a"
      ]
     ]
    },
@@ -9305,27 +9410,33 @@ window.BOOKS=[
     "p": [
      [
       1968,
-      1363
+      1363,
+      "03-the-wretched-of-the-earth-on-violence-1.m4a"
      ],
      [
       1969,
-      1314
+      1314,
+      "03-the-wretched-of-the-earth-on-violence-2.m4a"
      ],
      [
       1970,
-      1358
+      1358,
+      "03-the-wretched-of-the-earth-on-violence-3.m4a"
      ],
      [
       1971,
-      1430
+      1430,
+      "03-the-wretched-of-the-earth-on-violence-4.m4a"
      ],
      [
       1972,
-      1487
+      1487,
+      "03-the-wretched-of-the-earth-on-violence-5.m4a"
      ],
      [
       1973,
-      1651
+      1651,
+      "03-the-wretched-of-the-earth-on-violence-6.m4a"
      ]
     ]
    },
@@ -9338,15 +9449,18 @@ window.BOOKS=[
     "p": [
      [
       1974,
-      1634
+      1634,
+      "04-the-wretched-of-the-earth-grandeur-and-weakness-of-spontaneity-1.m4a"
      ],
      [
       1975,
-      1702
+      1702,
+      "04-the-wretched-of-the-earth-grandeur-and-weakness-of-spontaneity-2.m4a"
      ],
      [
       1976,
-      1623
+      1623,
+      "04-the-wretched-of-the-earth-grandeur-and-weakness-of-spontaneity-3.m4a"
      ]
     ]
    },
@@ -9359,23 +9473,28 @@ window.BOOKS=[
     "p": [
      [
       1977,
-      1397
+      1397,
+      "05-the-wretched-of-the-earth-the-trials-and-tribulations-of-national-consciousness-1.m4a"
      ],
      [
       1978,
-      1613
+      1613,
+      "05-the-wretched-of-the-earth-the-trials-and-tribulations-of-national-consciousness-2.m4a"
      ],
      [
       1979,
-      1341
+      1341,
+      "05-the-wretched-of-the-earth-the-trials-and-tribulations-of-national-consciousness-3.m4a"
      ],
      [
       1980,
-      1349
+      1349,
+      "05-the-wretched-of-the-earth-the-trials-and-tribulations-of-national-consciousness-4.m4a"
      ],
      [
       1981,
-      1450
+      1450,
+      "05-the-wretched-of-the-earth-the-trials-and-tribulations-of-national-consciousness-5.m4a"
      ]
     ]
    },
@@ -9388,19 +9507,23 @@ window.BOOKS=[
     "p": [
      [
       1982,
-      1292
+      1292,
+      "06-the-wretched-of-the-earth-on-national-culture-1.m4a"
      ],
      [
       1983,
-      1310
+      1310,
+      "06-the-wretched-of-the-earth-on-national-culture-2.m4a"
      ],
      [
       1984,
-      1347
+      1347,
+      "06-the-wretched-of-the-earth-on-national-culture-3.m4a"
      ],
      [
       1985,
-      1116
+      1116,
+      "06-the-wretched-of-the-earth-on-national-culture-4.m4a"
      ]
     ]
    },
@@ -9413,23 +9536,28 @@ window.BOOKS=[
     "p": [
      [
       1986,
-      1492
+      1492,
+      "07-the-wretched-of-the-earth-colonial-war-and-mental-disorders-1.m4a"
      ],
      [
       1987,
-      1428
+      1428,
+      "07-the-wretched-of-the-earth-colonial-war-and-mental-disorders-2.m4a"
      ],
      [
       1988,
-      1304
+      1304,
+      "07-the-wretched-of-the-earth-colonial-war-and-mental-disorders-3.m4a"
      ],
      [
       1989,
-      1359
+      1359,
+      "07-the-wretched-of-the-earth-colonial-war-and-mental-disorders-4.m4a"
      ],
      [
       1990,
-      1505
+      1505,
+      "07-the-wretched-of-the-earth-colonial-war-and-mental-disorders-5.m4a"
      ]
     ]
    },
@@ -9442,7 +9570,8 @@ window.BOOKS=[
     "p": [
      [
       1991,
-      627
+      627,
+      "08-the-wretched-of-the-earth-conclusion.m4a"
      ]
     ]
    },
@@ -9455,11 +9584,13 @@ window.BOOKS=[
     "p": [
      [
       1992,
-      1652
+      1652,
+      "09-the-wretched-of-the-earth-on-retranslating-fanon-retrieving-a-lost-voice.m4a"
      ]
     ]
    }
-  ]
+  ],
+  "ia": "farsi-audio-the-wretched-of-the-earth-readout"
  },
  {
   "slug": "villains-of-all-nations",
@@ -12267,7 +12398,8 @@ window.BOOKS=[
     "p": [
      [
       2048,
-      101
+      101,
+      "01-why-not-socialism-introduction.m4a"
      ]
     ]
    },
@@ -12280,7 +12412,8 @@ window.BOOKS=[
     "p": [
      [
       2049,
-      474
+      474,
+      "02-why-not-socialism-the-camping-trip.m4a"
      ]
     ]
    },
@@ -12293,11 +12426,13 @@ window.BOOKS=[
     "p": [
      [
       2050,
-      981
+      981,
+      "03-why-not-socialism-the-principles-realized-on-the-camping-trip-1.m4a"
      ],
      [
       2051,
-      839
+      839,
+      "03-why-not-socialism-the-principles-realized-on-the-camping-trip-2.m4a"
      ]
     ]
    },
@@ -12310,7 +12445,8 @@ window.BOOKS=[
     "p": [
      [
       2052,
-      371
+      371,
+      "04-why-not-socialism-is-the-ideal-desirable.m4a"
      ]
     ]
    },
@@ -12323,7 +12459,8 @@ window.BOOKS=[
     "p": [
      [
       2053,
-      1420
+      1420,
+      "05-why-not-socialism-is-the-ideal-feasible-are-the-obstacles-to-it-human-selfishness-or-poor-social-technology.m4a"
      ]
     ]
    },
@@ -12336,11 +12473,13 @@ window.BOOKS=[
     "p": [
      [
       2054,
-      134
+      134,
+      "06-why-not-socialism-coda.m4a"
      ]
     ]
    }
-  ]
+  ],
+  "ia": "farsi-audio-why-not-socialism-readout"
  },
  {
   "slug": "double-shift",
@@ -12363,7 +12502,8 @@ window.BOOKS=[
     "p": [
      [
       1872,
-      1462
+      1462,
+      "01-double-shift-introduction.m4a"
      ]
     ]
    },
@@ -12376,7 +12516,8 @@ window.BOOKS=[
     "p": [
      [
       1873,
-      9781
+      9781,
+      "02-double-shift-pulling-a-double-part-1.m4a"
      ]
     ]
    },
@@ -12389,7 +12530,8 @@ window.BOOKS=[
     "p": [
      [
       1874,
-      10182
+      10182,
+      "03-double-shift-pulling-a-double-part-2.m4a"
      ]
     ]
    },
@@ -12402,7 +12544,8 @@ window.BOOKS=[
     "p": [
      [
       1875,
-      7122
+      7122,
+      "04-double-shift-pulling-a-double-part-3.m4a"
      ]
     ]
    },
@@ -12415,11 +12558,13 @@ window.BOOKS=[
     "p": [
      [
       1876,
-      2509
+      2509,
+      "05-double-shift-conclusion.m4a"
      ]
     ]
    }
-  ]
+  ],
+  "ia": "farsi-audio-double-shift"
  }
 ];
 window.SOON=[
