@@ -4,6 +4,7 @@
 // and walks: grid -> book page -> play part -> pause/resume -> next -> rate -> seek -> sleep -> close -> resume after reload.
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
+import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -17,8 +18,12 @@ const server = spawn('python3', ['-m', 'http.server', String(PORT), '--bind', '1
 const stop = () => { try { server.kill(); } catch {} };
 process.on('exit', stop);
 
+const probe = () => new Promise(res => {
+  const r = http.get(URL, s => { s.resume(); s.on('end', () => res(s.statusCode === 200)); });
+  r.on('error', () => res(false));
+});
 for (let i = 0; i < 50; i++) {
-  try { const r = await fetch(URL); if (r.ok) break; } catch {}
+  if (await probe()) break;
   await new Promise(r => setTimeout(r, 100));
 }
 
@@ -58,6 +63,7 @@ await page.goto(URL);
 await page.waitForSelector('.card');
 ok((await page.locator('.card').count()) >= 33, 'grid renders book cards');
 ok((await txt('.hd h1')).includes('مرور'), 'grid heading present');
+ok((await txt('.ver')).includes('نسخه ۳۰'), 'footer shows v30');
 
 // 1b) playable badge on covers: one per archive.org book, centred at the bottom, big
 const badge = await page.evaluate(() => {
@@ -112,10 +118,23 @@ await page.waitForFunction(() => (window.__src || '').endsWith('02-introduction-
 ok(true, 'ended advances to next part');
 ok((await page.locator('.pbtn.on').count()) === 1, 'highlight follows the playing part');
 
-// 6) rate
+// 6) rate via popover (v30: #bRate no longer cycles presets)
+ok(await page.locator('#ratePop').isHidden(), 'speed popover starts hidden');
 await page.locator('#bRate').click();
-ok((await txt('#bRate')).startsWith('۱٫۲۵'), 'rate button cycles to 1.25');
+ok(await page.locator('#ratePop').isVisible(), '#bRate opens the speed popover');
+ok((await page.locator('#ratePop [data-rate-range]').count()) === 1, 'popover has a speed range slider');
+ok((await page.locator('#ratePop [data-rate]').count()) === 6, 'popover has 6 preset chips');
+ok((await txt('#bRate')).startsWith('۱×'), 'rate label still shows 1x before choosing');
+await page.locator('#ratePop [data-rate="1.25"]').click();
+ok((await txt('#bRate')).startsWith('۱٫۲۵'), 'preset 1.25 updates the rate label');
 ok((await page.evaluate(() => window.__lastAudio.playbackRate)) === 1.25, 'playbackRate applied to audio');
+ok((await page.evaluate(() => JSON.parse(localStorage.getItem('morur-user')).rate)) === 1.25, 'rate persisted in morur-user');
+await page.locator('#ratePop [data-rate-range]').evaluate(el => { el.value = '0.75'; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); });
+ok((await page.evaluate(() => window.__lastAudio.playbackRate)) === 0.75 && (await txt('#bRate')).startsWith('۰٫۷۵'), 'slider changes playbackRate and label');
+await page.locator('#ratePop [data-rate="1.25"]').click();
+ok((await page.evaluate(() => window.__lastAudio.playbackRate)) === 1.25, 'preset restores 1.25');
+await page.keyboard.press('Escape');
+ok(await page.locator('#ratePop').isHidden(), 'Escape closes the speed popover');
 
 // 7) seek
 await page.locator('#bSeek').evaluate(el => { el.value = 500; el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); });
@@ -132,11 +151,13 @@ await page.reload();
 await page.waitForSelector('.pbtn');
 ok(await page.locator('#bar').isVisible(), 'bar reappears after reload with saved position');
 ok((await txt('#bCur')).includes('۲:۰۳'), 'saved position shown (2:03)');
+ok((await txt('#bRate')).startsWith('۱٫۲۵'), 'rate persisted across reload');
 await page.locator('#bPlay').click();
 await page.waitForFunction(() => window.__src);
 ok((await page.evaluate(() => window.__src)) === A + '02-introduction-2.m4a', 'resume loads the saved part');
 await page.waitForFunction(() => window.__lastAudio.currentTime === 123).catch(() => {});
 ok((await page.evaluate(() => window.__lastAudio.currentTime)) === 123, 'resume seeks to saved time');
+ok((await page.evaluate(() => window.__lastAudio.playbackRate)) === 1.25, 'persisted rate applied on reload');
 
 // 9b) chapter/episode list panel inside the player
 ok((await page.locator('#bSub').getAttribute('href')) === '#/vulture', 'book title in bar links to the book page');
@@ -160,7 +181,9 @@ ok((await page.locator('.plp-p.on').count()) === 1, 'panel highlight follows the
 await page.locator('#bClose').click();
 ok(await page.locator('#bar').isHidden(), 'close hides the bar');
 ok(await page.locator('#plpanel').isHidden(), 'close also hides the episode panel');
-ok((await page.evaluate(() => localStorage.getItem('morur-pos'))) === null, 'close clears saved position');
+ok((await page.evaluate(() => localStorage.getItem('morur-pos'))) === null, 'legacy morur-pos key is never written');
+const uAfterClose = await page.evaluate(() => JSON.parse(localStorage.getItem('morur-user')));
+ok(!!(uAfterClose && uAfterClose.pos && uAfterClose.pos.vulture), 'close keeps saved position in morur-user for the continue shelf');
 
 // 11) book without archive audio keeps telegram links
 await page.goto(URL + '#/debt');

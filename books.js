@@ -1188,6 +1188,10 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "istvan-meszaros",
+  "tg": [
+   "capital"
   ]
  },
  {
@@ -1643,6 +1647,10 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "graeber-wengrow",
+  "tg": [
+   "history"
   ]
  },
  {
@@ -2114,6 +2122,10 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "oreskes-conway",
+  "tg": [
+   "climate"
   ]
  },
  {
@@ -2504,6 +2516,10 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "david-graeber",
+  "tg": [
+   "capital"
   ]
  },
  {
@@ -2986,7 +3002,13 @@ window.BOOKS=[
     ]
    }
   ],
-  "ia": "farsi-audio-black-jacobins"
+  "ia": "farsi-audio-black-jacobins",
+  "as": "clr-james",
+  "tg": [
+   "empire",
+   "history",
+   "race"
+  ]
  },
  {
   "slug": "hydra",
@@ -3328,6 +3350,10 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "linebaugh-rediker",
+  "tg": [
+   "history"
   ]
  },
  {
@@ -3639,6 +3665,10 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "jason-hickel",
+  "tg": [
+   "empire"
   ]
  },
  {
@@ -4018,7 +4048,12 @@ window.BOOKS=[
     ]
    }
   ],
-  "ia": "farsi-audio-vulture-capitalism"
+  "ia": "farsi-audio-vulture-capitalism",
+  "as": "grace-blakeley",
+  "tg": [
+   "capital",
+   "work"
+  ]
  },
  {
   "slug": "world-revolution",
@@ -4440,7 +4475,11 @@ window.BOOKS=[
     ]
    }
   ],
-  "ia": "farsi-audio-world-revolution-1917-1936-readout"
+  "ia": "farsi-audio-world-revolution-1917-1936-readout",
+  "as": "clr-james",
+  "tg": [
+   "history"
+  ]
  },
  {
   "slug": "plutonium",
@@ -5141,7 +5180,11 @@ window.BOOKS=[
     ]
    }
   ],
-  "ia": "farsi-audio-plutonium-files-readout"
+  "ia": "farsi-audio-plutonium-files-readout",
+  "as": "eileen-welsome",
+  "tg": [
+   "climate"
+  ]
  },
  {
   "slug": "making-a-killing",
@@ -5465,6 +5508,10 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "feinstein-rohde-sinamon",
+  "tg": [
+   "war"
   ]
  },
  {
@@ -5762,6 +5809,10 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "klein-taylor",
+  "tg": [
+   "fascism"
   ]
  },
  {
@@ -6073,6 +6124,10 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "vincent-bevins",
+  "tg": [
+   "empire"
   ]
  },
  {
@@ -6393,6 +6448,12 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "mike-davis",
+  "tg": [
+   "empire",
+   "history",
+   "race"
   ]
  },
  {
@@ -6697,6 +6758,10 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "george-caffentzis",
+  "tg": [
+   "capital"
   ]
  },
  {
@@ -6965,6 +7030,12 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "david-stannard",
+  "tg": [
+   "empire",
+   "history",
+   "race"
   ]
  },
  {
@@ -7261,7 +7332,11 @@ window.BOOKS=[
     ]
    }
   ],
-  "ia": "farsi-audio-regenesis"
+  "ia": "farsi-audio-regenesis",
+  "as": "george-monbiot",
+  "tg": [
+   "work"
+  ]
  },
  {
   "slug": "crude",
@@ -7552,6 +7627,11 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "adam-hanieh",
+  "tg": [
+   "capital",
+   "empire"
   ]
  },
  {
@@ -7852,6 +7932,10 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "sophie-lewis",
+  "tg": [
+   "fascism"
   ]
  },
  {
@@ -8103,6 +8187,10 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "stephanie-kelton",
+  "tg": [
+   "capital"
   ]
  },
  {
@@ -8328,6 +8416,10 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "jason-hickel",
+  "tg": [
+   "climate"
   ]
  },
  {
@@ -8622,7 +8714,11 @@ window.BOOKS=[
     ]
    }
   ],
-  "ia": "farsi-audio-against-tech-oligarchy"
+  "ia": "farsi-audio-against-tech-oligarchy",
+  "as": "tan-redwine",
+  "tg": [
+   "work"
+  ]
  },
  {
   "slug": "slow",
@@ -8871,6 +8967,10 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "kohei-saito",
+  "tg": [
+   "climate"
   ]
  },
  {
@@ -9120,6 +9220,10 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "matteo-pasquinelli",
+  "tg": [
+   "work"
   ]
  },
  {
@@ -9344,6 +9448,11 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "thea-riofrancos",
+  "tg": [
+   "climate",
+   "empire"
   ]
  },
  {
@@ -9590,7 +9699,12 @@ window.BOOKS=[
     ]
    }
   ],
-  "ia": "farsi-audio-the-wretched-of-the-earth-readout"
+  "ia": "farsi-audio-the-wretched-of-the-earth-readout",
+  "as": "frantz-fanon",
+  "tg": [
+   "empire",
+   "race"
+  ]
  },
  {
   "slug": "villains-of-all-nations",
@@ -9801,6 +9915,10 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "marcus-rediker",
+  "tg": [
+   "history"
   ]
  },
  {
@@ -9999,6 +10117,11 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "alexander-dunlap",
+  "tg": [
+   "climate",
+   "work"
   ]
  },
  {
@@ -10230,7 +10353,11 @@ window.BOOKS=[
     ]
    }
   ],
-  "ia": "farsi-audio-late-fascism"
+  "ia": "farsi-audio-late-fascism",
+  "as": "alberto-toscano",
+  "tg": [
+   "fascism"
+  ]
  },
  {
   "slug": "is-science-enough",
@@ -10411,6 +10538,12 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "aviva-chomsky",
+  "tg": [
+   "capital",
+   "climate",
+   "work"
   ]
  },
  {
@@ -10606,6 +10739,11 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "michael-kwass",
+  "tg": [
+   "capital",
+   "history"
   ]
  },
  {
@@ -10828,6 +10966,10 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "michael-parenti",
+  "tg": [
+   "history"
   ]
  },
  {
@@ -11005,6 +11147,10 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "quinn-slobodian",
+  "tg": [
+   "fascism"
   ]
  },
  {
@@ -11227,6 +11373,11 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "adam-johnson",
+  "tg": [
+   "race",
+   "war"
   ]
  },
  {
@@ -11418,6 +11569,10 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "piers-blaikie",
+  "tg": [
+   "climate"
   ]
  },
  {
@@ -11614,6 +11769,11 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "slobodian-tarnoff",
+  "tg": [
+   "fascism",
+   "work"
   ]
  },
  {
@@ -11834,7 +11994,11 @@ window.BOOKS=[
     ]
    }
   ],
-  "ia": "farsi-audio-blackshirts-and-reds"
+  "ia": "farsi-audio-blackshirts-and-reds",
+  "as": "michael-parenti",
+  "tg": [
+   "fascism"
+  ]
  },
  {
   "slug": "pipeline",
@@ -11964,6 +12128,10 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "andreas-malm",
+  "tg": [
+   "climate"
   ]
  },
  {
@@ -12108,6 +12276,10 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "viet-thanh-nguyen",
+  "tg": [
+   "war"
   ]
  },
  {
@@ -12218,6 +12390,11 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "james-whitman",
+  "tg": [
+   "fascism",
+   "race"
   ]
  },
  {
@@ -12320,6 +12497,12 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "andreas-malm",
+  "tg": [
+   "climate",
+   "empire",
+   "war"
   ]
  },
  {
@@ -12375,6 +12558,10 @@ window.BOOKS=[
      ]
     ]
    }
+  ],
+  "as": "robin-wall-kimmerer",
+  "tg": [
+   "climate"
   ]
  },
  {
@@ -12479,7 +12666,11 @@ window.BOOKS=[
     ]
    }
   ],
-  "ia": "farsi-audio-why-not-socialism-readout"
+  "ia": "farsi-audio-why-not-socialism-readout",
+  "as": "ga-cohen",
+  "tg": [
+   "capital"
+  ]
  },
  {
   "slug": "double-shift",
@@ -12564,7 +12755,11 @@ window.BOOKS=[
     ]
    }
   ],
-  "ia": "farsi-audio-double-shift"
+  "ia": "farsi-audio-double-shift",
+  "as": "jason-reed",
+  "tg": [
+   "work"
+  ]
  }
 ];
 window.SOON=[
@@ -12735,5 +12930,134 @@ window.SOON=[
   "ch": 0,
   "soon": true,
   "chapters": []
+ }
+];
+window.TOPICS=[
+ {
+  "s": "capital",
+  "t": "سرمایه‌داری: نظریه و بحران",
+  "h": "#سرمایه‌داری",
+  "d": "سرمایه چگونه کار می‌کند و چرا هر بار به بحران می‌رسد؟ این کتاب‌ها سرمایه را از درون می‌کاوند: پول و بدهی، کار و ارزش، و امکان‌های گذر از آن.",
+  "b": [
+   "beyond",
+   "in-letters-of-blood-and-fire",
+   "vulture",
+   "debt",
+   "deficit",
+   "why-not-socialism",
+   "consumer-revolution",
+   "is-science-enough",
+   "crude"
+  ]
+ },
+ {
+  "s": "climate",
+  "t": "بحران اقلیمی و مرزهای زمین",
+  "h": "#اقلیم",
+  "d": "از گرمایش زمین و رشدزدایی تا خاک، لیتیوم و پلوتونیوم: کتاب‌هایی دربارهٔ آنچه سرمایه‌داری با زمین می‌کند و راه‌هایی که برای ایستادن در برابرش پیشنهاد می‌شود.",
+  "b": [
+   "bigmyth",
+   "less",
+   "slow",
+   "pipeline",
+   "political-economy-of-soil-erosion",
+   "extraction",
+   "serviceberry",
+   "palestine",
+   "plutonium",
+   "this-system-killing-us",
+   "is-science-enough"
+  ]
+ },
+ {
+  "s": "empire",
+  "t": "استعمار و امپراتوری",
+  "h": "#استعمار",
+  "d": "استعمار فقط خاطره نیست: از قحطی‌های هند و کشتار ۱۹۶۵ اندونزی تا بدهی و معدن‌های لیتیوم امروز، این کتاب‌ها نشان می‌دهند ثروت جهان چگونه ساخته شد.",
+  "b": [
+   "divide",
+   "late-victorian-holocausts",
+   "black-jacobins",
+   "wretched-of-the-earth",
+   "jakarta",
+   "american-holocaust",
+   "crude",
+   "extraction",
+   "palestine"
+  ]
+ },
+ {
+  "s": "fascism",
+  "t": "فاشیسم و راست نو",
+  "h": "#فاشیسم",
+  "d": "فاشیسم از کجا آمد، چطور قانون نژادی نوشت و امروز با چه چهره‌ای برمی‌گردد؟ از پیراهن‌سیاهان ایتالیا تا ماسکیزم سیلیکون‌ولی.",
+  "b": [
+   "end-times-fascism",
+   "late-fascism",
+   "blackshirts-and-reds",
+   "hitlers-american-model",
+   "hayeks-bastards",
+   "muskism",
+   "enemy-feminisms"
+  ]
+ },
+ {
+  "s": "history",
+  "t": "تاریخ از پایین",
+  "h": "#تاریخ‌ازپایین",
+  "d": "تاریخ را برده‌ها، دریانوردان، دهقانان و انقلابیون می‌سازند، نه فقط پادشاهان و سرداران. بازخوانی روایت‌های رسمی از پایین.",
+  "b": [
+   "black-jacobins",
+   "hydra",
+   "villains-of-all-nations",
+   "caesar",
+   "world-revolution",
+   "dawn",
+   "late-victorian-holocausts",
+   "american-holocaust",
+   "consumer-revolution"
+  ]
+ },
+ {
+  "s": "work",
+  "t": "کار، فناوری و قدرت",
+  "h": "#فناوری",
+  "d": "هوش مصنوعی، انبارهای شبانه‌روزی، الیگارش‌های فناوری و اقتصاد سبزی که زمین را می‌کاود: فناوری و سازمان کار به کجا می‌روند و چه کسی سود می‌برد؟",
+  "b": [
+   "eye",
+   "against-tech-oligarchy",
+   "muskism",
+   "double-shift",
+   "vulture",
+   "regenesis",
+   "is-science-enough",
+   "this-system-killing-us"
+  ]
+ },
+ {
+  "s": "race",
+  "t": "نژاد و برده‌داری",
+  "h": "#نژادپرستی",
+  "d": "نژادپرستی نه استثنا، بلکه قاعدهٔ نظم جهانی است: از بردگی در دریای کاراییب و قانون نژادی نازی‌ها تا قحطی‌ها و نسل‌کشی‌ها.",
+  "b": [
+   "black-jacobins",
+   "american-holocaust",
+   "wretched-of-the-earth",
+   "hitlers-american-model",
+   "late-victorian-holocausts",
+   "sell-a-genocide"
+  ]
+ },
+ {
+  "s": "war",
+  "t": "جنگ، روایت، حافظه",
+  "h": "#جنگ",
+  "d": "جنگ فقط با سلاح پیش نمی‌رود: قراردادهای تسلیحاتی، تیتر خبرها و حافظهٔ نویسندگان مهاجر. چه کسی از جنگ سود می‌برد و چه کسی آن را به یاد می‌آورد؟",
+  "b": [
+   "tosave",
+   "making-a-killing",
+   "sell-a-genocide",
+   "palestine"
+  ]
  }
 ];
