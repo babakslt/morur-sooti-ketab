@@ -184,7 +184,7 @@ async function archiveUrlFor(page, slug, fname) {
     ok(h1.length > 0, `route ${label} renders an h1 (${h1.slice(0, 26)})`);
     if (h1Expect) ok(h1.includes(h1Expect), `route ${label} h1 matches «${h1Expect}»`);
     const vers = page.locator('.ver');
-    ok((await vers.count()) === 1 && (await vers.textContent()).includes('نسخه ۳۴'), `route ${label} shows single v33 footer`);
+    ok((await vers.count()) === 1 && (await vers.textContent()).includes('نسخه ۳۵'), `route ${label} shows single v33 footer`);
     ok((await page.title()).trim().length > 0, `route ${label} sets document.title`);
     ok(c.errors.length === eb, `route ${label} no console/page errors${c.errors.length > eb ? ': ' + c.errors.slice(eb).join(' | ') : ''}`);
   }
@@ -806,7 +806,20 @@ async function archiveUrlFor(page, slug, fname) {
   await page.waitForTimeout(60);
   ok(await page.locator('#ratePop').isVisible(), '#bRate opens the speed popover');
   const range = page.locator('#ratePop [data-rate-range]');
-  ok((await range.getAttribute('min')) === '0.5' && (await range.getAttribute('max')) === '2.5' && (await range.getAttribute('step')) === '0.05', 'speed range has min 0.5 / max 2.5 / step 0.05');
+  ok((await range.getAttribute('min')) === '0.5' && (await range.getAttribute('max')) === '2.5' && (await range.getAttribute('step')) === '0.01', 'speed range has min 0.5 / max 2.5 / step 0.01');
+  // popover sits right above the speed button
+  const popPos = await page.evaluate(() => {
+    const p = document.getElementById('ratePop').getBoundingClientRect(), b = document.getElementById('bRate').getBoundingClientRect();
+    const cx = p.left + p.width / 2, bcx = b.left + b.width / 2;
+    return { gap: Math.round(b.top - p.bottom), dx: Math.round(Math.abs(cx - bcx)), inView: p.left >= 0 && p.right <= innerWidth && p.top >= 0 };
+  });
+  ok(popPos.gap >= 0 && popPos.gap <= 24 && popPos.dx <= 40 && popPos.inView, 'speed popover sits directly above #bRate (gap ' + popPos.gap + 'px, dx ' + popPos.dx + 'px)');
+  // dragging previews in the widget only; the button text commits on release
+  await range.evaluate(el => { el.value = '1.37'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+  await page.waitForTimeout(40);
+  ok((await txt(page, '#ratePop [data-rate-val]')).trim() === '۱٫۳۷×' && (await txt(page, '#bRate')).trim() === '۱×' && (await page.evaluate(() => window.__lastAudio.playbackRate)) === 1, 'dragging updates widget readout only (button text/audio wait for release)');
+  await range.evaluate(el => { el.value = '1'; el.dispatchEvent(new Event('change', { bubbles: true })); });
+  await page.waitForTimeout(40);
   ok((await txt(page, '#ratePop [data-rate-val]')).trim() === '۱×', 'value display shows ۱×');
   ok((await page.locator('#ratePop [data-rate]').count()) === 6, 'six preset chips present');
   ok((await page.locator('#ratePop [data-rate-step="-0.05"]').count()) === 1 && (await page.locator('#ratePop [data-rate-step="0.05"]').count()) === 1, 'minus and plus step buttons present');
