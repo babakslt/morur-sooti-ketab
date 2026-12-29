@@ -184,7 +184,7 @@ async function archiveUrlFor(page, slug, fname) {
     ok(h1.length > 0, `route ${label} renders an h1 (${h1.slice(0, 26)})`);
     if (h1Expect) ok(h1.includes(h1Expect), `route ${label} h1 matches «${h1Expect}»`);
     const vers = page.locator('.ver');
-    ok((await vers.count()) === 1 && (await vers.textContent()).includes('نسخه ۳۵'), `route ${label} shows single v33 footer`);
+    ok((await vers.count()) === 1 && (await vers.textContent()).includes('نسخه ۳۶'), `route ${label} shows single v33 footer`);
     ok((await page.title()).trim().length > 0, `route ${label} sets document.title`);
     ok(c.errors.length === eb, `route ${label} no console/page errors${c.errors.length > eb ? ': ' + c.errors.slice(eb).join(' | ') : ''}`);
   }

@@ -65,7 +65,7 @@ await page.waitForSelector('#shelves .shelf');
 ok((await page.locator('#shelves .shelf').count()) === 10, 'home renders 10 shelves');
 ok((await page.evaluate(() => new Set([...document.querySelectorAll('#shelves .cardwrap a.card')].map(a => a.getAttribute('href'))).size)) >= 44, 'shelves cover all book cards');
 ok((await txt('.hd h1')).includes('مرور'), 'home heading present');
-ok((await txt('.ver')).includes('نسخه ۳۵'), 'footer shows v32');
+ok((await txt('.ver')).includes('نسخه ۳۶'), 'footer shows v32');
 ok((await txt('#side .side-brand')).trim() === 'مرور صوتی کتاب', 'side panel brand present');
 
 // 1b) playable badge: one per archive.org book (checked on the flat search-results grid)

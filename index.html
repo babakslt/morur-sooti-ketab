@@ -363,14 +363,18 @@ a.fsp{text-decoration:none}
 .spbtn:hover{border-color:color-mix(in srgb,var(--ink) 45%,var(--line));transform:translateY(-1px)}
 .sval{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:700 .875rem/1 ui-monospace,monospace;min-width:52px;text-align:center}
 .sval .ic{color:var(--mut)}
-.speedbox input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;--fill:50%}
-.speedbox input[type=range]:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:999px}
-.speedbox input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(to left,var(--c,var(--ink)) 0 var(--fill),color-mix(in srgb,var(--ink) 14%,transparent) var(--fill) 100%)}
-.speedbox input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--c,var(--ink)) 14%,#fff));border:2px solid var(--c,var(--ink));box-shadow:0 3px 10px -2px rgb(var(--sh)/.45);transition:transform .12s ease}
-.speedbox input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
-.speedbox input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:color-mix(in srgb,var(--ink) 14%,transparent)}
-.speedbox input[type=range]::-moz-range-progress{height:6px;border-radius:999px;background:var(--c,var(--ink))}
-.speedbox input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--c,var(--ink)) 14%,#fff));border:2px solid var(--c,var(--ink));box-shadow:0 3px 10px -2px rgb(var(--sh)/.45)}
+.rwrap{position:relative;display:flex;align-items:center;height:28px;--fill:.25}
+.rwrap .rbase,.rwrap .rfill{position:absolute;top:50%;transform:translateY(-50%);height:6px;border-radius:999px;pointer-events:none}
+.rwrap .rbase{inset-inline:0;background:color-mix(in srgb,var(--ink) 14%,transparent)}
+.rwrap .rfill{inset-inline-start:0;width:calc(10px + (100% - 20px)*var(--fill,.5));background:var(--c,var(--ink))}
+.rwrap input[type=range]{position:relative;z-index:1;appearance:none;-webkit-appearance:none;width:100%;height:28px;margin:0;background:transparent;cursor:pointer;direction:rtl}
+.rwrap input[type=range]:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:999px}
+.rwrap input[type=range]::-webkit-slider-runnable-track{height:28px;background:transparent}
+.rwrap input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:4px;border-radius:50%;background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--c,var(--ink)) 14%,#fff));border:2px solid var(--c,var(--ink));box-shadow:0 3px 10px -2px rgb(var(--sh)/.45);transition:transform .12s ease}
+.rwrap input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
+.rwrap input[type=range]::-moz-range-track{height:28px;background:transparent}
+.rwrap input[type=range]::-moz-range-progress{height:28px;background:transparent}
+.rwrap input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--c,var(--ink)) 14%,#fff));border:2px solid var(--c,var(--ink));box-shadow:0 3px 10px -2px rgb(var(--sh)/.45)}
 .spresets{display:flex;flex-wrap:wrap;gap:6px}
 .spchip{border:1px solid var(--line);background:linear-gradient(180deg,var(--card),var(--card2));color:var(--soft);border-radius:999px;padding:6px 10px;font:700 .75rem/1 ui-monospace,monospace;cursor:pointer}
 .spchip:hover{border-color:color-mix(in srgb,var(--ink) 45%,var(--line));color:var(--ink)}
@@ -1190,7 +1194,7 @@ function route(){
   else if(kind==="starred")body=starredHTML();
   else if(kind==="stats")body=statsHTML();
   if(innerWidth<=1000&&document.body.classList.contains("side-open"))setSide(false);
-  document.getElementById("app").innerHTML=body+"<p class=ver>نسخه ۳۵</p>";
+  document.getElementById("app").innerHTML=body+"<p class=ver>نسخه ۳۶</p>";
   document.title=title;
   scrollTo(0,0);
   markActive();
@@ -1460,7 +1464,7 @@ function cycleSleep(){
   if(P.sleepMin)P.sleepT=setTimeout(()=>{if(P.el)P.el.pause();P.sleepMin=0;sleepLabel();},P.sleepMin*60000);
 }
 /* ---------- speed ---------- */
-function ratePct(v){return Math.round(Math.max(0,Math.min(100,((v-0.5)/2)*100))*10)/10}
+function ratePct(v){return Math.round(Math.max(0,Math.min(1,(v-0.5)/2))*1000)/1000}
 function speedHTML(){
   const r=P.rate;
   const presets=[0.75,1,1.25,1.5,1.75,2];
@@ -1470,7 +1474,7 @@ function speedHTML(){
       <span class=sval><svg class=ic aria-hidden=true><use href="#i-gauge"/></svg><span data-rate-val>${fa(r)}×</span></span>
       <button type=button class=spbtn data-rate-step="0.05" aria-label="تندتر">+</button>
     </div>
-    <input type=range min=0.5 max=2.5 step=0.01 value="${r}" data-rate-range style="--fill:${ratePct(r)}%" aria-label="سرعت پخش">
+    <span class=rwrap style="--fill:${ratePct(r)}"><i class=rbase></i><i class=rfill></i><input type=range min=0.5 max=2.5 step=0.01 value="${r}" data-rate-range aria-label="سرعت پخش"></span>
     <div class=spresets>${presets.map(v=>`<button type=button class="spchip${Math.abs(v-r)<1e-9?" on":""}" data-rate="${v}">${fa(v)}×</button>`).join("")}</div>
   </div>`;
 }
@@ -1479,7 +1483,7 @@ function setRate(v,noSave){
   P.rate=r;
   if(P.el)P.el.playbackRate=r;
   document.querySelectorAll("[data-rate-val]").forEach(x=>{x.textContent=fa(r)+"×"});
-  document.querySelectorAll("[data-rate-range]").forEach(x=>{x.value=r;x.style.setProperty("--fill",ratePct(r)+"%")});
+  document.querySelectorAll("[data-rate-range]").forEach(x=>{x.value=r;const w=x.closest(".rwrap");if(w)w.style.setProperty("--fill",ratePct(r))});
   document.querySelectorAll("[data-rate]").forEach(x=>{x.classList.toggle("on",Math.abs((+x.dataset.rate)-r)<1e-9)});
   rateBtn();
   if(!noSave){U.rate=r;uSave()}
@@ -1898,7 +1902,7 @@ document.addEventListener("input",e=>{
   if(!e.target||!e.target.closest)return;
   const r=e.target.closest("[data-rate-range]");if(!r)return;
   const v=clampRate(+r.value);
-  r.style.setProperty("--fill",ratePct(v)+"%");
+  const w=r.closest(".rwrap");if(w)w.style.setProperty("--fill",ratePct(v));
   const box=r.closest(".speedbox");
   if(box){const lbl=box.querySelector("[data-rate-val]");if(lbl)lbl.textContent=fa(v)+"×"}
 });
