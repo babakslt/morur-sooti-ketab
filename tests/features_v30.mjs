@@ -184,7 +184,7 @@ async function archiveUrlFor(page, slug, fname) {
     ok(h1.length > 0, `route ${label} renders an h1 (${h1.slice(0, 26)})`);
     if (h1Expect) ok(h1.includes(h1Expect), `route ${label} h1 matches «${h1Expect}»`);
     const vers = page.locator('.ver');
-    ok((await vers.count()) === 1 && (await vers.textContent()).includes('نسخه ۳۲'), `route ${label} shows single v32 footer`);
+    ok((await vers.count()) === 1 && (await vers.textContent()).includes('نسخه ۳۳'), `route ${label} shows single v33 footer`);
     ok((await page.title()).trim().length > 0, `route ${label} sets document.title`);
     ok(c.errors.length === eb, `route ${label} no console/page errors${c.errors.length > eb ? ': ' + c.errors.slice(eb).join(' | ') : ''}`);
   }
@@ -1396,7 +1396,7 @@ const seedStatsInit = () => {
   await page.waitForSelector('.tcard');
   await collectLinks();
   // topic index cards: counts + hours match TOPICS data
-  const topicCards = await page.locator('.tcard').evaluateAll(els => els.map(e => ({ href: e.getAttribute('href'), title: e.querySelector('h2').textContent.trim(), meta: e.querySelector('.tmeta').textContent.trim(), th: (e.querySelector('.th') || {}).textContent })));
+  const topicCards = await page.locator('.tcard').evaluateAll(els => els.map(e => ({ href: e.getAttribute('href'), title: e.querySelector('h2').textContent.trim(), meta: [...e.querySelectorAll('.tstats span')].map(x => x.textContent.replace(/\s+/g, ' ').trim()).join(' · '), th: (e.querySelector('.th') || {}).textContent })));
   const expTopics = await page.evaluate(() => TOPICS.map(t => { const st = slugsStat(t.b); return { href: '#/topic/' + t.s, title: t.t, meta: `${fa(st.n)} کتاب · ${hoursTxt(st.hours)}`, th: t.h }; }));
   ok(topicCards.length === expTopics.length, `topics index has ${expTopics.length} cards`);
   let allTopicsOk = true;
