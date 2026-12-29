@@ -13,7 +13,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = 8801;
 const ORIGIN = `http://127.0.0.1:${PORT}`;
 const URL = ORIGIN + '/';
-const THEMES = ['light', 'warm', 'cold', 'dark', 'violet'];
+const THEMES = ['latte', 'cappuccino', 'solarized', 'gruvbox', 'tokyo', 'nord', 'dracula', 'mocha'];
+const LIGHT = new Set(['latte', 'cappuccino', 'solarized']);
 const fails = [];
 let total = 0;
 const ok = (cond, msg) => { total++; if (!cond) fails.push(msg); console.log((cond ? 'ok   ' : 'FAIL ') + msg); };
@@ -160,8 +161,8 @@ for (const theme of THEMES) {
       hasHeader: !!document.querySelector('#thPop .th-h'),
     };
   });
-  ok(pop.rows === 5 && JSON.stringify(pop.ids) === JSON.stringify(THEMES), `[${theme}] popover has 5 rows [${pop.ids.join(',')}]`);
-  ok(pop.pressed.length === 1 && pop.pressed[0] === pop.theme && pop.theme === 'light',
+  ok(pop.rows === THEMES.length && JSON.stringify(pop.ids) === JSON.stringify(THEMES), `[${theme}] popover has 5 rows [${pop.ids.join(',')}]`);
+  ok(pop.pressed.length === 1 && pop.pressed[0] === pop.theme && pop.theme === 'latte',
     `[${theme}] exactly one current row matches initial light theme (${pop.pressed.join(',')})`);
   ok(pop.allHaveCheck, `[${theme}] every theme row carries the #i-check icon`);
 
@@ -230,12 +231,12 @@ for (const theme of THEMES) {
     ok(col.h1, `[${theme}] ${route} renders an h1`);
     ok(c.errors.length === eb, `[${theme}] ${route} no console/page errors${c.errors.length > eb ? ': ' + c.errors.slice(eb).join(' | ') : ''}`);
     if (route !== '#/stats') {
-      if (theme === 'dark' || theme === 'violet') {
+      if (!LIGHT.has(theme)) {
         ok(col.tl > 0.5, `[${theme}] ${route} body text is light (luminance ${col.tl.toFixed(3)} > 0.5; ${col.body})`);
       } else {
         ok(col.tl < 0.5, `[${theme}] ${route} body text is dark (luminance ${col.tl.toFixed(3)} < 0.5; ${col.body})`);
       }
-      const bgLight = theme === 'light' || theme === 'warm' || theme === 'cold';
+      const bgLight = LIGHT.has(theme);
       ok(bgLight ? col.bl > 0.5 : col.bl < 0.5, `[${theme}] ${route} page background brightness matches theme (${col.bl.toFixed(3)}; ${col.bg})`);
       ok(Math.abs(col.tl - col.bl) > 0.35, `[${theme}] ${route} text/background luminance contrast is clear (${Math.abs(col.tl - col.bl).toFixed(3)})`);
     }
@@ -264,13 +265,13 @@ console.log('\n== no-flash (theme applied before paint) ==');
       now: document.documentElement.dataset.theme,
       ls: localStorage.getItem('morur-theme'),
     }))()`);
-    const expected = theme || 'light';
+    const expected = theme || 'latte';
     ok(m.dcl === expected, `[${expected}] dataset.theme is already "${expected}" at DOMContentLoaded (got ${m.dcl})`);
     ok(m.now === expected, `[${expected}] dataset.theme stays "${expected}" after load (got ${m.now})`);
     ok(m.ls === expected, `[${expected}] localStorage["morur-theme"] is "${expected}" (got ${m.ls})`);
     ok(Array.isArray(m.log) && m.log.length > 0 && m.log.every(([, t]) => t === expected),
       `[${expected}] no transient theme during readyState/log (${JSON.stringify(m.log)})`);
-    const bgLight = expected === 'light' || expected === 'warm' || expected === 'cold';
+    const bgLight = LIGHT.has(expected);
     ok(bgLight ? m.bgl > 0.5 : m.bgl < 0.3,
       `[${expected}] theme background already applied at DOMContentLoaded (luminance ${m.bgl == null ? 'n/a' : m.bgl.toFixed(3)}; ${m.bgDCL})`);
     ok(c.errors.length === 0, `[${expected}] no console/page errors during early theme boot${c.errors.length ? ': ' + c.errors.join(' | ') : ''}`);
@@ -293,10 +294,10 @@ console.log('\n== icon integrity ==');
 
   const lede = (await page.locator('#app .lede').first().textContent()) || '';
   ok(!lede.includes('▶'), 'hero lede contains no ▶ glyph');
-  ok(lede.includes('نشان پخش دارند'), 'hero lede uses the new «نشان پخش دارند» copy');
+  ok(lede.includes('ابزارهای ماشینی') && lede.includes('دوستان خود هم معرفی کنید'), 'hero lede uses the new subtitle copy');
 
   const homeStars = await page.evaluate(() => {
-    const els = [...document.querySelectorAll('#gridBox .star')];
+    const els = [...document.querySelectorAll('#shelves .star')];
     return {
       n: els.length,
       noStarIcon: els.filter(e => !e.querySelector('use[href="#i-star"]')).length,
@@ -604,13 +605,13 @@ console.log('\n== layout 390×844 ==');
       iw: innerWidth, ih: innerHeight,
     };
   });
-  ok(pop.visible && pop.rows === 5 && pop.inView,
+  ok(pop.visible && pop.rows === THEMES.length && pop.inView,
     `390×844 theme popover visible with 5 rows inside viewport (${pop.rect.join(',')} in ${pop.iw}×${pop.ih})`);
-  ok(pop.pressed.length === 1 && pop.pressed[0] === 'light', '390×844 theme popover marks exactly light as current initially');
-  await page.locator('#thPop [data-th="dark"]').click();
+  ok(pop.pressed.length === 1 && pop.pressed[0] === 'latte', '390×844 theme popover marks exactly latte as current initially');
+  await page.locator('#thPop [data-th="tokyo"]').click();
   await page.waitForTimeout(50);
-  ok(await page.evaluate(() => document.documentElement.dataset.theme === 'dark' && localStorage.getItem('morur-theme') === 'dark'),
-    '390×844 picking dark writes dataset.theme + morur-theme');
+  ok(await page.evaluate(() => document.documentElement.dataset.theme === 'tokyo' && localStorage.getItem('morur-theme') === 'tokyo'),
+    '390×844 picking tokyo writes dataset.theme + morur-theme');
   await page.keyboard.press('Escape');
   await page.waitForTimeout(50);
   ok(await page.locator('#thPop').isHidden(), '390×844 Escape closes the theme popover');
@@ -656,9 +657,9 @@ console.log('\n== layout 390×844 ==');
   await page.locator('#fsTh').click();
   await page.waitForTimeout(80);
   ok(await page.locator('#thPop').isVisible(), '390×844 #fsTh opens the theme popover inside fullscreen');
-  await page.locator('#thPop [data-th="cold"]').click();
+  await page.locator('#thPop [data-th="nord"]').click();
   await page.waitForTimeout(60);
-  ok(await page.evaluate(() => document.documentElement.dataset.theme) === 'cold', '390×844 switching theme from fullscreen applies (cold)');
+  ok(await page.evaluate(() => document.documentElement.dataset.theme) === 'nord', '390×844 switching theme from fullscreen applies (nord)');
   ok(await page.locator('#fs').isVisible(), '390×844 fullscreen stays open after picking a theme');
   await page.keyboard.press('Escape');
   await page.waitForTimeout(60);

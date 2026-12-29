@@ -1,7 +1,8 @@
 // Smoke test for the catalog player (headless Chromium via Playwright).
 // Run:  node tests/player_check.mjs
-// Serves the site on 127.0.0.1:8765, stubs HTMLAudioElement so no real audio is fetched,
-// and walks: grid -> book page -> play part -> pause/resume -> next -> rate -> seek -> sleep -> close -> resume after reload.
+// Serves the site on 127.0.0.1:8796, stubs HTMLAudioElement so no real audio is fetched,
+// and walks: shelves -> results grid -> book page -> play part -> pause/resume -> next -> rate -> seek -> sleep -> close -> resume after reload.
+// v32: home is shelves (#shelves) + search results (#results), side panel (#side) replaces the old .nav.
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
 import http from 'node:http';
@@ -58,38 +59,49 @@ await page.addInitScript(() => {
 const A = 'https://archive.org/download/farsi-audio-vulture-capitalism/';
 const txt = sel => page.locator(sel).textContent();
 
-// 1) grid
+// 1) home: shelves + side panel
 await page.goto(URL);
-await page.waitForSelector('.card');
-ok((await page.locator('.card').count()) >= 33, 'grid renders book cards');
-ok((await txt('.hd h1')).includes('مرور'), 'grid heading present');
-ok((await txt('.ver')).includes('نسخه ۳۱'), 'footer shows v30');
+await page.waitForSelector('#shelves .shelf');
+ok((await page.locator('#shelves .shelf').count()) === 10, 'home renders 10 shelves');
+ok((await page.evaluate(() => new Set([...document.querySelectorAll('#shelves .cardwrap a.card')].map(a => a.getAttribute('href'))).size)) >= 44, 'shelves cover all book cards');
+ok((await txt('.hd h1')).includes('مرور'), 'home heading present');
+ok((await txt('.ver')).includes('نسخه ۳۲'), 'footer shows v32');
+ok((await txt('#side .side-brand')).trim() === 'مرور صوتی کتاب', 'side panel brand present');
 
-// 1b) playable badge on covers: one per archive.org book, centred at the bottom, big
+// 1b) playable badge: one per archive.org book (checked on the flat search-results grid)
+// shelves repeat cards, so use #results: query «ا» matches every book.
+const nBooksPage = await page.evaluate(() => BOOKS.length);
+await page.locator('#q').fill('ا');
+await page.waitForSelector('#results .cardwrap');
+ok((await page.locator('#results .cardwrap').count()) === nBooksPage, `search shows all ${nBooksPage} books in #results`);
 const badge = await page.evaluate(() => {
-  const cards = [...document.querySelectorAll('.card')];
-  const n = cards.filter(c => c.querySelector('.pf')).length;
+  const wraps = [...document.querySelectorAll('#results .cardwrap')];
+  const pairs = wraps.map(w => ({ slug: w.querySelector('a.card').getAttribute('href').slice(2), pf: !!w.querySelector('.pf') }));
+  const bad = pairs.filter(p => { const b = BOOKS.find(x => x.slug === p.slug); return p.pf !== !!(b && b.ia); }).map(p => p.slug);
+  const n = pairs.filter(p => p.pf).length;
   const playable = BOOKS.filter(b => b.ia).length;
-  const c = document.querySelector('.card .pf')?.closest('.shot');
+  const c = document.querySelector('#results .card .pf')?.closest('.shot');
   let geo = null;
   if (c) { const s = c.getBoundingClientRect(), p = c.querySelector('.pf').getBoundingClientRect();
     geo = { dx: Math.abs((p.left + p.width / 2) - (s.left + s.width / 2)), gap: Math.round(s.bottom - p.bottom), size: Math.round(p.width) }; }
-  return { n, playable, geo };
+  return { n, playable, bad, geo };
 });
-ok(badge.n === badge.playable && badge.playable >= 6, `one playable badge per archive.org book (${badge.n})`);
+ok(badge.n === badge.playable && badge.playable >= 6 && badge.bad.length === 0, `one playable badge per archive.org book (${badge.n}${badge.bad.length ? ', mismatched: ' + badge.bad.join(',') : ''})`);
 ok(!!badge.geo && badge.geo.dx <= 2 && badge.geo.gap >= 6 && badge.geo.gap <= 22 && badge.geo.size >= 48, 'badge centred at bottom of cover and at least 48px');
-const pf = page.locator('.card .pf').first();
+const pf = page.locator('#results .card .pf').first();
 ok((await pf.evaluate(el => getComputedStyle(el).opacity)) === '0.75', 'play badge rests at 0.75 opacity');
-await page.locator('.card:has(.pf)').first().hover();
+await page.locator('#results .card:has(.pf)').first().hover();
 await page.waitForTimeout(250);
 ok((await pf.evaluate(el => getComputedStyle(el).opacity)) === '1', 'play badge goes opaque on cover hover');
-const cols = () => page.evaluate(() => getComputedStyle(document.querySelector('.grid')).gridTemplateColumns.split(' ').length);
+const cols = () => page.evaluate(() => getComputedStyle(document.querySelector('#results')).gridTemplateColumns.split(' ').length);
 ok((await cols()) === 6, 'wide viewport: 6 grid columns');
 await page.setViewportSize({ width: 900, height: 900 });
 ok((await cols()) === 4, 'medium viewport: 4 grid columns');
 await page.setViewportSize({ width: 520, height: 900 });
 ok((await cols()) === 2, 'narrow viewport: 2 grid columns');
 await page.setViewportSize({ width: 1280, height: 900 });
+await page.locator('#q').fill('');
+await page.waitForTimeout(120);
 
 // 2) book page with audio
 await page.goto(URL + '#/vulture');

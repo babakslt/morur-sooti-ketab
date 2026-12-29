@@ -178,13 +178,13 @@ async function archiveUrlFor(page, slug, fname) {
     const eb = c.errors.length;
     const label = hash || '#/';
     await page.goto(URL + hash);
-    await page.waitForSelector('#app .nav');
+    await page.waitForSelector('#app h1');
     await page.waitForTimeout(120);
     const h1 = ((await page.locator('#app h1').first().textContent().catch(() => '')) || '').trim();
     ok(h1.length > 0, `route ${label} renders an h1 (${h1.slice(0, 26)})`);
     if (h1Expect) ok(h1.includes(h1Expect), `route ${label} h1 matches «${h1Expect}»`);
     const vers = page.locator('.ver');
-    ok((await vers.count()) === 1 && (await vers.textContent()).includes('نسخه ۳۱'), `route ${label} shows single v30 footer`);
+    ok((await vers.count()) === 1 && (await vers.textContent()).includes('نسخه ۳۲'), `route ${label} shows single v32 footer`);
     ok((await page.title()).trim().length > 0, `route ${label} sets document.title`);
     ok(c.errors.length === eb, `route ${label} no console/page errors${c.errors.length > eb ? ': ' + c.errors.slice(eb).join(' | ') : ''}`);
   }
@@ -195,7 +195,7 @@ async function archiveUrlFor(page, slug, fname) {
 
   // storage shape + hygiene
   const keys = await page.evaluate(() => Object.keys(localStorage).sort());
-  ok(keys.every(k => k === 'morur-user' || k === 'fs-size' || k === 'morur-theme'), 'localStorage only holds morur-user (+ optional fs-size, morur-theme): ' + keys.join(','));
+  ok(keys.every(k => ['morur-user','fs-size','morur-theme','morur-side'].includes(k)), 'localStorage only holds morur-user (+ optional fs-size, morur-theme, morur-side): ' + keys.join(','));
   ok(keys.includes('morur-user'), 'morur-user key exists after mutation');
   const u = await getU(page);
   ok(deepEq(Object.keys(u).sort(), ['done', 'lists', 'pos', 'rate', 'star', 'stats', 'v']), 'morur-user top-level shape: ' + Object.keys(u).join(','));
@@ -211,7 +211,7 @@ async function archiveUrlFor(page, slug, fname) {
   await page.locator('#fsMore').click();
   await page.waitForTimeout(30);
   const keys2 = await page.evaluate(() => Object.keys(localStorage).sort());
-  ok(keys2.every(k => k === 'morur-user' || k === 'fs-size' || k === 'morur-theme') && keys2.includes('fs-size') && keys2.includes('morur-user'), 'font button writes only fs-size (plus allowed keys) alongside morur-user: ' + keys2.join(','));
+  ok(keys2.every(k => ['morur-user','fs-size','morur-theme','morur-side'].includes(k)) && keys2.includes('fs-size') && keys2.includes('morur-user'), 'font button writes only fs-size (plus allowed keys) alongside morur-user: ' + keys2.join(','));
   ok((await page.evaluate(() => localStorage.getItem('fs-size'))) === '19', 'fs-size incremented from 18 to 19');
   const uAfterFs = await getU(page);
   ok(deepEq(uAfterFs, u), 'font-size change does not alter morur-user');
@@ -257,7 +257,7 @@ async function archiveUrlFor(page, slug, fname) {
   ok((await page.evaluate(() => document.documentElement.style.fontSize)) === '19px', 'font size applied from fs-size');
   ok((await txt(page, '#bRate')).startsWith('۱٫۵'), 'migrated rate shown on #bRate');
   ok(await page.locator('#bar').isVisible(), 'bar shows resume for migrated position');
-  const rb = page.locator('[data-resume="vulture"]');
+  const rb = page.locator('#app [data-resume="vulture"]');
   ok((await rb.count()) === 1 && (await rb.textContent()).includes('ادامه از') && (await rb.textContent()).includes(mmss(42)), 'book page resume button shows migrated time (0:42)');
 
   // corrupt json tolerated
@@ -280,7 +280,7 @@ async function archiveUrlFor(page, slug, fname) {
   const { page } = c;
   await page.goto(URL);
   await page.waitForSelector('.card');
-  const homeStar = page.locator('#gridBox [data-star="vulture"]');
+  const homeStar = page.locator('#shelves [data-star="vulture"]').first();
   await homeStar.click();
   await page.waitForTimeout(80);
   const h = await page.evaluate(() => location.hash);
@@ -290,7 +290,7 @@ async function archiveUrlFor(page, slug, fname) {
   ok(await homeStar.evaluate(el => el.classList.contains('on') && el.getAttribute('aria-pressed') === 'true' && !!el.querySelector('use[href="#i-star"]') && !/[★☆]/.test(el.textContent)), 'home star button shows on/i-star/aria-pressed');
   await page.reload();
   await page.waitForSelector('.card');
-  ok(await page.locator('#gridBox [data-star="vulture"]').evaluate(el => el.classList.contains('on') && el.getAttribute('aria-pressed') === 'true'), 'home star persists after reload');
+  ok(await page.locator('#shelves [data-star="vulture"]').first().evaluate(el => el.classList.contains('on') && el.getAttribute('aria-pressed') === 'true'), 'home star persists after reload');
 
   await page.goto(URL + '#/starred');
   await page.waitForSelector('#app h1');
@@ -540,8 +540,8 @@ async function archiveUrlFor(page, slug, fname) {
 
   // home card reflects progress + star
   await page.goto(URL);
-  await page.waitForSelector('#gridBox .card');
-  const wrap = page.locator('#gridBox .cardwrap:has(a[href="#/vulture"])');
+  await page.waitForSelector('#shelves .card');
+  const wrap = page.locator('#shelves .cardwrap:has(a[href="#/vulture"])').first();
   ok((await wrap.locator('.doned').count()) === 1, 'home card shows .doned check when finished');
   ok((await wrap.locator('[data-pg="vulture"] i').evaluate(el => parseFloat(el.style.width))) === 100, 'home card progress bar is full');
   ok(await wrap.locator('[data-pg="vulture"]').evaluate(el => el.classList.contains('done')), 'home card progress bar has .done');
@@ -549,8 +549,8 @@ async function archiveUrlFor(page, slug, fname) {
   await page.waitForTimeout(60);
   ok(await wrap.locator('[data-star="vulture"]').evaluate(el => el.classList.contains('on')), 'home card star reflects after starring');
   await page.reload();
-  await page.waitForSelector('#gridBox .card');
-  ok(await page.locator('#gridBox [data-star="vulture"]').evaluate(el => el.classList.contains('on')), 'home card star persists after reload');
+  await page.waitForSelector('#shelves .card');
+  ok(await page.locator('#shelves [data-star="vulture"]').first().evaluate(el => el.classList.contains('on')), 'home card star persists after reload');
 
   // auto-mark at >=95% playback
   await page.goto(URL + '#/plutonium');
@@ -629,32 +629,32 @@ async function archiveUrlFor(page, slug, fname) {
   const u = await getU(page);
   ok(!!(u.pos && u.pos.vulture) && u.pos.vulture.ci === target.ci && u.pos.vulture.pi === target.pi && u.pos.vulture.t === 321 && typeof u.pos.vulture.ts === 'number', 'pause saves U.pos.vulture {ci,pi,t,ts}');
 
-  // home shelf
+  // side panel resume row
   await page.goto(URL);
-  await page.waitForSelector('#gridBox .card');
-  const shelfH = page.locator('.sec', { hasText: 'ادامهٔ شنیدن' });
-  ok((await shelfH.count()) >= 1, 'home shows ادامهٔ شنیدن shelf heading');
-  const sh = page.locator('.shcard');
-  ok((await sh.count()) === 1, 'continue shelf shows one card');
-  ok((await sh.locator('.shtitle').textContent()).trim() === target.t, 'shelf card shows book title');
-  const meta = await sh.locator('.shmeta').allTextContents();
-  ok(meta.some(x => x.includes('فصل') && x.includes(fa(target.cn)) && x.includes('بخش') && x.includes(fa(target.pi + 1))), 'shelf meta shows chapter/episode: ' + meta.join(' | '));
-  ok(meta.some(x => x.includes('تا') && x.includes(mmss(321))), 'shelf meta shows saved time: ' + meta.join(' | '));
-  ok((await sh.locator('[data-resume="vulture"]').textContent()).includes('ادامه'), 'shelf has resume button');
+  await page.waitForSelector('#shelves');
+  await page.waitForTimeout(80);
+  const secH = page.locator('#side .sidesec', { hasText: 'ادامهٔ شنیدن' });
+  ok((await secH.count()) >= 1, 'side panel shows ادامهٔ شنیدن section');
+  const sh = page.locator('#side .sres[data-resume="vulture"]');
+  ok((await sh.count()) === 1, 'side panel shows one resume row');
+  ok((await sh.locator('.sres-t b').textContent()).trim() === target.t, 'resume row shows book title');
+  const meta = await sh.locator('.sres-t span').textContent();
+  ok(meta.includes('فصل') && meta.includes(fa(target.cn)) && meta.includes('بخش') && meta.includes(fa(target.pi + 1)), 'resume row meta shows chapter/episode: ' + meta);
+  ok(meta.includes('تا') && meta.includes(mmss(321)), 'resume row meta shows saved time: ' + meta);
 
-  // resume button restarts the player at the saved part/time
-  await sh.locator('[data-resume="vulture"]').click();
+  // resume row restarts the player at the saved part/time
+  await sh.click();
   const okResumeSrc = await waitSrc(page, 'ends', target.f);
-  ok(okResumeSrc, 'shelf resume loads the saved part URL');
+  ok(okResumeSrc, 'resume row loads the saved part URL');
   const gotTime = await page.waitForFunction(() => window.__lastAudio && window.__lastAudio.currentTime === 321, null, { timeout: 3000 }).then(() => true).catch(() => false);
-  ok(gotTime, 'shelf resume seeks to the saved time (321s)');
-  ok((await page.evaluate(() => window.__lastAudio.paused)) === false, 'shelf resume starts playback');
-  ok(await page.locator('#bar').isVisible(), 'shelf resume shows the player bar');
+  ok(gotTime, 'resume row seeks to the saved time (321s)');
+  ok((await page.evaluate(() => window.__lastAudio.paused)) === false, 'resume row starts playback');
+  ok(await page.locator('#bar').isVisible(), 'resume row shows the player bar');
 
   // book page resume button
   await page.goto(URL + '#/vulture');
   await page.waitForSelector('.ch');
-  const rb = page.locator('[data-resume="vulture"]');
+  const rb = page.locator('#app [data-resume="vulture"]');
   ok((await rb.count()) === 1, 'book page shows resume button when U.pos exists');
   ok((await rb.textContent()).includes('ادامه از') && (await rb.textContent()).includes(mmss(321)), 'book resume button text shows saved time');
   await rb.click();
@@ -973,9 +973,10 @@ async function archiveUrlFor(page, slug, fname) {
   const c = await newCtx();
   const { page } = c;
   await page.goto(URL);
-  await page.waitForSelector('#gridBox .card');
+  await page.waitForSelector('#shelves .shelf');
   const nBooks = await page.evaluate(() => BOOKS.length);
-  ok((await page.locator('#gridBox .card').count()) === nBooks, `home grid starts with all ${nBooks} books`);
+  ok(await page.locator('#shelves').isVisible() && await page.locator('#results').isHidden(), 'home starts in shelves mode (results hidden)');
+  ok(await page.evaluate(() => { const hs = new Set([...document.querySelectorAll('#shelves a.card')].map(a => a.getAttribute('href'))); return BOOKS.every(b => hs.has('#/' + b.slug)); }), `shelves cover all ${nBooks} books`);
   ok(await page.locator('#count').isHidden(), '#count hidden initially');
   ok(await page.locator('#sort').inputValue() === 'default', 'sort defaults to default');
   ok(await page.locator('[data-filt="all"]').evaluate(el => el.classList.contains('on')), 'filter chip all starts active');
@@ -988,11 +989,12 @@ async function archiveUrlFor(page, slug, fname) {
   }).length, term);
   await page.locator('#q').fill(term);
   await page.waitForTimeout(80);
-  ok((await page.locator('#gridBox .card').count()) === expBlurb && expBlurb >= 1, `blurb search filters grid (${expBlurb} hits for «${term}»)`);
+  ok(await page.locator('#shelves').isHidden() && await page.locator('#results').isVisible() && await page.locator('#sortBox').isVisible(), 'searching switches home to results grid and shows sort');
+  ok((await page.locator('#results .card').count()) === expBlurb && expBlurb >= 1, `blurb search filters grid (${expBlurb} hits for «${term}»)`);
   ok((await page.locator('#count').textContent()).includes(fa(expBlurb) + ' کتاب'), '#count shows hit count');
   ok(await page.locator('#count').isVisible(), '#count visible while searching');
   ok(await page.evaluate(() => document.activeElement && document.activeElement.id === 'q'), 'search keeps input focus (grid-only re-render)');
-  ok(await page.locator('#gridBox .cardwrap:has(a[href="#/dawn"])').count() > 0, 'blurb search finds the book whose blurb contains the word');
+  ok(await page.locator('#results .cardwrap:has(a[href="#/dawn"])').count() > 0, 'blurb search finds the book whose blurb contains the word');
 
   // search a chapter title
   const chapTitle = await page.evaluate(() => BOOKS.find(b => b.slug === 'vulture').chapters[0].t);
@@ -1002,34 +1004,34 @@ async function archiveUrlFor(page, slug, fname) {
   }).length, chapTitle);
   await page.locator('#q').fill(chapTitle);
   await page.waitForTimeout(80);
-  ok((await page.locator('#gridBox .card').count()) === expChap, `chapter-title search filters grid (${expChap} hits)`);
-  ok((await page.locator('#gridBox .cardwrap:has(a[href="#/vulture"])').count()) === 1, 'chapter-title search finds vulture');
+  ok((await page.locator('#results .card').count()) === expChap, `chapter-title search filters grid (${expChap} hits)`);
+  ok((await page.locator('#results .cardwrap:has(a[href="#/vulture"])').count()) === 1, 'chapter-title search finds vulture');
 
   // no results
   await page.locator('#q').fill('ززززق');
   await page.waitForTimeout(80);
-  ok((await page.locator('#gridBox .card').count()) === 0, 'nonsense search yields 0 cards');
-  ok((await txt(page, '#gridBox')).includes('کتابی پیدا نشد'), 'empty search state message');
+  ok((await page.locator('#results .card').count()) === 0, 'nonsense search yields 0 cards');
+  ok((await txt(page, '#results')).includes('کتابی پیدا نشد'), 'empty search state message');
   ok((await page.locator('#count').textContent()).includes('۰ کتاب'), '#count shows ۰ کتاب for empty result');
 
   // clear restores
   await page.locator('#q').fill('');
   await page.waitForTimeout(80);
-  ok((await page.locator('#gridBox .card').count()) === nBooks && await page.locator('#count').isHidden(), 'clearing search restores full grid and hides #count');
+  ok(await page.locator('#shelves').isVisible() && await page.locator('#results').isHidden() && await page.locator('#count').isHidden(), 'clearing search restores shelves and hides #count');
 
   // normalization: Arabic kaf vs Persian kaf
   await page.locator('#q').fill('كتاب');
   await page.waitForTimeout(80);
-  const nAr = await page.locator('#gridBox .card').count();
+  const nAr = await page.locator('#results .card').count();
   await page.locator('#q').fill('کتاب');
   await page.waitForTimeout(80);
-  const nFa = await page.locator('#gridBox .card').count();
+  const nFa = await page.locator('#results .card').count();
   ok(nAr === nFa && nFa > 0, 'search normalizes Arabic ك to Persian ک');
   await page.locator('#q').fill('');
   await page.waitForTimeout(60);
 
   // star dawn to exercise starred filter
-  await page.locator('#gridBox [data-star="dawn"]').click();
+  await page.locator('#shelves [data-star="dawn"]').first().click();
   await page.waitForTimeout(50);
   // give vulture partial progress (started, not finished) and dawn full progress (done)
   await page.goto(URL + '#/vulture');
@@ -1039,47 +1041,51 @@ async function archiveUrlFor(page, slug, fname) {
   await page.waitForSelector('.ch');
   await page.locator('[data-btick="dawn"]').click();
   await page.goto(URL);
-  await page.waitForSelector('#gridBox .card');
+  await page.waitForSelector('#shelves .shelf');
 
   await page.locator('[data-filt="starred"]').click();
   await page.waitForTimeout(80);
-  ok((await page.locator('#gridBox .card').count()) === 1 && (await page.locator('#gridBox .card[href="#/dawn"]').count()) === 1, 'starred filter shows only the starred book');
+  ok((await page.locator('#results .card').count()) === 1 && (await page.locator('#results .card[href="#/dawn"]').count()) === 1, 'starred filter shows only the starred book');
   ok((await page.locator('#count').textContent()).includes('۱ کتاب') && await page.locator('#count').isVisible(), 'starred filter updates #count');
   ok(await page.locator('[data-filt="starred"]').evaluate(el => el.classList.contains('on')), 'starred chip marked active');
-  ok((await page.locator('.grid').last().locator('.card').count()) === await page.evaluate(() => (window.SOON || []).length), 'filter does not hide SOON cards');
+  ok((await page.locator('#results .card[href="#/inhuman-power"]').count()) === 0, 'filtered results exclude SOON (unpublished) books');
 
   await page.locator('[data-filt="started"]').click();
   await page.waitForTimeout(80);
   const expStarted = await page.evaluate(() => BOOKS.filter(b => { const st = bookStat(b); return st.started && !st.finished; }).map(b => b.slug));
-  ok((await page.locator('#gridBox .card').count()) === expStarted.length, `started filter shows ${expStarted.length} book(s)`);
-  ok(await page.locator('#gridBox .card[href="#/vulture"]').count() === 1, 'started filter includes partially listened book');
-  ok(await page.locator('#gridBox .card[href="#/dawn"]').count() === 0, 'started filter excludes finished book');
+  ok((await page.locator('#results .card').count()) === expStarted.length, `started filter shows ${expStarted.length} book(s)`);
+  ok(await page.locator('#results .card[href="#/vulture"]').count() === 1, 'started filter includes partially listened book');
+  ok(await page.locator('#results .card[href="#/dawn"]').count() === 0, 'started filter excludes finished book');
 
   await page.locator('[data-filt="done"]').click();
   await page.waitForTimeout(80);
-  ok((await page.locator('#gridBox .card').count()) === 1 && (await page.locator('#gridBox .card[href="#/dawn"]').count()) === 1, 'done filter shows only finished book');
+  ok((await page.locator('#results .card').count()) === 1 && (await page.locator('#results .card[href="#/dawn"]').count()) === 1, 'done filter shows only finished book');
 
   await page.locator('[data-filt="all"]').click();
   await page.waitForTimeout(80);
-  ok((await page.locator('#gridBox .card').count()) === nBooks && await page.locator('#count').isHidden(), 'all filter restores grid and hides #count');
+  ok(await page.locator('#shelves').isVisible() && await page.locator('#results').isHidden() && await page.locator('#count').isHidden(), 'all filter returns to shelves and hides #count');
 
-  // sort
+  // sort (needs the results grid; «ا» matches every book)
+  await page.locator('#q').fill('ا');
+  await page.waitForTimeout(80);
+  ok((await page.locator('#results .card').count()) === nBooks, `broad search shows all ${nBooks} books in results`);
+  ok((await page.locator('#results .card').first().getAttribute('href')) === '#/hitlers-american-model', 'default sort puts the newest book first (hitlers-american-model)');
   await page.locator('#sort').selectOption('short');
   await page.waitForTimeout(80);
   const expShort = await page.evaluate(() => BOOKS.map((b, i) => ({ b, i })).sort((x, y) => (x.b.h == null ? 1e9 : x.b.h) - (y.b.h == null ? 1e9 : y.b.h))[0].b.slug);
-  ok((await page.locator('#gridBox .card').first().getAttribute('href')) === '#/' + expShort, `sort short→ smallest hours first (${expShort})`);
+  ok((await page.locator('#results .card').first().getAttribute('href')) === '#/' + expShort, `sort short→ smallest hours first (${expShort})`);
   await page.locator('#sort').selectOption('long');
   await page.waitForTimeout(80);
   const expLong = await page.evaluate(() => BOOKS.map((b, i) => ({ b, i })).sort((x, y) => (y.b.h == null ? -1 : y.b.h) - (x.b.h == null ? -1 : x.b.h))[0].b.slug);
-  ok((await page.locator('#gridBox .card').first().getAttribute('href')) === '#/' + expLong, `sort long→ largest hours first (${expLong})`);
+  ok((await page.locator('#results .card').first().getAttribute('href')) === '#/' + expLong, `sort long→ largest hours first (${expLong})`);
   await page.locator('#sort').selectOption('author');
   await page.waitForTimeout(80);
   const expAuthor = await page.evaluate(() => BOOKS.map((b, i) => ({ b, i })).sort((x, y) => x.b.a.localeCompare(y.b.a, 'fa') || x.b.slug.localeCompare(y.b.slug))[0].b.slug);
-  ok((await page.locator('#gridBox .card').first().getAttribute('href')) === '#/' + expAuthor, `sort author→ first by author (${expAuthor})`);
+  ok((await page.locator('#results .card').first().getAttribute('href')) === '#/' + expAuthor, `sort author→ first by author (${expAuthor})`);
   await page.locator('#sort').selectOption('prog');
   await page.waitForTimeout(80);
   const expProg = await page.evaluate(() => BOOKS.map((b, i) => ({ b, i })).map(x => { const st = bookStat(x.b); return { ...x, k: (st.started && !st.finished) ? st.pct + 1 : -1 }; }).sort((x, y) => y.k - x.k || x.i - y.i)[0].b.slug);
-  ok((await page.locator('#gridBox .card').first().getAttribute('href')) === '#/' + expProg, `sort prog→ in-progress first (${expProg})`);
+  ok((await page.locator('#results .card').first().getAttribute('href')) === '#/' + expProg, `sort prog→ in-progress first (${expProg})`);
   await page.locator('#sort').selectOption('short');
   await page.waitForTimeout(60);
 
@@ -1088,9 +1094,9 @@ async function archiveUrlFor(page, slug, fname) {
   await page.waitForTimeout(60);
   await nav(page, '#/topics', 'topics');
   await nav(page, '', 'home');
-  await page.waitForSelector('#gridBox .card');
+  await page.waitForSelector('#shelves .shelf');
   ok((await page.locator('#q').inputValue()) === '' && (await page.locator('#sort').inputValue()) === 'default', 'home search/sort state resets on return');
-  ok((await page.locator('#gridBox .card').count()) === nBooks, 'home returns to full grid');
+  ok(await page.locator('#shelves').isVisible() && await page.locator('#results').isHidden(), 'home returns to shelves');
   await finishCtx(c, 'home tools');
 }
 
@@ -1318,9 +1324,9 @@ const seedStatsInit = () => {
 
     // mutate state, then import the exported file back
     await nav(page, '', 'home');
-    await page.waitForSelector('#gridBox .card');
-    await page.locator('#gridBox [data-star="dawn"]').click();
-    await page.locator('#gridBox [data-star="vulture"]').click();
+    await page.waitForSelector('#shelves .card');
+    await page.locator('#shelves [data-star="dawn"]').first().click();
+    await page.locator('#shelves [data-star="vulture"]').first().click();
     await page.waitForTimeout(60);
     ok(Object.keys((await getU(page)).star).length === 0, 'state mutated before import (stars cleared)');
     await nav(page, '#/stats', 'stats');
@@ -1379,7 +1385,7 @@ const seedStatsInit = () => {
   const c = await newCtx();
   const { page } = c;
   await page.goto(URL);
-  await page.waitForSelector('#gridBox .card');
+  await page.waitForSelector('#shelves .card');
   const links = new Set();
   const collectLinks = async () => {
     const arr = await page.evaluate(() => [...document.querySelectorAll('a[href^="#/topic/"], a[href^="#/author/"]')].map(a => a.getAttribute('href')));
