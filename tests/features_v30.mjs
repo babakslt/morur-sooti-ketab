@@ -184,7 +184,7 @@ async function archiveUrlFor(page, slug, fname) {
     ok(h1.length > 0, `route ${label} renders an h1 (${h1.slice(0, 26)})`);
     if (h1Expect) ok(h1.includes(h1Expect), `route ${label} h1 matches «${h1Expect}»`);
     const vers = page.locator('.ver');
-    ok((await vers.count()) === 1 && (await vers.textContent()).includes('نسخه ۳۳'), `route ${label} shows single v33 footer`);
+    ok((await vers.count()) === 1 && (await vers.textContent()).includes('نسخه ۳۴'), `route ${label} shows single v33 footer`);
     ok((await page.title()).trim().length > 0, `route ${label} sets document.title`);
     ok(c.errors.length === eb, `route ${label} no console/page errors${c.errors.length > eb ? ': ' + c.errors.slice(eb).join(' | ') : ''}`);
   }
@@ -678,7 +678,7 @@ async function archiveUrlFor(page, slug, fname) {
   await page.waitForTimeout(60);
   const info = await page.evaluate(() => {
     const b = BOOKS.find(x => x.slug === 'vulture');
-    return { t: b.t, a: b.a, as: b.as, c: b.c, chapters: b.chapters.map(ch => ({ n: ch.n, t: ch.t, len: (ch.p || []).length, files: (ch.p || []).map(p => p[2] || null) })) };
+    return { t: b.t, a: b.a, as: (b.au && b.au[0]), c: b.c, chapters: b.chapters.map(ch => ({ n: ch.n, t: ch.t, len: (ch.p || []).length, files: (ch.p || []).map(p => p[2] || null) })) };
   });
   const firstFname = info.chapters[0].files[0];
   ok(await page.locator('#fs').isHidden(), 'fullscreen overlay starts hidden');
@@ -1422,10 +1422,9 @@ const seedStatsInit = () => {
   await page.waitForSelector('.arow');
   const aRows = await page.locator('.arow').evaluateAll(els => els.map(e => ({ href: e.getAttribute('href'), meta: e.querySelector('.ameta').textContent.trim(), name: e.querySelector('.aname').textContent.trim() })));
   const expAuthors = await page.evaluate(() => {
-    const map = new Map();
-    BOOKS.forEach(b => { if (!b.as) return; let a = map.get(b.as); if (!a) { a = { as: b.as, name: b.a, books: [] }; map.set(b.as, a); } a.books.push(b); });
-    return Array.from(map.values()).sort((x, y) => y.books.length - x.books.length || x.name.localeCompare(y.name, 'fa'))
-      .map(a => ({ href: '#/author/' + a.as, name: a.name, meta: `${fa(a.books.length)} کتاب · ${hoursTxt(a.books.reduce((s, b) => s + (b.h || 0), 0))}` }));
+    return AUTHORS.map(a => ({ ...a, books: BOOKS.filter(b => (b.au || []).includes(a.s)) })).filter(a => a.books.length)
+      .sort((x, y) => y.books.length - x.books.length || x.n.localeCompare(y.n, 'fa'))
+      .map(a => ({ href: '#/author/' + a.s, name: a.n, meta: `${fa(a.books.length)} کتاب · ${hoursTxt(a.books.reduce((s, b) => s + (b.h || 0), 0))}` }));
   });
   ok(aRows.length === expAuthors.length, `authors index lists ${expAuthors.length} authors`);
   ok(deepEq(aRows.map(r => r.href), expAuthors.map(a => a.href)), 'authors index is sorted by count desc then name');
@@ -1435,9 +1434,24 @@ const seedStatsInit = () => {
   await nav(page, '#/author/mike-davis', 'author');
   await page.waitForSelector('.pagehead h1');
   const md = await page.evaluate(() => {
-    const bs = BOOKS.filter(b => b.as === 'mike-davis');
-    return { name: bs[0].a, n: bs.length, slugs: bs.map(b => '#/' + b.slug), meta: `${fa(bs.length)} کتاب` };
+    const bs = BOOKS.filter(b => (b.au || []).includes('mike-davis'));
+    return { name: AUTHORS.find(a => a.s === 'mike-davis').n, n: bs.length, slugs: bs.map(b => '#/' + b.slug), meta: `${fa(bs.length)} کتاب` };
   });
+  // author photo + split co-authors
+  ok((await page.locator('#app .pagehead img.ahero').count()) === 1, 'author page shows the author photo');
+  ok(await page.locator('#app .pagehead img.ahero').evaluate(img => img.complete && img.naturalWidth > 0), 'author photo actually loads');
+  await nav(page, '#/dawn', 'book');
+  await page.waitForSelector('.by');
+  const dawnLinks = await page.locator('.by a').evaluateAll(els => els.map(e => [e.getAttribute('href'), e.textContent.trim()]));
+  ok(dawnLinks.length === 2 && dawnLinks[0][0] === '#/author/david-graeber' && dawnLinks[1][0] === '#/author/david-wengrow', 'co-authors are split: dawn shows two separate author links: ' + JSON.stringify(dawnLinks));
+  await nav(page, '#/author/david-graeber', 'author');
+  await page.waitForSelector('.pagehead h1');
+  ok((await txt(page, '#app .grid')).includes('بدهی') && (await txt(page, '#app .grid')).includes('سپیده‌دم'), 'merged author page (david-graeber) lists books from both solo and co-authored entries');
+  await nav(page, '#/authors', 'authors');
+  await page.waitForSelector('.arow');
+  ok((await page.locator('.arow img.aphoto').count()) === aRows.length, 'authors index shows one photo per author');
+  await nav(page, '#/author/mike-davis', 'author');
+  await page.waitForSelector('.pagehead h1');
   ok((await txt(page, '#app h1')).trim() === md.name, 'author page h1 is the author name');
   ok((await txt(page, '#app .pagehead .stat')).includes(md.meta), 'author page stat shows book count');
   ok((await page.locator('#app .grid .card').count()) === md.n, 'author page lists all their books');

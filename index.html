@@ -240,7 +240,7 @@ body.has-player #app{padding-bottom:240px}
 .shelf{--tc:var(--ink);position:relative;margin:0 0 26px;padding:18px 20px 20px;border-radius:var(--r-lg);background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 6%,var(--card)),color-mix(in srgb,var(--tc) 3.5%,var(--card2)));border:1px solid color-mix(in srgb,var(--tc) 16%,var(--line))}
 .shelf::before{content:"";position:absolute;inset-inline-start:0;top:18px;bottom:18px;width:3px;border-radius:3px;background:linear-gradient(180deg,color-mix(in srgb,var(--tc) 70%,transparent),color-mix(in srgb,var(--tc) 25%,transparent))}
 .shelf-hd{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;padding-inline-start:8px}
-.shelf-hd h2{margin:0;font:700 1.15rem/1.6 var(--font-title)}
+.shelf-hd h2{margin:0;font:700 1.3rem/1.55 var(--font-title)}
 .shelf-tag{font:700 .625rem/1.6 ui-monospace,monospace;color:color-mix(in srgb,var(--tc) 55%,var(--mut))}
 .shelf-all{margin-inline-start:auto;display:inline-flex;align-items:center;gap:5px;font:700 .75rem/1 var(--font-title);color:var(--mut)}
 .shelf-all:hover{color:var(--ink)}
@@ -260,7 +260,7 @@ body.has-player #app{padding-bottom:240px}
 .tcard::after{content:"";position:absolute;inset:0;z-index:0;background-image:var(--timg);background-size:cover;background-position:center;opacity:.26;filter:saturate(.6) contrast(.94);pointer-events:none;-webkit-mask-image:linear-gradient(215deg,transparent 0%,rgba(0,0,0,.35) 38%,#000 85%);mask-image:linear-gradient(215deg,transparent 0%,rgba(0,0,0,.35) 38%,#000 85%)}
 .tcard>*{position:relative;z-index:1}
 .tcard:hover{border-color:color-mix(in srgb,var(--tc) 48%,var(--line));transform:translateY(-2px);box-shadow:0 12px 28px -18px rgb(var(--sh)/.5)}
-.tcard h2{display:flex;align-items:center;gap:7px;font:700 1.1rem/1.5 var(--font-title);margin:0 0 2px}
+.tcard h2{display:flex;align-items:center;gap:7px;font:700 1.42rem/1.45 var(--font-title);margin:0 0 2px}
 .tcard .th{font:700 .78rem/1.6 var(--font-title);color:color-mix(in srgb,var(--tc) 58%,var(--mut))}
 .tcard p{margin:10px 0 12px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--ink) 5%,transparent);border:1px solid color-mix(in srgb,var(--ink) 6%,transparent);font-size:.8125rem;line-height:1.9;color:var(--soft)}
 .tcard .tmeta{font:700 .625rem/1.7 ui-monospace,monospace;color:var(--mut)}
@@ -272,7 +272,11 @@ body.has-player #app{padding-bottom:240px}
 .aggprog .pg{flex:1}
 .aggprog .num{font:700 .6875rem/1 ui-monospace,monospace;color:var(--mut);white-space:nowrap}
 .alist{display:flex;flex-direction:column;border-top:1px solid var(--line);margin:10px 0 0}
-.arow{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 4px;border-bottom:1px solid var(--line)}
+.arow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:10px 6px;border-bottom:1px solid var(--line)}
+.awho{display:inline-flex;align-items:center;gap:12px;min-width:0}
+.aphoto{width:46px;height:46px;border-radius:50%;object-fit:cover;border:1px solid var(--line);background:var(--card2);flex:none}
+.authorhead{display:flex;align-items:center;gap:20px}
+.ahero{width:104px;height:104px;border-radius:50%;object-fit:cover;border:2px solid color-mix(in srgb,var(--line) 85%,transparent);box-shadow:0 10px 24px -16px rgb(var(--sh)/.55);background:var(--card2);flex:none}
 .arow:hover{background:var(--card)}
 .aname{font:700 .9375rem/1.6 Vazirmatn,sans-serif}
 .ameta{font:700 .625rem/1.7 ui-monospace,monospace;color:var(--mut)}
@@ -611,7 +615,7 @@ body.side-open #side{transform:none}
 <input type=file id=locFiles multiple accept=".m4a,.mp3,audio/*" hidden>
 <input type=file id=locDir webkitdirectory multiple hidden>
 <input type=file id=impFile accept=".json,application/json" hidden>
-<script src="books.js?v=17ed2457"></script>
+<script src="books.js?v=d7a49428"></script>
 <script>
 const CH="https://t.me/morurketab/";
 const fa=s=>String(s).replace(/[0-9]/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]).replace(/\./g,"٫");
@@ -627,6 +631,14 @@ const dkey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${St
 const hoursTxt=h=>`${fa(Math.round((+h||0)*10)/10)} ساعت`;
 const TOPB={};
 (window.TOPICS||[]).forEach(t=>{TOPB[t.s]=t});
+const AUT={};
+(window.AUTHORS||[]).forEach(a=>{AUT[a.s]=a});
+function authorsByline(b){
+  const us=(b.au||[]).filter(s=>AUT[s]);
+  if(!us.length)return esc(b.a||"");
+  const links=us.map(s=>`<a href="#/author/${esc(s)}">${esc(AUT[s].n)}</a>`);
+  return links.length===1?links[0]:links.slice(0,-1).join("، ")+" و "+links[links.length-1];
+}
 const findBook=slug=>BOOKS.find(b=>b.slug===slug)||(window.SOON||[]).find(b=>b.slug===slug);
 
 /* ---------- storage: morur-user (localStorage only, nothing leaves the browser) ---------- */
@@ -929,7 +941,7 @@ function detail(b){
     </div>
     <div class=det>
       <h1>${esc(b.t)}</h1>
-      <p class=by>${b.as?`<a href="#/author/${esc(b.as)}">${esc(b.a)}</a>`:esc(b.a)}${b.y!=null?" · "+fa(b.y):""}</p>
+      <p class=by>${authorsByline(b)}${b.y!=null?" · "+fa(b.y):""}</p>
       ${tgs?`<div class=tchips>${tgs}</div>`:""}
       <div class=meta>${meta}</div>
       <div class=rule></div>
@@ -973,20 +985,17 @@ function topicHTML(s){
 }
 function authorsList(){
   const map=new Map();
-  BOOKS.forEach(b=>{
-    if(!b.as)return;
-    let a=map.get(b.as);
-    if(!a){a={as:b.as,name:b.a,books:[]};map.set(b.as,a)}
-    a.books.push(b);
-  });
-  return Array.from(map.values()).sort((x,y)=>y.books.length-x.books.length||x.name.localeCompare(y.name,"fa"));
+  Object.keys(AUT).forEach(k=>map.set(k,{as:k,name:AUT[k].n,photo:AUT[k].p||"",books:[]}));
+  BOOKS.forEach(b=>{(b.au||[]).forEach(k=>{const a=map.get(k);if(a)a.books.push(b)})});
+  return Array.from(map.values()).filter(a=>a.books.length)
+    .sort((x,y)=>y.books.length-x.books.length||x.name.localeCompare(y.name,"fa"));
 }
 function authorsHTML(){
   return `${backTo("#/","همهٔ کتاب‌ها")}
   <div class=pagehead><h1>نویسنده‌ها</h1></div>
   <div class=alist>${authorsList().map(a=>{
     const h=a.books.reduce((s,b)=>s+(b.h||0),0);
-    return `<a class=arow href="#/author/${esc(a.as)}"><span class=aname>${esc(a.name)}</span><span class=ameta>${fa(a.books.length)} کتاب · ${hoursTxt(h)}</span></a>`;
+    return `<a class=arow href="#/author/${esc(a.as)}"><span class=awho>${a.photo?`<img class=aphoto src="${esc(a.photo)}" alt="" loading="lazy">`:""}<span class=aname>${esc(a.name)}</span></span><span class=ameta>${fa(a.books.length)} کتاب · ${hoursTxt(h)}</span></a>`;
   }).join("")}</div>`;
 }
 function authorHTML(as){
@@ -994,7 +1003,7 @@ function authorHTML(as){
   if(!a)return `${backTo("#/authors","نویسنده‌ها")}<p class=soonmsg>این نویسنده پیدا نشد.</p>`;
   const h=a.books.reduce((s,b)=>s+(b.h||0),0);
   return `${backTo("#/authors","نویسنده‌ها")}
-  <div class=pagehead><h1>${esc(a.name)}</h1><p class=stat>${fa(a.books.length)} کتاب · ${hoursTxt(h)}</p></div>
+  <div class="pagehead authorhead">${a.photo?`<img class=ahero src="${esc(a.photo)}" alt="">`:""}<div><h1>${esc(a.name)}</h1><p class=stat>${fa(a.books.length)} کتاب · ${hoursTxt(h)}</p></div></div>
   <div class=grid>${a.books.map(b=>card(b)).join("")}</div>`;
 }
 function starredBooks(){
@@ -1173,7 +1182,7 @@ function route(){
   else if(kind==="starred")body=starredHTML();
   else if(kind==="stats")body=statsHTML();
   if(innerWidth<=1000&&document.body.classList.contains("side-open"))setSide(false);
-  document.getElementById("app").innerHTML=body+"<p class=ver>نسخه ۳۳</p>";
+  document.getElementById("app").innerHTML=body+"<p class=ver>نسخه ۳۴</p>";
   document.title=title;
   scrollTo(0,0);
   markActive();
@@ -1554,7 +1563,7 @@ function renderFs(){
   const img=$("fsCover");
   if(img){if(img.getAttribute("src")!==b.c)img.src=b.c;img.alt=b.t}
   const bl=$("fsBook");if(bl){bl.textContent=b.t;bl.href="#/"+b.slug}
-  const au=$("fsAuthor");if(au){au.textContent=b.a;if(b.as)au.href="#/author/"+b.as;else au.removeAttribute("href")}
+  const au=$("fsAuthor");if(au){au.textContent=b.a;if(b.au&&b.au[0])au.href="#/author/"+b.au[0];else au.removeAttribute("href")}
   const stEl=$("fsStar");if(stEl)stEl.dataset.star=b.slug;
   const lsEl=$("fsList");if(lsEl)lsEl.dataset.addlist=b.slug;
   const st=bookStat(b);

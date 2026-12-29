@@ -1189,7 +1189,9 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "istvan-meszaros",
+  "au": [
+   "istvan-meszaros"
+  ],
   "tg": [
    "capital"
   ]
@@ -1648,7 +1650,10 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "graeber-wengrow",
+  "au": [
+   "david-graeber",
+   "david-wengrow"
+  ],
   "tg": [
    "history"
   ]
@@ -2123,7 +2128,10 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "oreskes-conway",
+  "au": [
+   "naomi-oreskes",
+   "erik-conway"
+  ],
   "tg": [
    "climate"
   ]
@@ -2517,7 +2525,9 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "david-graeber",
+  "au": [
+   "david-graeber"
+  ],
   "tg": [
    "capital"
   ]
@@ -3003,7 +3013,9 @@ window.BOOKS=[
    }
   ],
   "ia": "farsi-audio-black-jacobins",
-  "as": "clr-james",
+  "au": [
+   "clr-james"
+  ],
   "tg": [
    "empire",
    "history",
@@ -3351,7 +3363,10 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "linebaugh-rediker",
+  "au": [
+   "peter-linebaugh",
+   "marcus-rediker"
+  ],
   "tg": [
    "history"
   ]
@@ -3666,7 +3681,9 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "jason-hickel",
+  "au": [
+   "jason-hickel"
+  ],
   "tg": [
    "empire"
   ]
@@ -4049,7 +4066,9 @@ window.BOOKS=[
    }
   ],
   "ia": "farsi-audio-vulture-capitalism",
-  "as": "grace-blakeley",
+  "au": [
+   "grace-blakeley"
+  ],
   "tg": [
    "capital",
    "work"
@@ -4476,7 +4495,9 @@ window.BOOKS=[
    }
   ],
   "ia": "farsi-audio-world-revolution-1917-1936-readout",
-  "as": "clr-james",
+  "au": [
+   "clr-james"
+  ],
   "tg": [
    "history"
   ]
@@ -5181,7 +5202,9 @@ window.BOOKS=[
    }
   ],
   "ia": "farsi-audio-plutonium-files-readout",
-  "as": "eileen-welsome",
+  "au": [
+   "eileen-welsome"
+  ],
   "tg": [
    "climate"
   ]
@@ -5509,7 +5532,11 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "feinstein-rohde-sinamon",
+  "au": [
+   "andrew-feinstein",
+   "ruth-rohde",
+   "jack-sinamon"
+  ],
   "tg": [
    "war"
   ]
@@ -5810,7 +5837,10 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "klein-taylor",
+  "au": [
+   "naomi-klein",
+   "astra-taylor"
+  ],
   "tg": [
    "fascism"
   ]
@@ -6125,7 +6155,9 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "vincent-bevins",
+  "au": [
+   "vincent-bevins"
+  ],
   "tg": [
    "empire"
   ]
@@ -6449,7 +6481,9 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "mike-davis",
+  "au": [
+   "mike-davis"
+  ],
   "tg": [
    "empire",
    "history",
@@ -6759,7 +6793,9 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "george-caffentzis",
+  "au": [
+   "george-caffentzis"
+  ],
   "tg": [
    "capital"
   ]
@@ -7031,7 +7067,9 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "david-stannard",
+  "au": [
+   "david-stannard"
+  ],
   "tg": [
    "empire",
    "history",
@@ -7333,7 +7371,9 @@ window.BOOKS=[
    }
   ],
   "ia": "farsi-audio-regenesis",
-  "as": "george-monbiot",
+  "au": [
+   "george-monbiot"
+  ],
   "tg": [
    "work"
   ]
@@ -7628,7 +7668,9 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "adam-hanieh",
+  "au": [
+   "adam-hanieh"
+  ],
   "tg": [
    "capital",
    "empire"
@@ -7933,7 +7975,9 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "sophie-lewis",
+  "au": [
+   "sophie-lewis"
+  ],
   "tg": [
    "fascism"
   ]
@@ -8188,7 +8232,9 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "stephanie-kelton",
+  "au": [
+   "stephanie-kelton"
+  ],
   "tg": [
    "capital"
   ]
@@ -8417,7 +8463,9 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "jason-hickel",
+  "au": [
+   "jason-hickel"
+  ],
   "tg": [
    "climate"
   ]
@@ -8715,7 +8763,10 @@ window.BOOKS=[
    }
   ],
   "ia": "farsi-audio-against-tech-oligarchy",
-  "as": "tan-redwine",
+  "au": [
+   "js-tan",
+   "clarissa-redwine"
+  ],
   "tg": [
    "work"
   ]
@@ -8968,7 +9019,9 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "kohei-saito",
+  "au": [
+   "kohei-saito"
+  ],
   "tg": [
    "climate"
   ]
@@ -9221,7 +9274,9 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "matteo-pasquinelli",
+  "au": [
+   "matteo-pasquinelli"
+  ],
   "tg": [
    "work"
   ]
@@ -9449,7 +9504,9 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "thea-riofrancos",
+  "au": [
+   "thea-riofrancos"
+  ],
   "tg": [
    "climate",
    "empire"
@@ -9700,7 +9757,9 @@ window.BOOKS=[
    }
   ],
   "ia": "farsi-audio-the-wretched-of-the-earth-readout",
-  "as": "frantz-fanon",
+  "au": [
+   "frantz-fanon"
+  ],
   "tg": [
    "empire",
    "race"
@@ -9916,7 +9975,9 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "marcus-rediker",
+  "au": [
+   "marcus-rediker"
+  ],
   "tg": [
    "history"
   ]
@@ -10118,7 +10179,9 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "alexander-dunlap",
+  "au": [
+   "alexander-dunlap"
+  ],
   "tg": [
    "climate",
    "work"
@@ -10354,7 +10417,9 @@ window.BOOKS=[
    }
   ],
   "ia": "farsi-audio-late-fascism",
-  "as": "alberto-toscano",
+  "au": [
+   "alberto-toscano"
+  ],
   "tg": [
    "fascism"
   ]
@@ -10539,7 +10604,9 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "aviva-chomsky",
+  "au": [
+   "aviva-chomsky"
+  ],
   "tg": [
    "capital",
    "climate",
@@ -10740,7 +10807,9 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "michael-kwass",
+  "au": [
+   "michael-kwass"
+  ],
   "tg": [
    "capital",
    "history"
@@ -10967,7 +11036,9 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "michael-parenti",
+  "au": [
+   "michael-parenti"
+  ],
   "tg": [
    "history"
   ]
@@ -11148,7 +11219,9 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "quinn-slobodian",
+  "au": [
+   "quinn-slobodian"
+  ],
   "tg": [
    "fascism"
   ]
@@ -11374,7 +11447,9 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "adam-johnson",
+  "au": [
+   "adam-johnson"
+  ],
   "tg": [
    "race",
    "war"
@@ -11570,7 +11645,9 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "piers-blaikie",
+  "au": [
+   "piers-blaikie"
+  ],
   "tg": [
    "climate"
   ]
@@ -11770,7 +11847,10 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "slobodian-tarnoff",
+  "au": [
+   "quinn-slobodian",
+   "ben-tarnoff"
+  ],
   "tg": [
    "fascism",
    "work"
@@ -11995,7 +12075,9 @@ window.BOOKS=[
    }
   ],
   "ia": "farsi-audio-blackshirts-and-reds",
-  "as": "michael-parenti",
+  "au": [
+   "michael-parenti"
+  ],
   "tg": [
    "fascism"
   ]
@@ -12129,7 +12211,9 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "andreas-malm",
+  "au": [
+   "andreas-malm"
+  ],
   "tg": [
    "climate"
   ]
@@ -12277,7 +12361,9 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "viet-thanh-nguyen",
+  "au": [
+   "viet-thanh-nguyen"
+  ],
   "tg": [
    "war"
   ]
@@ -12391,7 +12477,9 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "james-whitman",
+  "au": [
+   "james-whitman"
+  ],
   "tg": [
    "fascism",
    "race"
@@ -12498,7 +12586,9 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "andreas-malm",
+  "au": [
+   "andreas-malm"
+  ],
   "tg": [
    "climate",
    "empire",
@@ -12559,7 +12649,9 @@ window.BOOKS=[
     ]
    }
   ],
-  "as": "robin-wall-kimmerer",
+  "au": [
+   "robin-wall-kimmerer"
+  ],
   "tg": [
    "climate"
   ]
@@ -12667,7 +12759,9 @@ window.BOOKS=[
    }
   ],
   "ia": "farsi-audio-why-not-socialism-readout",
-  "as": "ga-cohen",
+  "au": [
+   "ga-cohen"
+  ],
   "tg": [
    "capital"
   ]
@@ -12756,7 +12850,9 @@ window.BOOKS=[
    }
   ],
   "ia": "farsi-audio-double-shift",
-  "as": "jason-reed",
+  "au": [
+   "jason-reed"
+  ],
   "tg": [
    "work"
   ]
@@ -13067,5 +13163,232 @@ window.TOPICS=[
    "sell-a-genocide",
    "palestine"
   ]
+ }
+];
+window.AUTHORS=[
+ {
+  "s": "adam-johnson",
+  "n": "آدام اچ. جانسون",
+  "p": "authors/adam-johnson.jpg"
+ },
+ {
+  "s": "adam-hanieh",
+  "n": "آدام هنیه",
+  "p": "authors/adam-hanieh.jpg"
+ },
+ {
+  "s": "alberto-toscano",
+  "n": "آلبرتو توسکانو",
+  "p": "authors/alberto-toscano.jpg"
+ },
+ {
+  "s": "andreas-malm",
+  "n": "آندریاس مالم",
+  "p": "authors/andreas-malm.jpg"
+ },
+ {
+  "s": "aviva-chomsky",
+  "n": "آویوا چامسکی",
+  "p": "authors/aviva-chomsky.jpg"
+ },
+ {
+  "s": "eileen-welsome",
+  "n": "آیلین وِلسام",
+  "p": "authors/eileen-welsome.jpg"
+ },
+ {
+  "s": "stephanie-kelton",
+  "n": "استفانی کلتون",
+  "p": "authors/stephanie-kelton.jpg"
+ },
+ {
+  "s": "alexander-dunlap",
+  "n": "الکساندر دانلاپ",
+  "p": "authors/alexander-dunlap.jpg"
+ },
+ {
+  "s": "andrew-feinstein",
+  "n": "اندرو فاینشتاین",
+  "p": "authors/andrew-feinstein.jpg"
+ },
+ {
+  "s": "ruth-rohde",
+  "n": "روث روهده",
+  "p": "authors/ruth-rohde.jpg"
+ },
+ {
+  "s": "jack-sinamon",
+  "n": "جک سینامون",
+  "p": "authors/jack-sinamon.jpg"
+ },
+ {
+  "s": "istvan-meszaros",
+  "n": "ایشتوان مِساروش",
+  "p": "authors/istvan-meszaros.jpg"
+ },
+ {
+  "s": "thea-riofrancos",
+  "n": "تئا ریوفرانکوس",
+  "p": "authors/thea-riofrancos.jpg"
+ },
+ {
+  "s": "george-caffentzis",
+  "n": "جرج کافنتزیس",
+  "p": "authors/george-caffentzis.jpg"
+ },
+ {
+  "s": "george-monbiot",
+  "n": "جورج مونبیو",
+  "p": "authors/george-monbiot.jpg"
+ },
+ {
+  "s": "ga-cohen",
+  "n": "جی. ای. کوهن",
+  "p": "authors/ga-cohen.jpg"
+ },
+ {
+  "s": "jason-reed",
+  "n": "جیسون رید",
+  "p": "authors/jason-reed.jpg"
+ },
+ {
+  "s": "jason-hickel",
+  "n": "جیسون هیکل",
+  "p": "authors/jason-hickel.jpg"
+ },
+ {
+  "s": "james-whitman",
+  "n": "جیمز کیو. وایتمن",
+  "p": "authors/james-whitman.jpg"
+ },
+ {
+  "s": "js-tan",
+  "n": "جی‌اس تان",
+  "p": "authors/js-tan.jpg"
+ },
+ {
+  "s": "clarissa-redwine",
+  "n": "کلاریسا ردواین",
+  "p": "authors/clarissa-redwine.jpg"
+ },
+ {
+  "s": "david-stannard",
+  "n": "دیوید ای. استنارد",
+  "p": "authors/david-stannard.jpg"
+ },
+ {
+  "s": "david-graeber",
+  "n": "دیوید گریبر",
+  "p": "authors/david-graeber.jpg"
+ },
+ {
+  "s": "david-wengrow",
+  "n": "دیوید ون‌گراو",
+  "p": "authors/david-wengrow.jpg"
+ },
+ {
+  "s": "robin-wall-kimmerer",
+  "n": "رابین وال کیمرر",
+  "p": "authors/robin-wall-kimmerer.jpg"
+ },
+ {
+  "s": "sophie-lewis",
+  "n": "سوفی لوئیس",
+  "p": "authors/sophie-lewis.jpg"
+ },
+ {
+  "s": "clr-james",
+  "n": "سی.ال.آر. جیمز",
+  "p": "authors/clr-james.jpg"
+ },
+ {
+  "s": "frantz-fanon",
+  "n": "فرانتس فانون",
+  "p": "authors/frantz-fanon.jpg"
+ },
+ {
+  "s": "marcus-rediker",
+  "n": "مارکوس رِدایکر",
+  "p": "authors/marcus-rediker.jpg"
+ },
+ {
+  "s": "mike-davis",
+  "n": "مایک دیویس",
+  "p": "authors/mike-davis.jpg"
+ },
+ {
+  "s": "michael-parenti",
+  "n": "مایکل پارنتی",
+  "p": "authors/michael-parenti.jpg"
+ },
+ {
+  "s": "michael-kwass",
+  "n": "مایکل کواَس",
+  "p": "authors/michael-kwass.jpg"
+ },
+ {
+  "s": "matteo-pasquinelli",
+  "n": "متئو پاسکوئینلی",
+  "p": "authors/matteo-pasquinelli.jpg"
+ },
+ {
+  "s": "naomi-oreskes",
+  "n": "نائومی اورسکس",
+  "p": "authors/naomi-oreskes.jpg"
+ },
+ {
+  "s": "erik-conway",
+  "n": "اریک ام. کانوی",
+  "p": "authors/erik-conway.jpg"
+ },
+ {
+  "s": "naomi-klein",
+  "n": "نائومی کلاین",
+  "p": "authors/naomi-klein.jpg"
+ },
+ {
+  "s": "astra-taylor",
+  "n": "آسترا تیلور",
+  "p": "authors/astra-taylor.jpg"
+ },
+ {
+  "s": "viet-thanh-nguyen",
+  "n": "ویت تان نگوین",
+  "p": "authors/viet-thanh-nguyen.jpg"
+ },
+ {
+  "s": "vincent-bevins",
+  "n": "وینسنت بوینس",
+  "p": "authors/vincent-bevins.jpg"
+ },
+ {
+  "s": "peter-linebaugh",
+  "n": "پیتر لاینباوت",
+  "p": "authors/peter-linebaugh.jpg"
+ },
+ {
+  "s": "piers-blaikie",
+  "n": "پیرز بلِیکی",
+  "p": "authors/piers-blaikie.jpg"
+ },
+ {
+  "s": "quinn-slobodian",
+  "n": "کوئین اسلوبودیان",
+  "p": "authors/quinn-slobodian.jpg"
+ },
+ {
+  "s": "ben-tarnoff",
+  "n": "بن تارنوف",
+  "p": "authors/ben-tarnoff.jpg"
+ },
+ {
+  "s": "kohei-saito",
+  "n": "کوهی سایتو",
+  "p": "authors/kohei-saito.jpg"
+ },
+ {
+  "s": "grace-blakeley",
+  "n": "گریس بلیکلی",
+  "p": "authors/grace-blakeley.jpg"
  }
 ];
